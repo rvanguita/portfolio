@@ -167,6 +167,13 @@ TypeScript 7 API dependency or bypass peer checks with force/legacy-peer-deps.
 Source formatting is governed by Prettier, with intentional exclusions recorded
 in .prettierignore.
 
+No bots run on this repository: Dependabot was switched off on purpose
+(2026-12-15), and no workflow opens issues, PRs or comments. Do not add one back
+unless asked. Dependency and Action updates are manual: move an Action's SHA and
+its version comment together, and keep prettier-plugin-astro on 0.14.x — 1.0
+reformats the home `<h1>` and compressHTML renders "Engenheiro de Dados ." with
+the dot detached (see the SDD).
+
 Use Conventional Commit subjects. Changes land via a PR to main. The existing
 deploy.yml builds and publishes dist/ on pushes to main. Publish through the
 existing GitHub Pages workflow when requested; do not create copies elsewhere.
