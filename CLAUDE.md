@@ -148,8 +148,9 @@ test that has never gone red is not a guard.
 
 Check all generated pages, internal links, certificate/dossier URLs, project order
 and metadata. Preserve all 29 skill items, ten projects and 24 certificate entries.
-Keep generated diagnostic reports out of formatting checks through .prettierignore;
-do not remove user files as cleanup.
+Keep generated diagnostic reports (`report.*.json`) out of git through .gitignore
+and out of formatting checks through .prettierignore; do not remove user files as
+cleanup.
 
 Node 24.20.0 is pinned in mise.toml and both workflows. Astro 7 uses
 compressHTML: true, which collapses the generated HTML — whitespace between inline

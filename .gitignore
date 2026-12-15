@@ -10,3 +10,6 @@ _site/
 *.swp
 .DS_Store
 Profile.pdf
+
+# Relatórios de diagnóstico gerados por ferramenta (hostname, cwd, interfaces de rede)
+report.*.json
