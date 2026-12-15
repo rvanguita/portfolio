@@ -142,8 +142,8 @@ O fluxo existente permanece no GitHub Pages: push em `main` executa
 Pull requests para `main` executam `.github/workflows/ci.yml`: formatação,
 build, tipos, a suíte de invariantes e a validação do dossiê, que é regenerado e
 precisa sair idêntico ao PDF versionado. Use PRs para integrar mudanças; não é
-necessária outra plataforma de hospedagem. Fora do caminho da PR, o
-`.github/workflows/links.yml` confere toda semana os links dos repositórios.
+necessária outra plataforma de hospedagem. Nenhum workflow roda agendado: os links
+dos repositórios se conferem à mão, com `node scripts/check_links.mjs`.
 
 ## Licença
 

@@ -167,9 +167,12 @@ TypeScript 7 API dependency or bypass peer checks with force/legacy-peer-deps.
 Source formatting is governed by Prettier, with intentional exclusions recorded
 in .prettierignore.
 
-No bots run on this repository: Dependabot was switched off on purpose
-(2026-12-15), and no workflow opens issues, PRs or comments. Do not add one back
-unless asked. Dependency and Action updates are manual: move an Action's SHA and
+No bots run on this repository: Dependabot and every scheduled workflow were
+removed on purpose (2026-12-15). Only ci.yml (pull requests) and deploy.yml (pushes
+to main) remain, and neither opens issues, PRs or comments. Do not add a bot or a
+scheduled workflow back unless asked. The external-link check is manual: run
+node scripts/check_links.mjs when a project repository is renamed, deleted or made
+private, and before publishing a new project. Dependency and Action updates are manual: move an Action's SHA and
 its version comment together, and keep prettier-plugin-astro on 0.14.x — 1.0
 reformats the home `<h1>` and compressHTML renders "Engenheiro de Dados ." with
 the dot detached (see the SDD).

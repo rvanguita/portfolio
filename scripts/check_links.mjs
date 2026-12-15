@@ -1,9 +1,12 @@
 // Confere se os links externos dos projetos continuam respondendo.
 //
-// Fica fora do CI de PR de propósito: mergear não pode depender da rede de
-// terceiros. Roda agendado, porque a quebra aqui não vem de um commit — vem de
-// alguém renomear, apagar ou tornar privado um repositório, e isso desmente em
-// silêncio a promessa central do site, "cada projeto aponta para o código".
+// Roda à mão: `node scripts/check_links.mjs`. Fica fora do CI de PR de
+// propósito — mergear não pode depender da rede de terceiros — e não tem
+// agendamento, porque o repositório não tem bot. A quebra aqui não vem de um
+// commit — vem de alguém renomear, apagar ou tornar privado um repositório, e
+// isso desmente em silêncio a promessa central do site, "cada projeto aponta
+// para o código". Rode ao mexer num repositório de projeto e antes de publicar
+// uma ficha nova.
 //
 // O que cada caso devolve, e por isso o que este script pega:
 // - privado ou apagado: 404, reprova;

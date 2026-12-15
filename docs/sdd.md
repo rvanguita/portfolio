@@ -360,11 +360,10 @@ usa uma posição independente que possa sobrepor o texto.
 
 ## CI/CD
 
-| Workflow     | Gatilho                  | Papel                                  |
-| ------------ | ------------------------ | -------------------------------------- |
-| `ci.yml`     | `pull_request`, manual   | job `🔍 Lint, Types, Testes & Build`   |
-| `deploy.yml` | `push` em `main`, manual | build e publicação em Pages            |
-| `links.yml`  | semanal, manual          | confere os links externos dos projetos |
+| Workflow     | Gatilho                  | Papel                                |
+| ------------ | ------------------------ | ------------------------------------ |
+| `ci.yml`     | `pull_request`, manual   | job `🔍 Lint, Types, Testes & Build` |
+| `deploy.yml` | `push` em `main`, manual | build e publicação em Pages          |
 
 O `ci.yml` roda, nesta ordem: `format:check`, `build`, `check`, `test`,
 `dossier:check` e `dossier:generate` seguido de `git diff --exit-code`. A suíte vem
@@ -376,9 +375,12 @@ quebrado, mas **não compara o PDF com o manifesto** — ele nunca abre o JSON. 
 copy alterada sem regenerar é o `git diff` depois do `dossier:generate`, possível porque
 o gerador é determinístico.
 
-O `links.yml` fica **fora do caminho da PR** de propósito: mergear não pode depender da
-rede de terceiros, e a quebra que ele vigia não vem de commit. Repositório privado ou
-apagado responde 404 e reprova. Repositório renomeado reprova como `MOVIDO`, com o
+Nenhum workflow roda agendado. A conferência dos links externos fica em
+`scripts/check_links.mjs`, para rodar à mão: fora do caminho da PR, porque mergear não
+pode depender da rede de terceiros, e sem agendamento, porque o repositório não tem bot.
+A quebra que ela vigia não vem de commit, então passa despercebida até alguém rodar —
+de preferência ao renomear, apagar ou fechar um repositório de projeto, e antes de
+publicar uma ficha nova. Repositório privado ou apagado responde 404 e reprova. Repositório renomeado reprova como `MOVIDO`, com o
 destino ao lado: o GitHub redireciona o nome antigo, e aceitar o 200 do destino foi como
 o `lake-literature` ficou meses no ar depois de virar `lake-research-map`. Repositório
 arquivado responde 200 e não é pego — o código continua lá. Um 429, 5xx ou erro de rede
@@ -391,8 +393,9 @@ escrever a ficha e, se o projeto receber push depois, a ficha precisa ser atuali
 Todas as Actions são fixadas por **SHA**, com a versão em comentário ao lado. Tag é
 ponteiro móvel, e o `deploy.yml` roda com `pages: write` e `id-token: write`.
 
-**Nenhum bot roda no repositório.** O Dependabot acompanhou `github-actions` e `npm`
-até 2026-12-15 e foi desligado por decisão: as PRs dele, mesmo agrupadas, viravam fila
+**Nenhum bot roda no repositório**, nem workflow agendado: só o `ci.yml`, em pull
+request, e o `deploy.yml`, em push na `main`. O Dependabot acompanhou `github-actions` e
+`npm` até 2026-12-15 e foi desligado por decisão: as PRs dele, mesmo agrupadas, viravam fila
 a desatualizar a cada merge. Atualizar é manual — `npm outdated` para os pacotes, e
 para uma Action o SHA da tag nova com a versão no comentário ao lado, os dois juntos.
 Fixar só não vira congelar se alguém fizer essa revisão de tempos em tempos.
@@ -499,22 +502,22 @@ sensível a espaço, onde o Prettier injetaria whitespace que muda o render) e
 Os riscos com **teste** ao lado deixaram de depender de alguém lembrar: reprovam a PR
 sozinhos. Os demais continuam sendo disciplina.
 
-| Risco                                               | Controle                                                                                                    |
-| --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| Link ou asset sem `url()`                           | **teste** (`html.test.mjs`) — `astro check` e `tsc` não pegam                                               |
-| Divergência entre cartão e legenda de resultado     | ambos leem `src/lib/metric.ts`; **teste** confere kind ↔ regra                                              |
-| Termo em `LAYERS` sem regra `.chain--*`             | **teste** (`styles.test.mjs`), incluindo o atalho `border-left`                                             |
-| Lista de cores divergente entre blocos de tema      | **teste** cobre os três lugares; revisão visual segue valendo para a aparência                              |
-| Contagem do documento atrasada em relação ao código | **teste** cruza a prosa do PRD, do SDD, do README, do CLAUDE.md e a copy da abertura e do dossiê com o dado |
-| Duas grafias da mesma tecnologia virarem duas rotas | `CANONICAS` em `src/lib/stack.ts` **falha o build** em termo desconhecido                                   |
-| Diagrama afirmar camada inexistente                 | **teste** (`content.test.mjs`) confronta cada camada com o texto do caso                                    |
-| Metadado afirmando o que a página não mostra        | **teste** confere `knowsAbout` contra o texto visível                                                       |
-| Ressalva de honestidade removida sem querer         | **teste** exige as cinco literais, nenhuma ficha afirmando produção e "pleno" só como cargo procurado       |
-| PDF desalinhado do manifesto                        | **CI** regenera e exige árvore limpa; sobreposição ainda é revisão visual                                   |
-| Repositório de projeto renomeado ou privado         | `links.yml`, semanal — fora do caminho da PR, de propósito; redirecionamento reprova como `MOVIDO`          |
-| Action com tag reapontada                           | fixadas por SHA; atualização manual, sem bot                                                                |
-| Renomear o job de CI                                | o nome é o contexto exigido pela proteção da `main`                                                         |
-| PR empilhada sobre PR aberta                        | uma PR por vez contra `main`; conferir com `merge-base --is-ancestor`                                       |
+| Risco                                               | Controle                                                                                                                         |
+| --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Link ou asset sem `url()`                           | **teste** (`html.test.mjs`) — `astro check` e `tsc` não pegam                                                                    |
+| Divergência entre cartão e legenda de resultado     | ambos leem `src/lib/metric.ts`; **teste** confere kind ↔ regra                                                                   |
+| Termo em `LAYERS` sem regra `.chain--*`             | **teste** (`styles.test.mjs`), incluindo o atalho `border-left`                                                                  |
+| Lista de cores divergente entre blocos de tema      | **teste** cobre os três lugares; revisão visual segue valendo para a aparência                                                   |
+| Contagem do documento atrasada em relação ao código | **teste** cruza a prosa do PRD, do SDD, do README, do CLAUDE.md e a copy da abertura e do dossiê com o dado                      |
+| Duas grafias da mesma tecnologia virarem duas rotas | `CANONICAS` em `src/lib/stack.ts` **falha o build** em termo desconhecido                                                        |
+| Diagrama afirmar camada inexistente                 | **teste** (`content.test.mjs`) confronta cada camada com o texto do caso                                                         |
+| Metadado afirmando o que a página não mostra        | **teste** confere `knowsAbout` contra o texto visível                                                                            |
+| Ressalva de honestidade removida sem querer         | **teste** exige as cinco literais, nenhuma ficha afirmando produção e "pleno" só como cargo procurado                            |
+| PDF desalinhado do manifesto                        | **CI** regenera e exige árvore limpa; sobreposição ainda é revisão visual                                                        |
+| Repositório de projeto renomeado ou privado         | `node scripts/check_links.mjs`, só à mão — sem agendamento, a quebra espera alguém rodar; redirecionamento reprova como `MOVIDO` |
+| Action com tag reapontada                           | fixadas por SHA; atualização manual, sem bot                                                                                     |
+| Renomear o job de CI                                | o nome é o contexto exigido pela proteção da `main`                                                                              |
+| PR empilhada sobre PR aberta                        | uma PR por vez contra `main`; conferir com `merge-base --is-ancestor`                                                            |
 
 ## Evolução técnica proposta
 
