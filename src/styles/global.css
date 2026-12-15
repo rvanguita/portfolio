@@ -396,6 +396,8 @@ pre { overflow-x: auto; }
   .section, .contact { padding-top: 2rem; margin-top: 1rem; }
   .section--split .section-head { position: static; }
   .project-card, .skill, .tl-row, .certs-group, .doc-rail, .pipeline { break-inside: avoid; margin-bottom: 1.5rem; }
+  /* Título nunca fica sozinho no pé da página, longe do texto que abre. */
+  h2, h3 { break-after: avoid; }
   .doc-rail { margin-top: 1.5rem; }
   .background-certs { border: 0; padding: 1rem 0 0; }
   .foot { margin-top: 1rem; }
