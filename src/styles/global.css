@@ -398,7 +398,12 @@ pre { overflow-x: auto; }
   .spotlight { margin-top: 2rem; }
   .section, .contact { padding-top: 2rem; margin-top: 1rem; }
   .section--split .section-head { position: static; }
-  .project-card, .skill, .tl-row, .certs-group, .doc-rail, .pipeline { break-inside: avoid; margin-bottom: 1.5rem; }
+  .project-card, .skill, .tl-row, .doc-rail, .pipeline { break-inside: avoid; margin-bottom: 1.5rem; }
+  /* O grupo de certificados é mais alto que uma folha: inteiro, ele pulava
+     para a página seguinte, deixava a primeira só com o título e quebrava
+     do mesmo jeito. Ele quebra entre itens, nunca no meio de um. */
+  .certs-group { margin-bottom: 1.5rem; }
+  .certs-group li { break-inside: avoid; }
   /* Título nunca fica sozinho no pé da página, longe do texto que abre. */
   h2, h3 { break-after: avoid; }
   .doc-rail { margin-top: 1.5rem; }
