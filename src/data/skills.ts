@@ -25,7 +25,7 @@ export const skills: SkillGroup[] = [
   {
     title: "Engenharia de Dados",
     summary:
-      "Ingestão, modelagem em camadas e disponibilização: arquitetura medalhão em Delta Lake e DuckDB, orquestração no Airflow, contratos de dados que barram carga suja e CI que roda o pipeline inteiro a cada PR.",
+      "Ingestão, modelagem em camadas e disponibilização: arquitetura medalhão em Delta Lake, DuckDB e MySQL, orquestração no Airflow, contratos de dados que barram carga suja e CI que roda o pipeline inteiro a cada PR.",
     projectIds: ["fastf1", "rotaperfume", "lake-research-map"],
     items: [
       {
@@ -72,9 +72,9 @@ export const skills: SkillGroup[] = [
     projectIds: ["bank-churn"],
     items: [
       { name: "Pandas", projectIds: ["wind-farm"] },
-      { name: "NumPy", projectIds: [] },
+      { name: "NumPy", projectIds: ["lake-research-map"] },
       { name: "Scikit-Learn", projectIds: ["fastf1", "lake-research-map"] },
-      { name: "Statsmodels", projectIds: [] },
+      { name: "Statsmodels", projectIds: ["lake-research-map"] },
       {
         name: "XGBoost / LightGBM",
         projectIds: [

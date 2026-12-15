@@ -40,6 +40,7 @@ const POR_EXTENSO = {
   five: 5,
   nine: 9,
   ten: 10,
+  thirteen: 13,
   fifteen: 15,
 };
 
@@ -66,6 +67,9 @@ const entradas = (read("src/data/timeline.ts").match(/years:\s*"/g) ?? [])
 const comArquitetura = projectFiles.filter(([, md]) =>
   /^architecture:/m.test(md),
 ).length;
+const estudosDeCaso = projectFiles.filter(([, md]) =>
+  /^kind:\s*full\b/m.test(md),
+).length;
 // Sai das rotas construídas, não do vocabulário: o que os documentos publicam é
 // quantas páginas existem, e é o build que decide isso ao aplicar o mínimo de
 // dois projetos.
@@ -81,6 +85,7 @@ test("as contagens publicadas continuam de pé", () => {
   assert.equal(itens, 29, "29 itens de competência");
   assert.equal(certificados, 24, "24 certificados");
   assert.equal(comArquitetura, 5, "5 projetos declaram arquitetura");
+  assert.equal(estudosDeCaso, 10, "10 estudos de caso em Markdown");
   assert.equal(entradas, 9, "9 entradas de trajetória");
   assert.equal(paginasDeTecnologia, 13, "13 páginas de tecnologia");
   // A lista canônica vive em helpers.mjs; styles.test.mjs confere que cada cor
@@ -155,6 +160,11 @@ test("as ressalvas de honestidade continuam literais", () => {
       /incomuns em dados/i,
       "o bank-churn mantém a ressalva de viés do dataset",
     ],
+    [
+      "lake-research-map.md",
+      /em desenvolvimento/i,
+      "o Lake Research Map está em desenvolvimento",
+    ],
   ];
   for (const [file, pattern, why] of cases) {
     const entry = projectFiles.find(([rel]) => rel.endsWith(file));
@@ -162,6 +172,25 @@ test("as ressalvas de honestidade continuam literais", () => {
     // O Markdown quebra linha no meio das frases: normalizar antes de casar,
     // senão a ressalva "incomuns em\ndados" escapa do teste.
     assert.match(entry[1].replace(/\s+/g, " "), pattern, why);
+  }
+});
+
+test("nenhuma ficha afirma produção", () => {
+  // O bank-churn dizia que o XGBoost foi "levado a produção" quando o README do
+  // projeto diz só que ele foi escolhido por ser o mais adequado para implantar.
+  // E o README do Lake Research Map se chama de "production-grade". Nenhum dos
+  // dez projetos roda em produção, então frase que afirme isso é inflação de
+  // escala — copiar a autodescrição de um README não a torna verdadeira. A
+  // ressalva "incomuns em dados de produção real" fala de outra coisa e não casa.
+  const afirmaProducao =
+    /levad[oa] (?:a|à|para) produção|em produção|production[- ]grade|pronto para produção/i;
+  for (const [rel, md] of projectFiles) {
+    const match = md.replace(/\s+/g, " ").match(afirmaProducao);
+    assert.equal(
+      match,
+      null,
+      `${rel}: "${match?.[0]}" afirma produção que o projeto não tem`,
+    );
   }
 });
 
@@ -190,8 +219,8 @@ test("as contagens que os documentos publicam batem com o código", () => {
   // menos uma ocorrência.
   //
   // Os padrões são específicos porque "N projetos" e "N itens" também aparecem
-  // como recorte legítimo — "só os 4 projetos que declaram arquitetura", "as
-  // outras cinco rotas sem lastmod", ou "3 grupos, 24 itens" falando de
+  // como recorte legítimo — "só os 5 projetos com fluxo em camadas", "as
+  // outras 18 rotas sem lastmod", ou "3 grupos, 24 itens" falando de
   // certificados. Os lookbehinds são a lista dos marcadores que abrem um
   // recorte: "só os", "dos", "outros", "outras".
   //
@@ -199,18 +228,18 @@ test("as contagens que os documentos publicam batem com o código", () => {
   // semânticas" no SDD e "nove projetos" no README passavam em silêncio por um
   // padrão que só casa `\d+`, e obrigar a prosa a virar numeral seria dobrar o
   // texto ao regex — o certo é a guarda ler o que os documentos já escrevem.
+  //
+  // A quarta: o número tem de começar onde começa a palavra. Um lookbehind que
+  // barra "outras 18 rotas" no "1" não barra o "8", e o regex recomeça ali e lê
+  // "8 rotas"; do mesmo jeito, "dezenove" contém "nove". Por isso todo padrão
+  // ganha, no `map` abaixo, a exigência de não haver letra nem dígito antes.
   const checagens = [
     [`(?<!outras )(${N}) rotas`, "gi", routes().length, "rotas"],
     [`(${N}) skill items`, "gi", itens, "skill items"],
     [`(${N}) certificate entries`, "gi", certificados, "certificate entries"],
     // Todo "N itens" conta competência, menos a linha dos certificados, que usa
     // a mesma palavra para outra coisa ("3 grupos, 24 itens").
-    [
-      `(?<!3 grupos, )(?<!\\d)(${N}) itens`,
-      "gi",
-      itens,
-      "itens de competência",
-    ],
+    [`(?<!3 grupos, )(${N}) itens`, "gi", itens, "itens de competência"],
     [`(${N}) certificados`, "gi", certificados, "certificados"],
     [
       `(?<!só os )(?<!dos )(?<!outros )(${N}) projetos`,
@@ -249,18 +278,43 @@ test("as contagens que os documentos publicam batem com o código", () => {
       paginasDeTecnologia,
       "páginas de tecnologia",
     ],
+    // A rodada seguinte: os sinônimos com que a prosa conta a mesma coisa. O
+    // décimo projeto entrou e "nove fichas", "9 arquivos Markdown", "ten project
+    // details" e "nine entries" ficaram para trás sem nenhum padrão que os lesse.
+    // "Entries" não entra: "the first three entries" é recorte legítimo, e a
+    // frase que contava as fichas passou a dizer "projects".
+    [
+      `(?<!só as )(?<!das )(?<!outras )(${N}) fichas`,
+      "gi",
+      projectFiles.length,
+      "fichas",
+    ],
+    [
+      `(${N}) arquivos Markdown`,
+      "gi",
+      projectFiles.length,
+      "arquivos Markdown",
+    ],
+    [`(${N}) project details`, "gi", projectFiles.length, "project details"],
+    [`(${N}) estudos de caso`, "gi", estudosDeCaso, "estudos de caso"],
+    [`(${N}) navigable routes`, "gi", routes().length, "navigable routes"],
   ].map(([fonte, flags, esperado, rotulo]) => [
-    new RegExp(fonte, flags),
+    new RegExp(String.raw`(?<![\p{L}\d])` + fonte, `${flags}u`),
     esperado,
     rotulo,
   ]);
 
   const vistos = new Map(checagens.map(([, , rotulo]) => [rotulo, 0]));
+  // Os documentos e a copy escrita à mão. O "Nove projetos públicos" da abertura
+  // e do dossiê sobreviveu ao décimo projeto porque esta lista só tinha os
+  // documentos: a frase mais visível do site era a única sem guarda.
   for (const arquivo of [
     "docs/prd.md",
     "docs/sdd.md",
     "README.md",
     "CLAUDE.md",
+    "src/data/profile.ts",
+    "scripts/dossier-content.json",
   ]) {
     // Normalizar o espaço: o número e o substantivo podem estar em linhas diferentes.
     const texto = read(arquivo).replace(/\s+/g, " ");

@@ -27,7 +27,7 @@ Do not imply that a submitted article has already been accepted or peer reviewed
   contacts, qualifications, dates and the existing PDFs.
 - `src/content/projetos/*.md`: validated content collection. Full entries have a
   Markdown case study with the four beats; light entries use the structured spec.
-  Keep both formats in the schema — but all nine entries are `full` today, so
+  Keep both formats in the schema — but all ten projects are `full` today, so
   `light` exists for a new project with no case study written yet, not for an
   existing one to preserve.
 - `order` controls the catalog; the first three entries appear on the home page.
@@ -96,11 +96,12 @@ Styles live in tokens.css and global.css:
   accent, accent-bright, on-accent, signal, signal-open, layer-raw, layer-bronze,
   layer-silver and layer-gold. Both theme blocks need the identical list or the
   dark mode breaks. The four layer colors name storage layers. The
-  diagram nodes use all four; Readout's medallion ramp covers raw/bronze/silver
-  only, because no project's `metric.sub` has a gold link — so `LAYERS` in
-  Readout and the `.chain--*` rules in global.css must stay in step, or a link
-  renders classed and unstyled. Colour there only ever reinforces a layer name
-  the element already spells out, so it is never the sole carrier of meaning —
+  diagram nodes use all four, and so does Readout's medallion ramp since Lake
+  Research Map's `metric.sub` reaches gold; the stages after it (Embed,
+  Semantic) write into gold without being a layer and stay uncoloured. `LAYERS`
+  in Readout and the `.chain--*` rules in global.css must stay in step, or a
+  link renders classed and unstyled. Colour there only ever reinforces a layer
+  name the element already spells out, so it is never the sole carrier of meaning —
   and a chain link that is not a layer stays deliberately uncoloured. The button
   foreground uses on-accent in both themes.
   Define colors in tokens.css; derive component variations with color-mix.
@@ -111,7 +112,7 @@ Styles live in tokens.css and global.css:
   from print silently keeps its screen value on paper (this is how --layer-gold
   was left out when it was introduced). theme-color must track --paper too.
 - Archivo Variable for display, IBM Plex Sans 400/500 for body and UI, IBM Plex
-  Mono 400/500 for technologies and metadata. Self-hosted fontsource packages.
+  Mono 400 for technologies and metadata. Self-hosted fontsource packages.
 - Text needs 4.5:1 and control borders 3:1. Distinguish dark surfaces through
   luminance and borders; retain visible keyboard focus in both themes.
 - Body text is at least 16 px, regular controls at least 14 px. Reserve 12–13 px
@@ -147,10 +148,11 @@ test that has never gone red is not a guard.
 
 Check all generated pages, internal links, certificate/dossier URLs, project order
 and metadata. Preserve all 29 skill items, ten projects and 24 certificate entries.
-Keep generated diagnostic reports out of formatting checks through .prettierignore;
-do not remove user files as cleanup.
+Keep generated diagnostic reports (`report.*.json`) out of git through .gitignore
+and out of formatting checks through .prettierignore; do not remove user files as
+cleanup.
 
-Node 24.20.0 is pinned in mise.toml and both workflows. Astro 7 uses
+Node 24.20.0 is pinned in mise.toml and every workflow. Astro 7 uses
 compressHTML: true, which collapses the generated HTML — whitespace between inline
 elements is significant, which is why the files sensitive to it sit outside Prettier
 (see .prettierignore). Import Zod from astro/zod;

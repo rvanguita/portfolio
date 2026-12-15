@@ -44,7 +44,7 @@ const schema = {
   name: data.title,
   description: data.summary,
   url: absoluteUrl(url(`/projetos/${entry.id}/`), Astro.site),
-  programmingLanguage: data.stack.split(" · "),
+  programmingLanguage: tecnologiasDe(data.stack),
   about: data.category.split(" · "),
   // O tipo de resultado, no mesmo vocabulário que o cartão e a legenda usam.
   creativeWorkStatus: METRIC_TAG[data.metricKind],
@@ -180,7 +180,7 @@ const breadcrumb = {
       </aside>
 
       {
-        /* O diagrama sai do frontmatter do próprio projeto: quatro dos nove
+        /* O diagrama sai do frontmatter do próprio projeto: cinco dos dez
            têm arquitetura em camadas de verdade e passam a mostrá-la, em vez
            de descrever Raw/Bronze/Silver só em prosa. */
         data.architecture && (

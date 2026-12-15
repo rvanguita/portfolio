@@ -45,11 +45,13 @@ const subText = subParts.join(" · ");
 // etapas de negócio ("propensão · previsão · write-back") fica neutra, porque
 // ali a cor não significaria nada.
 //
-// A lista para em silver porque é onde o CSS para: cada termo aqui precisa ter
+// As quatro camadas de armazenamento, e só elas: cada termo aqui precisa ter
 // uma regra `.chain--<termo>` em global.css, senão o elo sai classificado e sem
-// estilo. Gold só existe no diagrama (.pipeline-node--gold); nenhum `sub` de
-// projeto usa camada gold. Ao acrescentar um termo, acrescente a regra também.
-const LAYERS = ["raw", "bronze", "silver"] as const;
+// estilo. Gold entrou quando o Lake Research Map passou a escrever a própria
+// cadeia; as etapas que vêm depois dela ("Embed", "Semantic") gravam na gold e
+// não são camada, então ficam neutras. Ao acrescentar um termo, acrescente a
+// regra também.
+const LAYERS = ["raw", "bronze", "silver", "gold"] as const;
 const layerOf = (step: string) =>
   LAYERS.find((l) => new RegExp(`^${l}\\b`, "i").test(step.trim()));
 ---

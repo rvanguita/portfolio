@@ -140,8 +140,10 @@ O fluxo existente permanece no GitHub Pages: push em `main` executa
 `.github/workflows/deploy.yml`, que usa `npm ci`, gera `dist/` e publica o site.
 
 Pull requests para `main` executam `.github/workflows/ci.yml`: formatação,
-build e tipos. Use PRs para integrar mudanças; não é necessária outra plataforma
-de hospedagem.
+build, tipos, a suíte de invariantes e a validação do dossiê, que é regenerado e
+precisa sair idêntico ao PDF versionado. Use PRs para integrar mudanças; não é
+necessária outra plataforma de hospedagem. Fora do caminho da PR, o
+`.github/workflows/links.yml` confere toda semana os links dos repositórios.
 
 ## Licença
 

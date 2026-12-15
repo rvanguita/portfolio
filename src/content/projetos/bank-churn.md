@@ -53,7 +53,7 @@ combinação que a análise exploratória já apontava como relevante.
 Três modelos de gradient boosting — **CatBoost**, **LightGBM** e **XGBoost** —
 foram comparados com validação cruzada. O CatBoost teve o melhor ROC AUC, mas com
 inferência cerca de **5×** mais lenta; para um ganho marginal de métrica, o
-XGBoost foi o modelo levado a produção.
+XGBoost ficou como modelo final, o mais adequado para uma implantação.
 
 ## Resultado
 

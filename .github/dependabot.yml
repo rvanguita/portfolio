@@ -1,6 +1,12 @@
 # Fixar as Actions por SHA protege contra tag reapontada, mas sem atualização
 # automática fixar vira congelar. O Dependabot reabre o SHA quando sai versão
 # nova, mantendo o comentário da versão ao lado.
+#
+# Agrupado: sem grupo, cada pacote abria a sua PR, e com a proteção da `main`
+# exigindo branch atualizada cada merge desatualizava as outras — seis PRs
+# verdes chegaram a ficar paradas ao mesmo tempo. Agora são no máximo três por
+# mês — Actions, fontes e o resto do npm em minor/patch —, e major de npm
+# continua sozinho, porque é onde mora a quebra.
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -9,6 +15,10 @@ updates:
       interval: monthly
     commit-message:
       prefix: "chore"
+    groups:
+      actions:
+        patterns:
+          - "*"
 
   - package-ecosystem: npm
     directory: /
@@ -18,9 +28,16 @@ updates:
       prefix: "chore"
     groups:
       # Os cinco pacotes de fonte andam juntos; agrupar evita cinco PRs por mês.
+      # Vem antes do grupo geral porque o pacote entra no primeiro que casar.
       fontsource:
         patterns:
           - "@fontsource*"
+      minor-e-patch:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
     ignore:
       # prettier-plugin-astro 1.0.0 quebra a abertura. Ele reformata
       # `<h1>{roleShort}<span>.</span></h1>` em três linhas, e com compressHTML
