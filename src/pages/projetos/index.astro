@@ -11,7 +11,7 @@ const projects = (await getCollection("projetos")).sort(
 
 <Layout
   title="Projetos de Engenharia de Dados · Rene Anguita"
-  description="Nove projetos de Engenharia de Dados (Data Engineering): pipelines, lakehouses, MLOps e otimização — com problema, decisão técnica, resultado e código aberto."
+  description={`${projects.length} projetos de Engenharia de Dados (Data Engineering): pipelines, lakehouses, MLOps e otimização — com problema, decisão técnica, resultado e código aberto.`}
   current="projetos"
 >
   <div class="page">

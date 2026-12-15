@@ -221,8 +221,8 @@ Um projeto entra quando:
 6. **as ressalvas do próprio projeto vêm junto** — experimental, submetido, em
    desenvolvimento, viés de dataset —, literais e não suavizadas na passagem.
 
-O que **não** é critério: ter dado grande, ter métrica boa ou ter terminado. Três dos dez
-não têm métrica aferida e um está em desenvolvimento. O tipo de resultado existe justamente
+O que **não** é critério: ter dado grande, ter métrica boa ou ter terminado. Só três dos dez
+têm métrica aferida, e dois estão em desenvolvimento. O tipo de resultado existe justamente
 para que esses entrem sem precisar fingir o que não são.
 
 Consequência mecânica de acrescentar um: as contagens se movem no PRD, no SDD, no README e

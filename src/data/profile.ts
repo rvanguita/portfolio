@@ -12,7 +12,7 @@ export const profile = {
   /** Proposta de valor com <strong>; renderizada via set:html. */
   leadHtml:
     "Rigor de pesquisa aplicado a <strong>pipelines e lakehouses</strong>. " +
-    "Nove projetos públicos com código aberto.",
+    "Dez projetos públicos com código aberto.",
   highlights: ["Python", "SQL", "PySpark", "Delta Lake", "Airflow"],
   availability:
     "Busco posições de Engenheiro de Dados pleno, Cientista de Dados ou ML Engineer.",
