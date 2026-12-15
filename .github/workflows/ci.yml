@@ -10,6 +10,12 @@ on:
 permissions:
   contents: read
 
+# Um push novo no mesmo PR cancela a validação anterior, que já não fala do
+# código atual.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     # Nome mantido para casar com o status check exigido na proteção da branch main.
