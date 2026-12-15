@@ -264,6 +264,9 @@ pre { overflow-x: auto; }
 .doc-body ul, .doc-body ol { margin-top: var(--s-4); padding-left: var(--s-5); list-style: disc; }
 .doc-body li + li { margin-top: var(--s-2); }
 .doc-figure { grid-column: 1 / -1; }
+/* Com diagrama, ele ocupa a segunda linha logo abaixo do cabeçalho, e o trilho
+   desce junto com o texto para a terceira. */
+.doc:has(> .doc-figure) .doc-rail { grid-row: 3; }
 .spec { display: grid; grid-template-columns: minmax(0, 6rem) minmax(0, 1fr); gap: var(--s-5); align-content: start; }
 .spec dt { font-weight: 500; color: var(--ink); }
 .spec dd { margin: 0; color: var(--ink-soft); }
@@ -339,7 +342,7 @@ pre { overflow-x: auto; }
   .spotlight { max-width: 38rem; width: 100%; }
   .section--split, .doc { grid-template-columns: minmax(0, 1fr); }
   .section--split .section-head { position: static; }
-  .doc-rail { grid-column: 1; grid-row: auto; }
+  .doc-rail, .doc:has(> .doc-figure) .doc-rail { grid-column: 1; grid-row: auto; }
   .legend { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .skill { grid-template-columns: minmax(0, 1fr); gap: var(--s-3); }
   .background { grid-template-columns: minmax(0, 1fr); }
