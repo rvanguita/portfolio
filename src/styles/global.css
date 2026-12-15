@@ -14,7 +14,9 @@ p, li, dd, a { overflow-wrap: anywhere; }
 a { color: var(--accent); text-underline-offset: .25em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
 strong { font-weight: 500; color: var(--ink); }
-code, kbd, samp { font-family: var(--font-mono); font-size: .9em; background: var(--paper); padding: .1em .35em; border-radius: .25rem; }
+/* Mesmo tom das etiquetas de tecnologia. Com o --paper de antes o fundo sumia
+   na página e o padding virava espaço solto ("raw , bronze ,"). */
+code, kbd, samp { font-family: var(--font-mono); font-size: .9em; background: color-mix(in srgb, var(--accent) 6%, var(--well)); padding: .1em .35em; border-radius: .25rem; }
 pre { overflow-x: auto; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; border-radius: 2px; }
 ::selection { background: color-mix(in srgb, var(--accent) 18%, transparent); }
@@ -55,7 +57,7 @@ pre { overflow-x: auto; }
 :root:has(#theme-toggle:checked) .theme-icon--moon { display: none !important; }
 
 /* Abertura: identidade e contato primeiro, uma entrega concreta ao lado. */
-.hero { display: grid; grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr); align-items: start; gap: clamp(2rem, 5vw, 5rem); max-width: var(--page); margin-inline: auto; padding: clamp(2.5rem, 5vw, 4.5rem) var(--gutter) var(--s-8); }
+.hero { display: grid; grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 5vw, 5rem); max-width: var(--page); margin-inline: auto; padding: clamp(2.5rem, 5vw, 4.5rem) var(--gutter) var(--s-8); }
 .hero-copy { min-width: 0; }
 .hero-status { display: flex; align-items: center; gap: .6rem; color: var(--signal); font-size: var(--fs-sm); }
 .hero-status::before { content: ""; width: .45rem; height: .45rem; border-radius: 50%; background: currentColor; flex: none; }
@@ -82,7 +84,7 @@ pre { overflow-x: auto; }
 .button--primary:hover { background: var(--accent-bright); border-color: var(--accent-bright); }
 .button--secondary { color: var(--ink); background: transparent; border-color: var(--rule-strong); }
 .button--secondary:hover { color: var(--accent); border-color: var(--accent); background: color-mix(in srgb, var(--accent) 4%, transparent); }
-.text-link, .backlink { display: inline-flex; align-items: center; gap: .6rem; max-width: 100%; min-height: 44px; font-size: var(--fs-sm); font-weight: 500; text-decoration: none; }
+.text-link, .backlink { display: inline-flex; align-items: center; gap: .4rem; max-width: 100%; min-height: 44px; font-size: var(--fs-sm); font-weight: 500; text-decoration: none; }
 .text-link:hover { text-decoration: underline; }
 .backlink { color: var(--ink-soft); }
 .backlink:hover { color: var(--accent); }
@@ -94,18 +96,24 @@ pre { overflow-x: auto; }
    não o sinal. */
 .trilha ol { display: flex; flex-wrap: wrap; align-items: center; column-gap: .55rem; font-family: var(--font-mono); font-size: var(--fs-sm); }
 .trilha li { display: flex; align-items: center; min-width: 0; max-width: 100%; }
-.trilha li + li::before { content: "\203A"; margin-right: .55rem; color: var(--rule-strong); }
+/* O separador vai no fim do item anterior: quando a trilha quebra no celular,
+   a linha nova abre com o nome da página, não com o sinal. */
+.trilha li:not(:last-child)::after { content: "\203A"; margin-left: .55rem; color: var(--rule-strong); }
 /* Alt vazio, para o leitor de tela ouvir a lista e não o sinal. Vem em regra
    própria de propósito: onde `content: x / ""` não é suportado a declaração
    inteira cai, e a regra acima mantém o separador visível. */
-.trilha li + li::before { content: "\203A" / ""; }
+.trilha li:not(:last-child)::after { content: "\203A" / ""; }
 .trilha a { display: inline-flex; align-items: center; min-height: 44px; min-width: 0; color: var(--ink-soft); text-decoration: none; }
 .trilha a:hover { color: var(--accent); text-decoration: underline; }
 .trilha [aria-current="page"] { min-width: 0; color: var(--ink); }
 .tech-tags { display: flex; flex-wrap: wrap; gap: .5rem; }
 .tech-tags li { max-width: 100%; font-family: var(--font-mono); font-size: var(--fs-sm); line-height: 1.5; padding: .25rem .55rem; border-radius: .3rem; background: color-mix(in srgb, var(--accent) 6%, var(--well)); color: var(--ink-soft); }
-.hero-tech li { padding: 0; background: none; color: var(--ink); }
-.hero-tech li + li::before { content: "·"; display: inline-block; margin-right: .5rem; color: var(--ink-soft); }
+.hero-tech li { padding: 0; background: none; color: var(--ink); white-space: nowrap; }
+/* O separador vai no fim do item anterior, não no começo do seguinte: assim a
+   quebra de linha nunca abre com "·". Alt vazio em regra própria, como na
+   trilha, para o leitor de tela não ler o ponto. */
+.hero-tech li:not(:last-child)::after { content: "·"; display: inline-block; margin-left: .5rem; color: var(--ink-soft); }
+.hero-tech li:not(:last-child)::after { content: "·" / ""; }
 
 /* Diagrama semântico: conexões seguem a ordem real das camadas. */
 .pipeline { --node-gap: .8rem; display: grid; grid-template-columns: minmax(0, 1fr); padding: var(--s-5); border: 1px solid var(--rule); border-radius: var(--radius-sm); background: var(--well); }
@@ -141,8 +149,21 @@ pre { overflow-x: auto; }
 .project-outcome { margin-top: auto; }
 .project-tech { padding-top: .25rem; }
 .project-links { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem; padding-top: var(--s-3); border-top: 1px solid var(--rule); }
-.project-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--fs-sm); font-weight: 500; text-decoration: none; }
+.project-links a { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; font-size: var(--fs-sm); font-weight: 500; text-decoration: none; }
 .project-links a:hover { text-decoration: underline; }
+/* Faixas alinhadas entre os cards de uma linha: título, resumo, resultado,
+   etiquetas e links começam na mesma altura, e o resultado de um card fica na
+   linha do resultado do vizinho. São as seis filhas do Channels, nessa ordem;
+   um card com outra quantidade desalinha a linha inteira. Sem subgrid, vale o
+   flex acima, com o resultado empurrado para baixo. O resultado não estica,
+   ou a régua da esquerda cresceria até a altura do maior da linha; etiquetas
+   e links encostam no topo da faixa, ou a linha flexível esticaria as
+   etiquetas e centralizaria os links quando o vizinho ocupa duas linhas. */
+@supports (grid-template-rows: subgrid) {
+  .project-card { display: grid; grid-row: span 6; grid-template-rows: subgrid; }
+  .project-outcome { margin-top: 0; align-self: start; }
+  .project-tech, .project-links { align-content: start; }
+}
 
 /* Evidências distintas, sem transformar escopo de arquitetura em métrica. */
 .metric { display: grid; grid-template-columns: minmax(0, 1fr); gap: .35rem; padding: var(--s-4) 0 var(--s-4) var(--s-4); border-left: 2px solid var(--rule); }
@@ -193,11 +214,10 @@ pre { overflow-x: auto; }
 .tech-link { display: block; min-width: 44px; box-sizing: content-box; margin: -.72rem -.55rem; padding: .72rem .55rem; text-align: center; color: inherit; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: .2em; }
 .tech-link:hover { color: var(--accent); text-decoration-color: currentColor; }
 .skill-evidence { display: flex; flex-wrap: wrap; gap: 0 var(--s-5); margin-top: .5rem; }
-.skill-evidence a { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; font-size: var(--fs-sm); text-decoration: none; }
+.skill-evidence a { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; font-size: var(--fs-sm); text-decoration: none; }
 .skill-evidence a:hover { text-decoration: underline; }
 .skills--compact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--s-7); }
 .skills--compact .skill { display: flex; flex-direction: column; gap: var(--s-3); }
-.skills--compact .skill:first-child .skill-head h3 { color: var(--accent); }
 
 /* Formação resumida na home e trajetória completa nas páginas internas. */
 .background { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--s-7); padding: clamp(1.25rem, 3vw, 2.5rem); border-radius: var(--radius); background: var(--well); border: 1px solid var(--rule); }
@@ -249,6 +269,9 @@ pre { overflow-x: auto; }
 .doc-body ul, .doc-body ol { margin-top: var(--s-4); padding-left: var(--s-5); list-style: disc; }
 .doc-body li + li { margin-top: var(--s-2); }
 .doc-figure { grid-column: 1 / -1; }
+/* Com diagrama, ele ocupa a segunda linha logo abaixo do cabeçalho, e o trilho
+   desce junto com o texto para a terceira. */
+.doc:has(> .doc-figure) .doc-rail { grid-row: 3; }
 .spec { display: grid; grid-template-columns: minmax(0, 6rem) minmax(0, 1fr); gap: var(--s-5); align-content: start; }
 .spec dt { font-weight: 500; color: var(--ink); }
 .spec dd { margin: 0; color: var(--ink-soft); }
@@ -278,7 +301,7 @@ pre { overflow-x: auto; }
 .foot-name { font-family: var(--font-display); font-size: var(--fs-md); font-weight: 600; }
 .foot-role { margin-top: .25rem; color: var(--ink-soft); font-size: var(--fs-sm); }
 .foot-links { display: flex; flex-wrap: wrap; gap: 0 var(--s-5); }
-.foot-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--fs-sm); text-decoration: none; }
+.foot-links a { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; font-size: var(--fs-sm); text-decoration: none; }
 .foot-links a:hover { text-decoration: underline; }
 .foot-colofon { margin-top: var(--s-5); padding-top: var(--s-5); border-top: 1px solid var(--rule); max-width: var(--measure); }
 .foot-colofon p { font-size: var(--fs-sm); color: var(--ink-soft); }
@@ -324,7 +347,7 @@ pre { overflow-x: auto; }
   .spotlight { max-width: 38rem; width: 100%; }
   .section--split, .doc { grid-template-columns: minmax(0, 1fr); }
   .section--split .section-head { position: static; }
-  .doc-rail { grid-column: 1; grid-row: auto; }
+  .doc-rail, .doc:has(> .doc-figure) .doc-rail { grid-column: 1; grid-row: auto; }
   .legend { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .skill { grid-template-columns: minmax(0, 1fr); gap: var(--s-3); }
   .background { grid-template-columns: minmax(0, 1fr); }
@@ -373,6 +396,8 @@ pre { overflow-x: auto; }
   .section, .contact { padding-top: 2rem; margin-top: 1rem; }
   .section--split .section-head { position: static; }
   .project-card, .skill, .tl-row, .certs-group, .doc-rail, .pipeline { break-inside: avoid; margin-bottom: 1.5rem; }
+  /* Título nunca fica sozinho no pé da página, longe do texto que abre. */
+  h2, h3 { break-after: avoid; }
   .doc-rail { margin-top: 1.5rem; }
   .background-certs { border: 0; padding: 1rem 0 0; }
   .foot { margin-top: 1rem; }

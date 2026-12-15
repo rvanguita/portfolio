@@ -16,15 +16,17 @@ import { url } from "@lib/url";
         <a
           href={profile.links.linkedin}
           target="_blank"
-          rel="noopener noreferrer">LinkedIn ↗</a
+          rel="noopener noreferrer"
+          >LinkedIn <span aria-hidden="true">↗</span></a
         >
         <a href={profile.links.github} target="_blank" rel="noopener noreferrer"
-          >GitHub ↗</a
+          >GitHub <span aria-hidden="true">↗</span></a
         >
         <a
           href={url(profile.links.dossie)}
           target="_blank"
-          rel="noopener noreferrer">Dossiê profissional (PDF) ↓</a
+          rel="noopener noreferrer"
+          >Dossiê profissional (PDF) <span aria-hidden="true">↓</span></a
         >
       </nav>
     </div>
@@ -41,7 +43,8 @@ import { url } from "@lib/url";
         class="text-link"
         href={profile.links.repo}
         target="_blank"
-        rel="noopener noreferrer">Código deste site ↗</a
+        rel="noopener noreferrer"
+        >Código deste site <span aria-hidden="true">↗</span></a
       >
     </div>
     <p class="foot-bottom">© {new Date().getFullYear()} {profile.name}</p>

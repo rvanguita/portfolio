@@ -116,6 +116,22 @@ const breadcrumb = {
       </header>
 
       {
+        /* O diagrama sai do frontmatter do próprio projeto: cinco dos dez
+           têm arquitetura em camadas de verdade e passam a mostrá-la, em vez
+           de descrever Raw/Bronze/Silver só em prosa. Vem logo depois do
+           cabeçalho: é o resumo visual do projeto, e quem passa o olho vê a
+           arquitetura antes do texto, não no fim dele. */
+        data.architecture && (
+          <Pipeline
+            architecture={data.architecture}
+            variant="full"
+            class="doc-figure"
+            headingId="pipeline-ficha"
+          />
+        )
+      }
+
+      {
         data.kind === "full" ? (
           <div class="doc-body">
             <Content />
@@ -178,20 +194,6 @@ const breadcrumb = {
           </ul>
         </div>
       </aside>
-
-      {
-        /* O diagrama sai do frontmatter do próprio projeto: cinco dos dez
-           têm arquitetura em camadas de verdade e passam a mostrá-la, em vez
-           de descrever Raw/Bronze/Silver só em prosa. */
-        data.architecture && (
-          <Pipeline
-            architecture={data.architecture}
-            variant="full"
-            class="doc-figure"
-            headingId="pipeline-ficha"
-          />
-        )
-      }
     </article>
 
     <nav class="doc-nav" aria-label="Outros projetos">

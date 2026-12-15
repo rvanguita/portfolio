@@ -10,7 +10,7 @@ summary: >-
   Detectar transações fraudulentas de cartão num dataset real fortemente
   desbalanceado, sem se deixar enganar por métricas infladas.
 metric:
-  label: fraude
+  label: fraude nos dados
   value: "0,17%"
   sub: 284.807 registros · em desenvolvimento
 stack: Python · XGBoost · Optuna · SMOTE/ADASYN · SHAP · TensorFlow (LSTM)

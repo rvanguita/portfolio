@@ -15,8 +15,8 @@ metric:
   sub: ROC AUC 0,948 · multiclasse ≈ 0,62
 stack: Python · NLTK/RSLP · TF-IDF · XGBoost · Optuna · SHAP
 repos:
-  - label: Notebook que produz a métrica
-    url: https://github.com/rvanguita/sentiment-identification-nlp/blob/main/main.ipynb
+  - label: Resultados no README
+    url: https://github.com/rvanguita/sentiment-identification-nlp#model-training-and-evaluation
   - label: GitHub
     url: https://github.com/rvanguita/sentiment-identification-nlp
 description: >-
@@ -65,7 +65,8 @@ o que permite ao consumidor decidir quando não confiar.
 
 ## Resultado
 
-No recorte binário: **F1 de 0,885** e **ROC AUC de 0,948**.
+No recorte binário, em validação cruzada estratificada: **F1 de 0,885** e **ROC AUC
+de 0,948**.
 
 No multiclasse, o F1 cai para **≈ 0,62**. Essa queda é o resultado do experimento, não um
 efeito colateral dele — acrescentar uma classe sub-representada custa caro, e o número

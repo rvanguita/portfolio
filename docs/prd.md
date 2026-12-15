@@ -1,11 +1,8 @@
 # PRD — Portfólio de Engenharia de Dados
 
 > **Sobre os documentos desta pasta.** Este PRD e o [SDD](./sdd.md) são os
-> documentos vigentes e descrevem o produto **como ele é hoje**.
-> [`historico/`](./historico/) guarda o plano de simplificação
-> (`future-simple-portfolio-*.md`) e o relatório da rodada que o precedeu. Esse
-> plano foi **avaliado cláusula por cláusula e está atendido** pelo estado atual;
-> onde a letra dele divergir do que está aqui, **vale o estado atual**.
+> documentos vigentes e descrevem o produto **como ele é hoje**. Planos de
+> rodadas anteriores já atendidos saíram da pasta; o histórico do git os guarda.
 
 ## Contexto
 

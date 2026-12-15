@@ -112,3 +112,24 @@ test("toda página declara canonical e título próprio", () => {
     titles.add(title[1]);
   }
 });
+
+test("↗ não marca link para página interna", () => {
+  // A seta ↗ diz "isto sai do site": outro domínio, e-mail ou um PDF aberto
+  // em outra aba. Link para página do próprio site leva →. As competências
+  // apontaram fichas internas com ↗ até a revisão de 2026-12-15.
+  let vistos = 0;
+  for (const [rel, html] of pages()) {
+    for (const [, attrs, body] of html.matchAll(
+      /<a\b([^>]*)>([\s\S]*?)<\/a>/g,
+    )) {
+      if (!body.includes("↗")) continue;
+      vistos++;
+      const href = attrs.match(/href="([^"]*)"/)?.[1] ?? "";
+      const caminho = href.split(/[?#]/)[0];
+      const interna = href.startsWith(BASE) && !/\.pdf$/i.test(caminho);
+      assert.ok(!interna, `${rel}: "${href}" é página interna e leva ↗`);
+    }
+  }
+  // Sem isso, um build sem nenhuma seta passaria em silêncio.
+  assert.ok(vistos > 0, "nenhum link com ↗ no build: o teste não olhou nada");
+});

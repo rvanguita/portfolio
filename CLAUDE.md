@@ -43,7 +43,9 @@ Do not imply that a submitted article has already been accepted or peer reviewed
   dist/404.html at the root, not a directory — that is the file GitHub Pages serves.
   It is why the build reports 29 pages for 28 navigable routes.
 - `src/components/layout/`: shared layout, metadata, header, theme and footer.
-- `src/components/panels/`: Channels renders project cards; Readout renders
+- `src/components/panels/`: Channels renders project cards — six children per
+  card, aligned across a row by subgrid, so adding or removing one means changing
+  the `span 6` in global.css; Readout renders
   contextual results, including nonnumeric architecture or scope; MetricLegend
   publishes the four result types at the end of the catalog; Skills renders
   capability descriptions and links to evidence, with all items on its full page.
@@ -77,6 +79,11 @@ Every internal link and public asset reference must use `url()` from
 `src/lib/url.ts` to preserve the `/portfolio/` base. Canonical and social metadata
 use Astro.site. Preserve the existing social image and PDF resources.
 
+Link arrows carry meaning: `→` goes to a page of this site, `↗` leaves it (another
+domain, mailto, a PDF in a new tab), `↓` downloads or scrolls down. Put the arrow in
+`<span aria-hidden="true">` and let the link's `gap` space it; a test fails any `↗`
+on a link to an internal page.
+
 Use aliases for imports between directories: `@/`, `@components/`, `@data/`,
 `@lib/`, `@styles/`. Same-folder imports may be relative.
 
@@ -87,7 +94,9 @@ requested. The only script in production HTML is static JSON-LD.
 ## Design workflow
 
 Before structural/visual Astro edits or changes in src/styles, read and apply
-`.claude/skills/frontend-design/SKILL.md`. Plain copy edits do not need it.
+the `frontend-design` skill (the official Claude Code plugin's SKILL.md; the
+old vendored copy under `.claude/skills/` is gone). Plain copy edits do not
+need it.
 The accepted user design direction supersedes earlier measurement-panel styling.
 
 Styles live in tokens.css and global.css:

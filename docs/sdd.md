@@ -1,9 +1,8 @@
 # SDD — Implementação do portfólio
 
 > **Sobre os documentos desta pasta.** Este SDD e o [PRD](./prd.md) são os
-> documentos vigentes e descrevem a implementação **como ela é hoje**.
-> [`historico/`](./historico/) guarda o plano de simplificação, avaliado e
-> atendido. Onde a letra dele divergir do que está aqui, **vale o estado atual**.
+> documentos vigentes e descrevem a implementação **como ela é hoje**. Planos de
+> rodadas anteriores já atendidos saíram da pasta; o histórico do git os guarda.
 
 ## Decisão técnica
 
@@ -61,7 +60,7 @@ scripts/                 generate_dossier.py, check_dossier.py, check_links.mjs,
                          dossier-content.json
                          (as dependências vêm de requirements-pdf.txt, na raiz)
 public/                  assets, certificates (24 PDFs), icon.svg, icon.png,
-                         robots.txt, .nojekyll
+                         robots.txt
 ```
 
 ## Referência de arquivos
@@ -225,6 +224,11 @@ Regras que o componente e o CSS assumem:
 Os outros cinco projetos, sem fluxo em camadas, **não** têm diagrama, e isso é
 decisão de produto: inventar pipeline onde não há contraria a regra de fidelidade.
 
+Na ficha, o diagrama vem **logo depois do cabeçalho**, antes do estudo de caso: é o
+resumo visual do projeto, e quem passa o olho vê a arquitetura antes do texto. O trilho
+desce para a linha do texto por `.doc:has(> .doc-figure) .doc-rail`; as fichas sem
+`architecture` seguem com cabeçalho, texto e trilho lado a lado.
+
 ## Vocabulário canônico da stack
 
 `stack` é uma linha só no frontmatter, fatiada por `" · "`. Enquanto ela servia para
@@ -281,6 +285,26 @@ permite mudar de tema. Um teste impede que `tokens.css` reintroduza um
 atualizados quando aquele token mudar. O `theme-color` é único e corresponde ao
 bloco claro; o checkbox CSS não altera essa meta sem JavaScript.
 
+### Cards, setas e separadores
+
+- **Cards alinhados por faixa.** Dentro de `@supports (grid-template-rows: subgrid)`,
+  `.project-card` ocupa seis linhas da grade do `Channels` — as seis filhas do card:
+  categoria, título, resumo, resultado, etiquetas e links. Assim título, resultado e
+  links começam na mesma altura em toda a linha. Mudar a quantidade de filhas exige
+  mudar o `span 6`. O resultado não estica (`align-self: start`), ou a régua da esquerda
+  cresceria até o maior da linha; etiquetas e links encostam no topo da faixa
+  (`align-content: start`). Sem subgrid, vale o flex com o resultado empurrado para baixo.
+- **Setas.** `→` leva a uma página do próprio site; `↗` sai dele (outro domínio, e-mail
+  ou PDF em outra aba); `↓` baixa um arquivo ou desce na página. A seta vai num
+  `<span aria-hidden="true">`, e o espaço antes dela é o `gap` do link (`.4rem`): num
+  `inline-flex` o espaço do texto colapsa e a seta gruda. A suíte reprova `↗` em link
+  para página interna.
+- **Separadores** gerados por CSS (o `·` das tecnologias do hero, o `›` da trilha) vão no
+  fim do item anterior, com alt vazio: quando a linha quebra, a seguinte abre com o
+  item, nunca com o sinal.
+- `code` no meio do texto usa o tom das etiquetas de tecnologia. Com `--paper`, o fundo
+  some na página e o padding vira espaço solto antes da pontuação.
+
 ### A armadilha de especificidade
 
 `.metric-chain li[class*="chain--"]` tem especificidade maior que `.chain--raw`.
@@ -301,6 +325,8 @@ regras de variação por especificidade.
 - um `<h1>` por página, com hierarquia real de heading;
 - diagrama é `<figure>` com `<ol>` — a ordem das camadas é informação, não
   estilo;
+- setas em `aria-hidden` e separadores gerados com alt vazio: o leitor de tela lê o
+  link e a lista, não o sinal;
 - nunca hide de overflow para esconder problema de layout.
 
 ## Metadados e SEO
@@ -368,7 +394,8 @@ usa uma posição independente que possa sobrepor o texto.
 O `ci.yml` roda, nesta ordem: `format:check`, `build`, `check`, `test`,
 `dossier:check` e `dossier:generate` seguido de `git diff --exit-code`. A suíte vem
 depois do `build` porque lê `dist/`. O `uv` é instalado no job por `astral-sh/setup-uv`,
-para os scripts do dossiê.
+para os scripts do dossiê. Um grupo de concorrência por PR cancela a validação anterior
+quando chega um push novo; o nome do job não muda.
 
 Os dois últimos passos se complementam: o `dossier:check` pega um PDF estruturalmente
 quebrado, mas **não compara o PDF com o manifesto** — ele nunca abre o JSON. Quem pega
@@ -446,7 +473,7 @@ humana, nunca pelo pipeline. Cobre hoje:
 | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `styles.test.mjs`  | as 15 cores nos três lugares; nenhum `@media prefers-color-scheme` redefinindo cor; `theme-color` ≡ `--paper`; `LAYERS` ≡ `.chain--*`; a regra base da cadeia sem o atalho `border-left`; cada `metricKind` com a sua regra; movimento só dentro do guard                                                                                    |
 | `content.test.mjs` | as contagens publicadas e as que a prosa dos documentos e a copy da abertura e do dossiê repetem, inclusive por extenso; certificado referenciado existindo em `public/`; fidelidade dos diagramas; `knowsAbout` com lastro no texto visível; as cinco ressalvas literais; nenhuma ficha afirmando produção; "pleno" só como cargo procurado |
-| `html.test.mjs`    | base em toda referência interna; toda referência resolvendo para arquivo real; todo `<script>` é `application/ld+json`, nenhum executável; um `<h1>` por página sem pular nível; canonical e título próprio por página                                                                                                                       |
+| `html.test.mjs`    | base em toda referência interna; toda referência resolvendo para arquivo real; todo `<script>` é `application/ld+json`, nenhum executável; um `<h1>` por página sem pular nível; canonical e título próprio por página; nenhum link com `↗` para página interna                                                                              |
 
 Quatro detalhes que custaram tempo e não devem ser refeitos: os blocos de tema são
 varridos **contando chaves**, para reconhecer também regras aninhadas; o Markdown
