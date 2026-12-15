@@ -16,8 +16,8 @@ leadHtml: >-
   deixado o banco no período coberto pelos dados.
 metric:
   label: ROC AUC
-  value: "0,936"
-  sub: acurácia 0,904 · MCC 0,67
+  value: "0,929"
+  sub: acurácia 0,90 · MCC 0,66
 stack: Python · CatBoost · LightGBM · XGBoost · SHAP · MLflow · Docker
 repos:
   - label: Notebook que produz a métrica
@@ -26,7 +26,7 @@ repos:
     url: https://github.com/rvanguita/bank-customer-churn
 description: >-
   Estudo de caso: previsão de evasão de clientes de um banco europeu com XGBoost
-  (ROC AUC 93,6%), comparação com CatBoost e LightGBM, engenharia de features e
+  (ROC AUC 92,9%), comparação com CatBoost e LightGBM, engenharia de features e
   interpretabilidade via SHAP.
 ---
 
@@ -57,8 +57,8 @@ XGBoost ficou como modelo final, o mais adequado para uma implantação.
 
 ## Resultado
 
-No conjunto de teste, o XGBoost atinge **ROC AUC de 93,6%**, acurácia de 90,4% e
-Coeficiente de Matthews de 0,67 (≈ 0,868 de ROC AUC em validação cruzada). A
+No conjunto de teste, o XGBoost atinge **ROC AUC de 92,9%**, acurácia de 90% e
+Coeficiente de Matthews de 0,66 (≈ 0,877 de ROC AUC em validação cruzada). A
 análise **SHAP** aponta idade — em faixas mais avançadas — e ter exatamente dois
 produtos contratados como os fatores de maior impacto.
 
