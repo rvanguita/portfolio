@@ -305,7 +305,9 @@ pre { overflow-x: auto; }
 .foot-links { display: flex; flex-wrap: wrap; gap: 0 var(--s-5); }
 .foot-links a { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; font-size: var(--fs-sm); text-decoration: none; }
 .foot-links a:hover { text-decoration: underline; }
-.foot-colofon { margin-top: var(--s-5); padding-top: var(--s-5); border-top: 1px solid var(--rule); max-width: var(--measure); }
+/* A divisória cruza o rodapé inteiro, como a linha de cima. Presa à medida
+   de leitura, ela parava no meio da página, sob nada. */
+.foot-colofon { margin-top: var(--s-5); padding-top: var(--s-5); border-top: 1px solid var(--rule); }
 .foot-colofon p { font-size: var(--fs-sm); color: var(--ink-soft); }
 .foot-colofon .text-link { color: var(--accent); }
 .foot-bottom { margin-top: var(--s-5); font-size: var(--fs-xs); color: var(--ink-soft); }
