@@ -57,7 +57,7 @@ pre { overflow-x: auto; }
 :root:has(#theme-toggle:checked) .theme-icon--moon { display: none !important; }
 
 /* Abertura: identidade e contato primeiro, uma entrega concreta ao lado. */
-.hero { display: grid; grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr); align-items: start; gap: clamp(2rem, 5vw, 5rem); max-width: var(--page); margin-inline: auto; padding: clamp(2.5rem, 5vw, 4.5rem) var(--gutter) var(--s-8); }
+.hero { display: grid; grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 5vw, 5rem); max-width: var(--page); margin-inline: auto; padding: clamp(2.5rem, 5vw, 4.5rem) var(--gutter) var(--s-8); }
 .hero-copy { min-width: 0; }
 .hero-status { display: flex; align-items: center; gap: .6rem; color: var(--signal); font-size: var(--fs-sm); }
 .hero-status::before { content: ""; width: .45rem; height: .45rem; border-radius: 50%; background: currentColor; flex: none; }
