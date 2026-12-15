@@ -87,7 +87,9 @@ requested. The only script in production HTML is static JSON-LD.
 ## Design workflow
 
 Before structural/visual Astro edits or changes in src/styles, read and apply
-`.claude/skills/frontend-design/SKILL.md`. Plain copy edits do not need it.
+the `frontend-design` skill (the official Claude Code plugin's SKILL.md; the
+old vendored copy under `.claude/skills/` is gone). Plain copy edits do not
+need it.
 The accepted user design direction supersedes earlier measurement-panel styling.
 
 Styles live in tokens.css and global.css:

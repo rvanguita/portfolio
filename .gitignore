@@ -1,12 +1,10 @@
 # Build Astro
 node_modules/
-.venv-pdf/
 dist/
 .astro/
 
 # Locais / dados pessoais
 .claude/
-_site/
 *.swp
 .DS_Store
 Profile.pdf

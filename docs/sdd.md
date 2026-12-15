@@ -1,9 +1,8 @@
 # SDD — Implementação do portfólio
 
 > **Sobre os documentos desta pasta.** Este SDD e o [PRD](./prd.md) são os
-> documentos vigentes e descrevem a implementação **como ela é hoje**.
-> [`historico/`](./historico/) guarda o plano de simplificação, avaliado e
-> atendido. Onde a letra dele divergir do que está aqui, **vale o estado atual**.
+> documentos vigentes e descrevem a implementação **como ela é hoje**. Planos de
+> rodadas anteriores já atendidos saíram da pasta; o histórico do git os guarda.
 
 ## Decisão técnica
 
@@ -61,7 +60,7 @@ scripts/                 generate_dossier.py, check_dossier.py, check_links.mjs,
                          dossier-content.json
                          (as dependências vêm de requirements-pdf.txt, na raiz)
 public/                  assets, certificates (24 PDFs), icon.svg, icon.png,
-                         robots.txt, .nojekyll
+                         robots.txt
 ```
 
 ## Referência de arquivos
