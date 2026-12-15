@@ -376,8 +376,12 @@ copy alterada sem regenerar é o `git diff` depois do `dossier:generate`, possí
 o gerador é determinístico.
 
 O `links.yml` fica **fora do caminho da PR** de propósito: mergear não pode depender da
-rede de terceiros, e a quebra que ele vigia — alguém renomeia, arquiva ou torna privado
-um repositório, e o link morre — não vem de commit.
+rede de terceiros, e a quebra que ele vigia não vem de commit. Repositório privado ou
+apagado responde 404 e reprova. Repositório renomeado reprova como `MOVIDO`, com o
+destino ao lado: o GitHub redireciona o nome antigo, e aceitar o 200 do destino foi como
+o `lake-literature` ficou meses no ar depois de virar `lake-research-map`. Repositório
+arquivado responde 200 e não é pego — o código continua lá. Um 429, 5xx ou erro de rede
+ganha uma segunda tentativa depois de 5 s antes de reprovar.
 
 O `atualizadoEm` não tem checagem automática. Vem da data real do repositório na hora de
 escrever a ficha e, se o projeto receber push depois, a ficha precisa ser atualizada à mão
@@ -501,7 +505,7 @@ sozinhos. Os demais continuam sendo disciplina.
 | Metadado afirmando o que a página não mostra        | **teste** confere `knowsAbout` contra o texto visível                                                       |
 | Ressalva de honestidade removida sem querer         | **teste** exige as cinco literais, nenhuma ficha afirmando produção e "pleno" só como cargo procurado       |
 | PDF desalinhado do manifesto                        | **CI** regenera e exige árvore limpa; sobreposição ainda é revisão visual                                   |
-| Repositório de projeto renomeado ou privado         | `links.yml`, semanal — fora do caminho da PR, de propósito                                                  |
+| Repositório de projeto renomeado ou privado         | `links.yml`, semanal — fora do caminho da PR, de propósito; redirecionamento reprova como `MOVIDO`          |
 | Action com tag reapontada                           | fixadas por SHA; Dependabot reabre para não congelar                                                        |
 | Renomear o job de CI                                | o nome é o contexto exigido pela proteção da `main`                                                         |
 | PR empilhada sobre PR aberta                        | uma PR por vez contra `main`; conferir com `merge-base --is-ancestor`                                       |
