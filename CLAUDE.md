@@ -152,7 +152,7 @@ Keep generated diagnostic reports (`report.*.json`) out of git through .gitignor
 and out of formatting checks through .prettierignore; do not remove user files as
 cleanup.
 
-Node 24.20.0 is pinned in mise.toml and both workflows. Astro 7 uses
+Node 24.20.0 is pinned in mise.toml and every workflow. Astro 7 uses
 compressHTML: true, which collapses the generated HTML — whitespace between inline
 elements is significant, which is why the files sensitive to it sit outside Prettier
 (see .prettierignore). Import Zod from astro/zod;

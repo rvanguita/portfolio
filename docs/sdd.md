@@ -18,15 +18,16 @@ competência e projeto **falha o build** em vez de renderizar vazio.
 
 ## Stack e versões
 
-| Item       | Versão / decisão                                                                                                                         |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Astro      | `^7.3.2`, `compressHTML: true`. `output` não é declarado — estático é o padrão                                                           |
-| Node       | `24.20.0`, fixado em `mise.toml` e nos dois workflows                                                                                    |
-| TypeScript | `astro check` seguido de `tsc --noEmit`                                                                                                  |
-| Imagens    | `passthroughImageService()` — assets servidos direto de `public/`, sem `sharp`                                                           |
-| Fontes     | Archivo Variable no eixo de **peso** (display), IBM Plex Sans 400/500 (corpo), IBM Plex Mono 400 (tecnologia e metadado), via fontsource |
-| Sitemap    | `@astrojs/sitemap`                                                                                                                       |
-| Zod        | importado de `astro/zod`, não como dependência própria                                                                                   |
+| Item       | Versão / decisão                                                                                                                                                                                                                            |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Astro      | `^7.3.5`, `compressHTML: true`. `output` não é declarado — estático é o padrão                                                                                                                                                              |
+| Node       | `24.20.0`, fixado em `mise.toml` e em todo workflow                                                                                                                                                                                         |
+| TypeScript | `astro check` seguido de `tsc --noEmit`                                                                                                                                                                                                     |
+| Imagens    | `passthroughImageService()` — assets servidos direto de `public/`, sem `sharp`                                                                                                                                                              |
+| Fontes     | Archivo Variable no eixo de **peso** (display), IBM Plex Sans 400/500 (corpo), IBM Plex Mono 400 (tecnologia e metadado), via fontsource                                                                                                    |
+| npm        | `allowScripts` aprova o postinstall do esbuild com a versão fixada (`esbuild@0.28.2`): quando ele mudar, o `npm ci` volta a avisar, e a aprovação se refaz com `npm install-scripts approve esbuild` seguido de `npm install-scripts prune` |
+| Sitemap    | `@astrojs/sitemap`                                                                                                                                                                                                                          |
+| Zod        | importado de `astro/zod`, não como dependência própria                                                                                                                                                                                      |
 
 `compressHTML: true` preserva os espaços entre elementos inline — por isso alguns
 arquivos ficam fora do Prettier (ver "Formatação").
