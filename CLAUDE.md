@@ -112,7 +112,7 @@ Styles live in tokens.css and global.css:
   from print silently keeps its screen value on paper (this is how --layer-gold
   was left out when it was introduced). theme-color must track --paper too.
 - Archivo Variable for display, IBM Plex Sans 400/500 for body and UI, IBM Plex
-  Mono 400/500 for technologies and metadata. Self-hosted fontsource packages.
+  Mono 400 for technologies and metadata. Self-hosted fontsource packages.
 - Text needs 4.5:1 and control borders 3:1. Distinguish dark surfaces through
   luminance and borders; retain visible keyboard focus in both themes.
 - Body text is at least 16 px, regular controls at least 14 px. Reserve 12–13 px

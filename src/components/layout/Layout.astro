@@ -13,11 +13,15 @@
 // Setas e traços (←, →, ↗, ≈) não existem em nenhum dos dois subsets e sempre
 // vieram da fonte do sistema. Conteúdo novo com latin-ext (ł, ș, ř) passaria a
 // cair no fallback — se isso acontecer, reimporte o subset aqui.
+//
+// A Plex Mono vem só em 400. O 500 custava ~15 KB para um uso só, os rótulos de
+// saída do diagrama, que já se distinguem pela família e pela cor. Mono pedida
+// em 500 (um `code` dentro de `strong`) cai no 400: o navegador só sintetiza
+// negrito de 600 para cima.
 import "@fontsource-variable/archivo/wght.css";
 import "@fontsource/ibm-plex-sans/latin-400.css";
 import "@fontsource/ibm-plex-sans/latin-500.css";
 import "@fontsource/ibm-plex-mono/latin-400.css";
-import "@fontsource/ibm-plex-mono/latin-500.css";
 import "@styles/global.css";
 
 import type { NavKey } from "@/config";
