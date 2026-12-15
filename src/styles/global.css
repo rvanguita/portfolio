@@ -82,7 +82,7 @@ pre { overflow-x: auto; }
 .button--primary:hover { background: var(--accent-bright); border-color: var(--accent-bright); }
 .button--secondary { color: var(--ink); background: transparent; border-color: var(--rule-strong); }
 .button--secondary:hover { color: var(--accent); border-color: var(--accent); background: color-mix(in srgb, var(--accent) 4%, transparent); }
-.text-link, .backlink { display: inline-flex; align-items: center; gap: .6rem; max-width: 100%; min-height: 44px; font-size: var(--fs-sm); font-weight: 500; text-decoration: none; }
+.text-link, .backlink { display: inline-flex; align-items: center; gap: .4rem; max-width: 100%; min-height: 44px; font-size: var(--fs-sm); font-weight: 500; text-decoration: none; }
 .text-link:hover { text-decoration: underline; }
 .backlink { color: var(--ink-soft); }
 .backlink:hover { color: var(--accent); }
@@ -141,7 +141,7 @@ pre { overflow-x: auto; }
 .project-outcome { margin-top: auto; }
 .project-tech { padding-top: .25rem; }
 .project-links { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem; padding-top: var(--s-3); border-top: 1px solid var(--rule); }
-.project-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--fs-sm); font-weight: 500; text-decoration: none; }
+.project-links a { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; font-size: var(--fs-sm); font-weight: 500; text-decoration: none; }
 .project-links a:hover { text-decoration: underline; }
 
 /* Evidências distintas, sem transformar escopo de arquitetura em métrica. */
@@ -193,7 +193,7 @@ pre { overflow-x: auto; }
 .tech-link { display: block; min-width: 44px; box-sizing: content-box; margin: -.72rem -.55rem; padding: .72rem .55rem; text-align: center; color: inherit; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: .2em; }
 .tech-link:hover { color: var(--accent); text-decoration-color: currentColor; }
 .skill-evidence { display: flex; flex-wrap: wrap; gap: 0 var(--s-5); margin-top: .5rem; }
-.skill-evidence a { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; font-size: var(--fs-sm); text-decoration: none; }
+.skill-evidence a { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; font-size: var(--fs-sm); text-decoration: none; }
 .skill-evidence a:hover { text-decoration: underline; }
 .skills--compact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--s-7); }
 .skills--compact .skill { display: flex; flex-direction: column; gap: var(--s-3); }
@@ -278,7 +278,7 @@ pre { overflow-x: auto; }
 .foot-name { font-family: var(--font-display); font-size: var(--fs-md); font-weight: 600; }
 .foot-role { margin-top: .25rem; color: var(--ink-soft); font-size: var(--fs-sm); }
 .foot-links { display: flex; flex-wrap: wrap; gap: 0 var(--s-5); }
-.foot-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--fs-sm); text-decoration: none; }
+.foot-links a { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; font-size: var(--fs-sm); text-decoration: none; }
 .foot-links a:hover { text-decoration: underline; }
 .foot-colofon { margin-top: var(--s-5); padding-top: var(--s-5); border-top: 1px solid var(--rule); max-width: var(--measure); }
 .foot-colofon p { font-size: var(--fs-sm); color: var(--ink-soft); }
