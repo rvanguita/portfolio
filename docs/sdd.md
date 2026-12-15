@@ -297,8 +297,10 @@ bloco claro; o checkbox CSS não altera essa meta sem JavaScript.
 - **Setas.** `→` leva a uma página do próprio site; `↗` sai dele (outro domínio, e-mail
   ou PDF em outra aba); `↓` baixa um arquivo ou desce na página. A seta vai num
   `<span aria-hidden="true">`, e o espaço antes dela é o `gap` do link (`.4rem`): num
-  `inline-flex` o espaço do texto colapsa e a seta gruda. A suíte reprova `↗` em link
-  para página interna.
+  `inline-flex` o espaço do texto colapsa e a seta gruda. Onde o texto do link quebra
+  linha — os nomes de certificado — o link é bloco e um `&nbsp;` cola a seta à última
+  palavra: num flex, o nome que quebra ocupa a coluna inteira e empurra a seta para a
+  borda. A suíte reprova `↗` em link para página interna.
 - **Separadores** gerados por CSS (o `·` das tecnologias do hero, o `›` da trilha) vão no
   fim do item anterior, com alt vazio: quando a linha quebra, a seguinte abre com o
   item, nunca com o sinal.

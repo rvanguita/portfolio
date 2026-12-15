@@ -36,10 +36,10 @@ const certUrl = (file: string) =>
           <ul>
             {group.items.map((certificate) => (
               <li>
-                <a href={certUrl(certificate.file)} target="_blank" rel="noopener noreferrer">
-                  <span>{certificate.name}<span class="sr-only"> — certificado em PDF, abre em nova aba</span></span>
-                  <span aria-hidden="true">↗</span>
-                </a>
+                {/* Espaço inquebrável entre o nome e a seta: quando o nome quebra
+                    linha, a seta segue a última palavra em vez de parar na borda
+                    da coluna. O texto para leitor de tela vem depois dela. */}
+                <a href={certUrl(certificate.file)} target="_blank" rel="noopener noreferrer">{certificate.name}&nbsp;<span aria-hidden="true">↗</span><span class="sr-only"> — certificado em PDF, abre em nova aba</span></a>
                 <span class="issuer">{certificate.issuer}</span>
               </li>
             ))}

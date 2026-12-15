@@ -81,8 +81,10 @@ use Astro.site. Preserve the existing social image and PDF resources.
 
 Link arrows carry meaning: `→` goes to a page of this site, `↗` leaves it (another
 domain, mailto, a PDF in a new tab), `↓` downloads or scrolls down. Put the arrow in
-`<span aria-hidden="true">` and let the link's `gap` space it; a test fails any `↗`
-on a link to an internal page.
+`<span aria-hidden="true">` and let the link's `gap` space it. Where the link text
+wraps (certificate names) the link is a block and `&nbsp;` glues the arrow to the last
+word instead — in a flex link a wrapped name fills the column and pushes the arrow to
+its edge. A test fails any `↗` on a link to an internal page.
 
 Use aliases for imports between directories: `@/`, `@components/`, `@data/`,
 `@lib/`, `@styles/`. Same-folder imports may be relative.
