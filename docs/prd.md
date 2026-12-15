@@ -142,9 +142,12 @@ cargo exercido ou tempo de casa.
 
 **Ressalvas preservadas literalmente.** O modelo do FastF1 segue `experimental` e
 sem métrica de referência publicada; o artigo da INDUSCON 2025 está `submetido`,
-nunca aceito ou revisado por pares; o fraud-detection está `em desenvolvimento`;
-a ficha do bank-churn mantém a ressalva de que métricas daquela magnitude são
-incomuns em dados reais e sugerem viés do dataset público.
+nunca aceito ou revisado por pares; o fraud-detection e o Lake Research Map estão
+`em desenvolvimento`, e o benchmark de recuperação do segundo não tem números
+aprovados; a ficha do bank-churn mantém a ressalva de que métricas daquela
+magnitude são incomuns em dados reais e sugerem viés do dataset público. Nenhuma
+ficha afirma produção, nem quando o README do próprio projeto se descreve como
+"production-grade".
 
 **Idioma.** Toda a interface é em português. Nomes oficiais de tecnologia,
 projeto e certificado ficam como são, e o mesmo vale para os empréstimos já
@@ -203,7 +206,7 @@ tela. Nenhum deles prova que alguém foi contratado.
 ## Critério de entrada de projeto
 
 O catálogo tem 10 projetos porque dez passaram na barra abaixo, não porque dez é um
-número bom. A barra existia desde o nono; o décimo, lake-literature, foi o primeiro
+número bom. A barra existia desde o nono; o décimo, Lake Research Map, foi o primeiro
 a precisar dela por escrito.
 
 Um projeto entra quando:
@@ -231,7 +234,7 @@ no CLAUDE.md, e a guarda reprova a PR para cada documento que ficar para trás.
 ## Estado atual
 
 Entregue e publicado: as 28 rotas navegáveis mais a página de erro, os 10 projetos
-(nove com estudo de caso em Markdown, um com ficha `light`), 29 itens de
+(todos com estudo de caso em Markdown), 29 itens de
 competência, 24 certificados, 5 diagramas de arquitetura, a ficha de triagem, o
 dossiê em PDF e o deploy automático em cada push para `main`.
 
@@ -269,12 +272,12 @@ parecem, de fora, esquecimento.
 ### Cartão social por ficha
 
 Todas as fichas de projeto declaram o mesmo `og:image`. Mas a medição desfez metade do
-problema: `og:title` e `og:description` **já são distintos nas nove** e descrevem o caso
+problema: `og:title` e `og:description` **já são distintos nas dez** e descrevem o caso
 — a prévia de um link de projeto identifica o projeto pelo texto, que é o que mais pesa
 na leitura de quem recebe.
 
 Gerar imagem por projeto no build não é opção barata: o site usa
-`passthroughImageService()` e não tem `sharp`. Nove peças versionadas seriam trabalho de
+`passthroughImageService()` e não tem `sharp`. Dez peças versionadas seriam trabalho de
 design, não de código.
 
 **Decisão: aceitar o texto.** O critério anterior pedia mais do que o problema exige. Se
@@ -285,7 +288,7 @@ prop de imagem no `BaseHead`.
 
 O leitor estrangeiro já é alcançado: `title`, `description` e o `knowsAbout` do JSON-LD
 levam os termos em inglês, e é assim que a busca chega ao site. Uma árvore `/en/`
-duplicaria toda a copy — nove estudos de caso, 29 itens de competência, as ressalvas de
+duplicaria toda a copy — dez estudos de caso, 29 itens de competência, as ressalvas de
 honestidade literais — e cada correção passaria a ter dois lugares para envelhecer.
 
 **Decisão: manter a interface só em português.** O alcance que a tradução traria já vem

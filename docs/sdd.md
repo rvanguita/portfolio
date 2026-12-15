@@ -45,7 +45,7 @@ src/
   content.config.ts      schema Zod da coleção `projetos`
   data/                  profile, skills, timeline, certificates
   lib/                   url.ts, metric.ts, stack.ts
-  content/projetos/      9 arquivos Markdown
+  content/projetos/      10 arquivos Markdown
   components/
     layout/              BaseHead, Layout, ReadoutStrip, ThemeToggle, Trilha, Footer
     panels/              Channels, Readout, MetricLegend, Skills
@@ -114,7 +114,7 @@ ainda recebe `min-width`, senão ficaria em 43 px. `certTotal` é derivado, nunc
 Schema Zod da coleção `projetos`. Campos que carregam regra, não só dado:
 
 - `kind`: `full` (corpo Markdown com os quatro beats) ou `light` (objeto `spec`
-  com `problema`, `dados`, `metodo`, `resultado`). Os dois formatos seguem suportados — hoje as nove fichas usam `full`, mas o `light`
+  com `problema`, `dados`, `metodo`, `resultado`). Os dois formatos seguem suportados — hoje as dez fichas usam `full`, mas o `light`
   continua válido para um projeto novo que ainda não tenha estudo de caso —, e
   um `superRefine` amarra os dois campos: `spec` continua opcional no objeto,
   porque `full` não a usa, mas falta dela num `light` é erro de schema. Sem isso
@@ -191,10 +191,10 @@ casando o termo e nunca a posição. Duas invariantes, ambas já quebradas uma v
 
 - `LAYERS` em `Readout.astro` e as regras `.chain--*` em `global.css` têm de
   cobrir os mesmos termos. Um termo em `LAYERS` sem regra correspondente sai
-  classificado e sem estilo. Hoje ambos são `raw`, `bronze`, `silver`;
+  classificado e sem estilo. Hoje ambos são `raw`, `bronze`, `silver` e `gold`;
 - a cor **reforça** um nome que o elo escreve por extenso — nunca é o único
-  portador de significado. Um elo que não é camada (`propensão`, `write-back`)
-  fica deliberadamente sem régua.
+  portador de significado. Um elo que não é camada (`propensão`, `write-back`, ou
+  `Embed`, que grava na gold sem ser camada) fica deliberadamente sem régua.
 
 ## Diagrama de arquitetura orientado a dados
 
@@ -203,7 +203,7 @@ casando o termo e nunca a posição. Duas invariantes, ambas já quebradas uma v
 `name`, `detail`, `tech`) e `outputs[]` (`role`, `tech`). As três strings fixas
 do componente são rótulos de chrome — "Fluxo de dados", e os dois `aria-label`
 das listas — e são genéricas de propósito: nomear a arquitetura ali afirmaria,
-para quem usa leitor de tela, uma camada que dois dos quatro casos não têm.
+para quem usa leitor de tela, uma camada que três dos cinco casos não têm.
 
 Regras que o componente e o CSS assumem:
 
@@ -305,7 +305,8 @@ regras de variação por especificidade.
 ## Metadados e SEO
 
 O sitemap emite `lastmod` **por ficha de projeto**, com a data real do repositório
-(`atualizadoEm` no frontmatter). As outras cinco rotas não levam `lastmod`: não há
+(`atualizadoEm` no frontmatter). As outras 18 rotas — as cinco de topo e as 13 de
+tecnologia — não levam `lastmod`: não há
 fonte honesta para elas, e uma data de build serviria para todas ao mesmo tempo — o
 que diria ao robô que tudo mudou quando só uma página mudou. O `serialize` lê o
 frontmatter direto do disco, porque o sitemap é montado fora da camada de conteúdo.
@@ -428,11 +429,11 @@ JSON-LD é serializado e os links já carregam o prefixo da base. Por isso roda 
 Ela existe porque todo invariante deste documento que já quebrou foi pego por auditoria
 humana, nunca pelo pipeline. Cobre hoje:
 
-| Arquivo            | O que guarda                                                                                                                                                                                                                                                              |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `styles.test.mjs`  | as 15 cores nos três lugares; nenhum `@media prefers-color-scheme` redefinindo cor; `theme-color` ≡ `--paper`; `LAYERS` ≡ `.chain--*`; a regra base da cadeia sem o atalho `border-left`; cada `metricKind` com a sua regra; movimento só dentro do guard                 |
-| `content.test.mjs` | as contagens publicadas e as que a prosa dos documentos repete, inclusive por extenso; certificado referenciado existindo em `public/`; fidelidade dos diagramas; `knowsAbout` com lastro no texto visível; as quatro ressalvas literais; "pleno" só como cargo procurado |
-| `html.test.mjs`    | base em toda referência interna; toda referência resolvendo para arquivo real; todo `<script>` é `application/ld+json`, nenhum executável; um `<h1>` por página sem pular nível; canonical e título próprio por página                                                    |
+| Arquivo            | O que guarda                                                                                                                                                                                                                                                                                                                                 |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `styles.test.mjs`  | as 15 cores nos três lugares; nenhum `@media prefers-color-scheme` redefinindo cor; `theme-color` ≡ `--paper`; `LAYERS` ≡ `.chain--*`; a regra base da cadeia sem o atalho `border-left`; cada `metricKind` com a sua regra; movimento só dentro do guard                                                                                    |
+| `content.test.mjs` | as contagens publicadas e as que a prosa dos documentos e a copy da abertura e do dossiê repetem, inclusive por extenso; certificado referenciado existindo em `public/`; fidelidade dos diagramas; `knowsAbout` com lastro no texto visível; as cinco ressalvas literais; nenhuma ficha afirmando produção; "pleno" só como cargo procurado |
+| `html.test.mjs`    | base em toda referência interna; toda referência resolvendo para arquivo real; todo `<script>` é `application/ld+json`, nenhum executável; um `<h1>` por página sem pular nível; canonical e título próprio por página                                                                                                                       |
 
 Quatro detalhes que custaram tempo e não devem ser refeitos: os blocos de tema são
 varridos **contando chaves**, para reconhecer também regras aninhadas; o Markdown
@@ -443,7 +444,7 @@ a guarda de contagens lê número por extenso, porque a prosa escreve "Quinze co
 semânticas" e "dez projetos" — dobrar o texto ao regex seria a troca errada.
 
 A contrapartida do número por extenso é que um recorte legítimo passa a casar. "Só os 5
-projetos que declaram arquitetura" e "as outras cinco rotas" são subconjuntos, não a
+projetos que declaram arquitetura" e "as outras 18 rotas" são subconjuntos, não a
 contagem total, e a guarda os distingue por uma lista de marcadores — "só os", "dos",
 "outros", "outras". Um recorte novo escrito sem marcador reprova a PR, e a correção é
 escrever o marcador, não afrouxar o padrão.
@@ -488,22 +489,22 @@ sensível a espaço, onde o Prettier injetaria whitespace que muda o render) e
 Os riscos com **teste** ao lado deixaram de depender de alguém lembrar: reprovam a PR
 sozinhos. Os demais continuam sendo disciplina.
 
-| Risco                                               | Controle                                                                       |
-| --------------------------------------------------- | ------------------------------------------------------------------------------ |
-| Link ou asset sem `url()`                           | **teste** (`html.test.mjs`) — `astro check` e `tsc` não pegam                  |
-| Divergência entre cartão e legenda de resultado     | ambos leem `src/lib/metric.ts`; **teste** confere kind ↔ regra                 |
-| Termo em `LAYERS` sem regra `.chain--*`             | **teste** (`styles.test.mjs`), incluindo o atalho `border-left`                |
-| Lista de cores divergente entre blocos de tema      | **teste** cobre os três lugares; revisão visual segue valendo para a aparência |
-| Contagem do documento atrasada em relação ao código | **teste** cruza a prosa do PRD, do SDD, do README e do CLAUDE.md com o dado    |
-| Duas grafias da mesma tecnologia virarem duas rotas | `CANONICAS` em `src/lib/stack.ts` **falha o build** em termo desconhecido      |
-| Diagrama afirmar camada inexistente                 | **teste** (`content.test.mjs`) confronta cada camada com o texto do caso       |
-| Metadado afirmando o que a página não mostra        | **teste** confere `knowsAbout` contra o texto visível                          |
-| Ressalva de honestidade removida sem querer         | **teste** exige as quatro literais e "pleno" só como cargo procurado           |
-| PDF desalinhado do manifesto                        | **CI** regenera e exige árvore limpa; sobreposição ainda é revisão visual      |
-| Repositório de projeto renomeado ou privado         | `links.yml`, semanal — fora do caminho da PR, de propósito                     |
-| Action com tag reapontada                           | fixadas por SHA; Dependabot reabre para não congelar                           |
-| Renomear o job de CI                                | o nome é o contexto exigido pela proteção da `main`                            |
-| PR empilhada sobre PR aberta                        | uma PR por vez contra `main`; conferir com `merge-base --is-ancestor`          |
+| Risco                                               | Controle                                                                                                    |
+| --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Link ou asset sem `url()`                           | **teste** (`html.test.mjs`) — `astro check` e `tsc` não pegam                                               |
+| Divergência entre cartão e legenda de resultado     | ambos leem `src/lib/metric.ts`; **teste** confere kind ↔ regra                                              |
+| Termo em `LAYERS` sem regra `.chain--*`             | **teste** (`styles.test.mjs`), incluindo o atalho `border-left`                                             |
+| Lista de cores divergente entre blocos de tema      | **teste** cobre os três lugares; revisão visual segue valendo para a aparência                              |
+| Contagem do documento atrasada em relação ao código | **teste** cruza a prosa do PRD, do SDD, do README, do CLAUDE.md e a copy da abertura e do dossiê com o dado |
+| Duas grafias da mesma tecnologia virarem duas rotas | `CANONICAS` em `src/lib/stack.ts` **falha o build** em termo desconhecido                                   |
+| Diagrama afirmar camada inexistente                 | **teste** (`content.test.mjs`) confronta cada camada com o texto do caso                                    |
+| Metadado afirmando o que a página não mostra        | **teste** confere `knowsAbout` contra o texto visível                                                       |
+| Ressalva de honestidade removida sem querer         | **teste** exige as cinco literais, nenhuma ficha afirmando produção e "pleno" só como cargo procurado       |
+| PDF desalinhado do manifesto                        | **CI** regenera e exige árvore limpa; sobreposição ainda é revisão visual                                   |
+| Repositório de projeto renomeado ou privado         | `links.yml`, semanal — fora do caminho da PR, de propósito                                                  |
+| Action com tag reapontada                           | fixadas por SHA; Dependabot reabre para não congelar                                                        |
+| Renomear o job de CI                                | o nome é o contexto exigido pela proteção da `main`                                                         |
+| PR empilhada sobre PR aberta                        | uma PR por vez contra `main`; conferir com `merge-base --is-ancestor`                                       |
 
 ## Evolução técnica proposta
 

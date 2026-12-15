@@ -27,7 +27,7 @@ Do not imply that a submitted article has already been accepted or peer reviewed
   contacts, qualifications, dates and the existing PDFs.
 - `src/content/projetos/*.md`: validated content collection. Full entries have a
   Markdown case study with the four beats; light entries use the structured spec.
-  Keep both formats in the schema — but all nine entries are `full` today, so
+  Keep both formats in the schema — but all ten projects are `full` today, so
   `light` exists for a new project with no case study written yet, not for an
   existing one to preserve.
 - `order` controls the catalog; the first three entries appear on the home page.
@@ -96,11 +96,12 @@ Styles live in tokens.css and global.css:
   accent, accent-bright, on-accent, signal, signal-open, layer-raw, layer-bronze,
   layer-silver and layer-gold. Both theme blocks need the identical list or the
   dark mode breaks. The four layer colors name storage layers. The
-  diagram nodes use all four; Readout's medallion ramp covers raw/bronze/silver
-  only, because no project's `metric.sub` has a gold link — so `LAYERS` in
-  Readout and the `.chain--*` rules in global.css must stay in step, or a link
-  renders classed and unstyled. Colour there only ever reinforces a layer name
-  the element already spells out, so it is never the sole carrier of meaning —
+  diagram nodes use all four, and so does Readout's medallion ramp since Lake
+  Research Map's `metric.sub` reaches gold; the stages after it (Embed,
+  Semantic) write into gold without being a layer and stay uncoloured. `LAYERS`
+  in Readout and the `.chain--*` rules in global.css must stay in step, or a
+  link renders classed and unstyled. Colour there only ever reinforces a layer
+  name the element already spells out, so it is never the sole carrier of meaning —
   and a chain link that is not a layer stays deliberately uncoloured. The button
   foreground uses on-accent in both themes.
   Define colors in tokens.css; derive component variations with color-mix.

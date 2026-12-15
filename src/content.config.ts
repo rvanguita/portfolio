@@ -26,7 +26,7 @@ const projetos = defineCollection({
         sub: z.string().optional(),
       }),
       // O que `metric` de fato é. Obrigatório e sem valor padrão de propósito:
-      // só 3 dos 9 projetos têm métrica aferida, e um padrão silencioso faria
+      // só 3 dos 10 projetos têm métrica aferida, e um padrão silencioso faria
       // escopo, arquitetura e propriedade de dataset passarem por resultado.
       metricKind: z.enum([
         "medida",
@@ -36,7 +36,7 @@ const projetos = defineCollection({
       ]),
       stack: z.string(),
       // Arquitetura em camadas, quando o projeto tem uma de verdade. Opcional de
-      // propósito: só 4 dos 9 projetos têm fluxo medalhão, e um diagrama genérico
+      // propósito: só 5 dos 10 projetos têm fluxo medalhão, e um diagrama genérico
       // nos outros inventaria um pipeline que o estudo de caso não descreve.
       // Cada diagrama tem de ser fiel ao seu próprio caso — o Rota do Perfume,
       // por exemplo, vai de bronze a gold e não tem camada raw.
