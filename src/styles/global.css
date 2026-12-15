@@ -106,8 +106,12 @@ pre { overflow-x: auto; }
 .trilha [aria-current="page"] { min-width: 0; color: var(--ink); }
 .tech-tags { display: flex; flex-wrap: wrap; gap: .5rem; }
 .tech-tags li { max-width: 100%; font-family: var(--font-mono); font-size: var(--fs-sm); line-height: 1.5; padding: .25rem .55rem; border-radius: .3rem; background: color-mix(in srgb, var(--accent) 6%, var(--well)); color: var(--ink-soft); }
-.hero-tech li { padding: 0; background: none; color: var(--ink); }
-.hero-tech li + li::before { content: "·"; display: inline-block; margin-right: .5rem; color: var(--ink-soft); }
+.hero-tech li { padding: 0; background: none; color: var(--ink); white-space: nowrap; }
+/* O separador vai no fim do item anterior, não no começo do seguinte: assim a
+   quebra de linha nunca abre com "·". Alt vazio em regra própria, como na
+   trilha, para o leitor de tela não ler o ponto. */
+.hero-tech li:not(:last-child)::after { content: "·"; display: inline-block; margin-left: .5rem; color: var(--ink-soft); }
+.hero-tech li:not(:last-child)::after { content: "·" / ""; }
 
 /* Diagrama semântico: conexões seguem a ordem real das camadas. */
 .pipeline { --node-gap: .8rem; display: grid; grid-template-columns: minmax(0, 1fr); padding: var(--s-5); border: 1px solid var(--rule); border-radius: var(--radius-sm); background: var(--well); }
