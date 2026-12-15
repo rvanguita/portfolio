@@ -3,7 +3,7 @@ title: Personal Expenses
 order: 4
 category: Engenharia de Dados · Categorização
 periodo: "2026"
-atualizadoEm: "2026-09-08"
+atualizadoEm: "2026-09-30"
 kind: full
 metricKind: arquitetura
 summary: >-
