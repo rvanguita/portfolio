@@ -65,7 +65,9 @@
   --s-8: 4.5rem;
   --s-9: 6rem;
   --page: 78rem;
-  --measure: 44rem;
+  /* Medida de leitura: ~75 caracteres por linha no corpo de 16 px da IBM Plex
+     Sans. Com 44rem o estudo de caso chegava a 92 de mediana e 103 no pico. */
+  --measure: 36rem;
   --gutter: min(clamp(1.25rem, 4vw, 3rem), 7vw);
   --radius: 1.25rem;
   --radius-sm: .5rem;
