@@ -44,7 +44,7 @@ const schema = {
   name: data.title,
   description: data.summary,
   url: absoluteUrl(url(`/projetos/${entry.id}/`), Astro.site),
-  programmingLanguage: data.stack.split(" · "),
+  programmingLanguage: tecnologiasDe(data.stack),
   about: data.category.split(" · "),
   // O tipo de resultado, no mesmo vocabulário que o cartão e a legenda usam.
   creativeWorkStatus: METRIC_TAG[data.metricKind],
