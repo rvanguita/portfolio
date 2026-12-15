@@ -389,21 +389,26 @@ escrever a ficha e, se o projeto receber push depois, a ficha precisa ser atuali
 — o campo alimenta o `lastmod` do sitemap.
 
 Todas as Actions são fixadas por **SHA**, com a versão em comentário ao lado. Tag é
-ponteiro móvel, e o `deploy.yml` roda com `pages: write` e `id-token: write`. Para que
-fixar não vire congelar, o `.github/dependabot.yml` acompanha `github-actions` e `npm`
-mensalmente, agrupando os cinco pacotes de fonte numa PR só.
+ponteiro móvel, e o `deploy.yml` roda com `pages: write` e `id-token: write`.
 
-Uma exceção está travada ali, com o motivo ao lado: o **major** do
-`prettier-plugin-astro`. A versão 1.0.0 reformata
+**Nenhum bot roda no repositório.** O Dependabot acompanhou `github-actions` e `npm`
+até 2026-12-15 e foi desligado por decisão: as PRs dele, mesmo agrupadas, viravam fila
+a desatualizar a cada merge. Atualizar é manual — `npm outdated` para os pacotes, e
+para uma Action o SHA da tag nova com a versão no comentário ao lado, os dois juntos.
+Fixar só não vira congelar se alguém fizer essa revisão de tempos em tempos.
+
+Uma exceção vale para quem atualizar: o **major** do `prettier-plugin-astro` fica de
+fora. A versão 1.0.0 reformata
 `<h1>{roleShort}<span>.</span></h1>` em três linhas e, como `compressHTML` preserva o
 espaço entre elementos inline, o título da abertura passa a renderizar
 "Engenheiro de Dados ." — com o ponto descolado. Medido comparando o texto visível
 das 25 páginas antes e depois: só uma muda, e é o `<h1>` mais visível do site.
 
 É a mesma armadilha que o `.prettierignore` já contorna em `Channels.astro` e
-`certificacoes.astro`. Aqui a saída foi travar o major em vez de tirar as 250 linhas
-do `index.astro` do gate de formatação por causa de uma. Correção dentro do 0.x
-continua chegando normalmente.
+`certificacoes.astro`. Aqui a saída foi ficar no 0.14.x em vez de tirar as 250 linhas
+do `index.astro` do gate de formatação por causa de uma. O `^0.14.1` do `package.json`
+já impede o salto num `npm update`; só um `npm install prettier-plugin-astro@latest`
+explícito o faria.
 
 A proteção da `main` exige um status check com o **nome exato** do job
 (`🔍 Lint, Types, Testes & Build`). GitHub casa por `name:`, então renomear o job
@@ -507,7 +512,7 @@ sozinhos. Os demais continuam sendo disciplina.
 | Ressalva de honestidade removida sem querer         | **teste** exige as cinco literais, nenhuma ficha afirmando produção e "pleno" só como cargo procurado       |
 | PDF desalinhado do manifesto                        | **CI** regenera e exige árvore limpa; sobreposição ainda é revisão visual                                   |
 | Repositório de projeto renomeado ou privado         | `links.yml`, semanal — fora do caminho da PR, de propósito; redirecionamento reprova como `MOVIDO`          |
-| Action com tag reapontada                           | fixadas por SHA; Dependabot reabre para não congelar                                                        |
+| Action com tag reapontada                           | fixadas por SHA; atualização manual, sem bot                                                                |
 | Renomear o job de CI                                | o nome é o contexto exigido pela proteção da `main`                                                         |
 | PR empilhada sobre PR aberta                        | uma PR por vez contra `main`; conferir com `merge-base --is-ancestor`                                       |
 
@@ -571,7 +576,8 @@ fica para trás.
 
 O que envelhece sem ninguém ser avisado é o resto. **A tabela de versões da stack** é a
 primeira — ela já derivou uma vez, publicando Astro `^7.3.1` enquanto o `package.json`
-estava em `^7.3.2`, porque o Dependabot mexe no manifesto e não no documento. Depois o
+estava em `^7.3.2`, porque o Dependabot mexia no manifesto e não no documento — e quem
+atualizar à mão tem de lembrar das duas pontas. Depois o
 inventário de componentes, se algum for criado ou removido, e as descrições de invariante
 na tabela da suíte — a linha do `html.test.mjs` descreveu por um tempo "um único script,
 e só na abertura" depois de o teste já ter virado uma checagem de tipo.
