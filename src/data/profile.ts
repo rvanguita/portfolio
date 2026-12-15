@@ -14,8 +14,6 @@ export const profile = {
     "Rigor de pesquisa aplicado a <strong>pipelines e lakehouses</strong>. " +
     "Dez projetos públicos com código aberto.",
   highlights: ["Python", "SQL", "PySpark", "Delta Lake", "Airflow"],
-  availability:
-    "Busco posições de Engenheiro de Dados pleno, Cientista de Dados ou ML Engineer.",
   /** Versão curta para a etiqueta de status da abertura. */
   availabilityShort: "Aberto a oportunidades",
   /** Os dois filtros mais duros, ainda na abertura — o resto fica na ficha. */
