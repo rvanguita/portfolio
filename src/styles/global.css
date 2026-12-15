@@ -14,7 +14,9 @@ p, li, dd, a { overflow-wrap: anywhere; }
 a { color: var(--accent); text-underline-offset: .25em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
 strong { font-weight: 500; color: var(--ink); }
-code, kbd, samp { font-family: var(--font-mono); font-size: .9em; background: var(--paper); padding: .1em .35em; border-radius: .25rem; }
+/* Mesmo tom das etiquetas de tecnologia. Com o --paper de antes o fundo sumia
+   na página e o padding virava espaço solto ("raw , bronze ,"). */
+code, kbd, samp { font-family: var(--font-mono); font-size: .9em; background: color-mix(in srgb, var(--accent) 6%, var(--well)); padding: .1em .35em; border-radius: .25rem; }
 pre { overflow-x: auto; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; border-radius: 2px; }
 ::selection { background: color-mix(in srgb, var(--accent) 18%, transparent); }
