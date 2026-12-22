@@ -72,8 +72,9 @@ test("o catálogo leva a todos os projetos, e a versão curta mantém a ressalva
     assert.ok(bloco, `${slug} não aparece no catálogo`);
     const texto = visibleText(bloco);
     const tipo = md.match(/^metricKind:\s*(\w+)/m)[1];
+    // Sem o comentário: o modelo de docs/novo-projeto.md anota alguns campos.
     const campo = (nome) =>
-      md.match(new RegExp(`^  ${nome}:\\s*(.+)$`, "m"))?.[1];
+      md.match(new RegExp(`^  ${nome}:\\s*(.+?)(?:\\s+#.*)?$`, "m"))?.[1];
     const ressalva = {
       medida: campo("condicao"),
       publicacao: campo("sub")?.split(" · ")[0],
