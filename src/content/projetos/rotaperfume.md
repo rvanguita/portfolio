@@ -3,7 +3,7 @@ title: Rota do Perfume
 order: 3
 category: MLOps · Vendas
 periodo: "2026"
-atualizadoEm: "2026-09-08"
+atualizadoEm: "2026-12-22"
 kind: full
 metricKind: arquitetura
 summary: >-

@@ -3,7 +3,7 @@ title: FastF1 Data Platform
 order: 1
 category: Lakehouse · MLOps
 periodo: "2026"
-atualizadoEm: "2026-12-15"
+atualizadoEm: "2026-12-22"
 kind: full
 metricKind: arquitetura
 summary: >-
