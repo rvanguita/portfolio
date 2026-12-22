@@ -18,7 +18,7 @@ const Title = `h${level}` as "h2" | "h3";
       <p class="project-category">{project.data.category} · {project.data.periodo}</p>
       <Title class="project-title"><a href={url(`/projetos/${project.id}/`)}>{project.data.title}</a></Title>
       <p class="project-summary">{project.data.summary}</p>
-      <Readout class="project-outcome" kind={project.data.metricKind} label={project.data.metric.label} value={project.data.metric.value} sub={project.data.metric.sub} />
+      <Readout class="project-outcome" kind={project.data.metricKind} label={project.data.metric.label} value={project.data.metric.value} sub={project.data.metric.sub} condicao={project.data.metric.condicao} />
       <ul class="tech-tags project-tech" aria-label={`Principais tecnologias de ${project.data.title}`}>
         {project.data.stack.split(" · ").slice(0, 5).map((tech) => <li>{tech}</li>)}
       </ul>

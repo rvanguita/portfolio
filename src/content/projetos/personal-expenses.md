@@ -38,7 +38,7 @@ architecture:
       tech: Streamlit
 stack: Python · Streamlit · MySQL · Google Gemini · Plotly · Docker · pytest
 repos:
-  - label: GitHub
+  - label: Código no GitHub
     url: https://github.com/rvanguita/personal-expenses
 description: >-
   Personal Expenses: faturas de cartão num pipeline medalhão MySQL
@@ -88,9 +88,10 @@ leitura**, sem reescrever o que foi persistido.
 
 ## Resultado
 
-Um app Streamlit com sete jornadas sob os mesmos filtros globais — do painel geral e
-das tendências à gestão das três camadas, passando pela ingestão e pela revisão da
-categorização por IA.
+Um app Streamlit com cinco abas de análise e uma de dados, sob os mesmos filtros globais —
+do panorama e das tendências à gestão das três camadas, passando pela ingestão e pela
+revisão da categorização por IA. Um segundo painel, em **Dash**, traz as mesmas análises
+só para leitura, mais uma aba de hábitos de compra.
 
 A parte que mais me interessa é de teste: os testes unitários **rodam sem MySQL e sem
 Gemini ativos**. A lógica de parsing, tipagem e categorização não depende de

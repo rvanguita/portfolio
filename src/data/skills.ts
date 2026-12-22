@@ -31,18 +31,26 @@ export const skills: SkillGroup[] = [
       {
         name: "Python",
         projectIds: [
+          "fastf1",
           "bank-churn",
           "rotaperfume",
           "personal-expenses",
           "shopping-list",
           "wind-farm",
-          "otimizacao-eletrica",
           "fraud-detection",
           "sentiment-nlp",
           "lake-research-map",
         ],
       },
-      { name: "SQL", projectIds: ["personal-expenses", "shopping-list"] },
+      {
+        name: "SQL",
+        projectIds: [
+          "fastf1",
+          "rotaperfume",
+          "personal-expenses",
+          "shopping-list",
+        ],
+      },
       { name: "Apache Airflow", projectIds: ["fastf1", "lake-research-map"] },
       { name: "Delta Lake / PySpark", projectIds: ["fastf1"] },
       { name: "FastAPI", projectIds: ["fastf1"] },
@@ -57,10 +65,18 @@ export const skills: SkillGroup[] = [
           "lake-research-map",
         ],
       },
-      { name: "Git / GitHub Actions", projectIds: ["rotaperfume"] },
+      {
+        name: "Git / GitHub Actions",
+        projectIds: ["fastf1", "rotaperfume", "personal-expenses"],
+      },
       {
         name: "Pytest / testes automatizados",
-        projectIds: ["rotaperfume", "personal-expenses", "lake-research-map"],
+        projectIds: [
+          "fastf1",
+          "rotaperfume",
+          "personal-expenses",
+          "lake-research-map",
+        ],
       },
       { name: "Linux / Shell", projectIds: ["rotaperfume"] },
     ],
@@ -68,10 +84,10 @@ export const skills: SkillGroup[] = [
   {
     title: "Ciência de Dados e ML",
     summary:
-      "Preparação de dados, comparação de modelos sob validação cruzada e leitura dos fatores que explicam cada previsão — incluindo trocar ganho de métrica por latência de inferência quando o custo não compensa.",
+      "Preparação de dados, comparação de modelos por validação cruzada, medição em dados que o modelo não viu e leitura dos fatores que explicam cada previsão.",
     projectIds: ["bank-churn"],
     items: [
-      { name: "Pandas", projectIds: ["wind-farm"] },
+      { name: "Pandas", projectIds: ["fastf1", "bank-churn", "wind-farm"] },
       { name: "NumPy", projectIds: ["lake-research-map"] },
       { name: "Scikit-Learn", projectIds: ["fastf1", "lake-research-map"] },
       { name: "Statsmodels", projectIds: ["lake-research-map"] },
@@ -86,12 +102,7 @@ export const skills: SkillGroup[] = [
       },
       {
         name: "Regressão & Classificação",
-        projectIds: [
-          "bank-churn",
-          "personal-expenses",
-          "wind-farm",
-          "sentiment-nlp",
-        ],
+        projectIds: ["bank-churn", "wind-farm", "sentiment-nlp"],
       },
       { name: "Feature Engineering", projectIds: ["bank-churn"] },
     ],
@@ -99,7 +110,7 @@ export const skills: SkillGroup[] = [
   {
     title: "Visualização e Analytics",
     summary:
-      "A camada em que o dado vira decisão: APIs de baixa latência, painéis e relatórios ligados direto às tabelas curadas de cada projeto.",
+      "A camada de consumo: uma API, painéis e relatórios ligados às tabelas curadas de cada projeto.",
     projectIds: ["fastf1", "rotaperfume", "lake-research-map"],
     items: [
       { name: "Power BI", projectIds: [] },

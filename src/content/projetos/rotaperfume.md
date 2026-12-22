@@ -8,13 +8,12 @@ kind: full
 metricKind: arquitetura
 summary: >-
   Lakehouse DuckDB 100% local com modelo de propensão de compra, fila semanal de
-  contatos, previsão de faturamento e um loop de feedback comercial.
+  contatos, previsão de faturamento e registro do retorno das ligações.
 leadHtml: >-
   Uma esteira de dados e ML <strong>100% local</strong> para priorizar contatos
   comerciais: dos CSVs de CRM e ERP a um lakehouse DuckDB medalhão, um modelo de
   <strong>propensão de compra</strong> versionado no MLflow, uma fila semanal e
-  um loop que traz o desfecho das ligações de volta como dado de treino. Nenhum
-  comando toca a nuvem.
+  o registro do desfecho de cada ligação. Nenhum comando toca a nuvem.
 metric:
   label: escopo
   value: "lakehouse local"
@@ -46,11 +45,11 @@ architecture:
       tech: Streamlit
 stack: Python 3.12 · DuckDB · MLflow · Streamlit · uv · ruff · pytest · Docker · Ollama (opcional) · GitHub Actions
 repos:
-  - label: GitHub
+  - label: Código no GitHub
     url: https://github.com/rvanguita/rotaperfume
 description: >-
   Rota do Perfume: lakehouse DuckDB 100% local com modelo de propensão de compra
-  no MLflow, fila semanal, previsão de faturamento e loop de feedback comercial;
+  no MLflow, fila semanal, previsão de faturamento e retorno das ligações;
   pipeline de 17 tarefas com make check e CI no GitHub Actions.
 ---
 
@@ -58,8 +57,8 @@ description: >-
 
 Priorizar a semana de um time comercial: quais clientes ligar primeiro. Além
 disso, o projeto é uma **referência de arquitetura** — todo o lakehouse, o
-modelo, o dashboard e o fluxo de feedback rodam localmente, sem Databricks nem
-qualquer serviço de nuvem.
+modelo, o dashboard e o registro das ligações rodam localmente, sem Databricks
+nem qualquer serviço de nuvem.
 
 ## Dados
 
@@ -76,13 +75,14 @@ marts e views. Sobre o gold roda um modelo de propensão de compra, registrado n
 MLflow como `propensao_compra@prod`, que alimenta a `fila_semanal`; junto vêm uma
 previsão de faturamento e um assistente de perguntas curadas (SQL). O
 `rota pipeline` encadeia **17 tarefas** e termina numa auditoria de metadados,
-que falha se qualquer objeto ou coluna `gold` ficar sem `COMMENT`.
+que falha se um objeto `gold` ficar sem `COMMENT`, ou uma coluna das 31 tabelas e
+views do contrato.
 
 ## Resultado
 
 O pipeline é reprodutível por `make check` (pipeline → validação → pytest →
 ruff), com CI no GitHub Actions a cada PR. O dashboard Streamlit (`:8501`) lê o
 gold e a fila; a aba **Acompanhamento** grava o desfecho de cada ligação em
-`gold.retorno_ligacao`, que volta como feature no próximo `ml_features` —
-fechando o loop de aprendizado. Perguntas livres podem ser respondidas por um
-LLM local via Ollama (`:11434`, opcional).
+`gold.retorno_ligacao`. Usar esse desfecho no treino ainda não está implementado.
+Perguntas livres podem ser respondidas por um LLM local via Ollama (`:11434`,
+opcional).

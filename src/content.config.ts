@@ -1,6 +1,7 @@
 import { defineCollection } from "astro:content";
 import { z } from "astro/zod";
 import { glob } from "astro/loaders";
+import { METRIC_CONDICOES } from "./lib/metric";
 
 // Coleção 'projetos'. `kind: full` traz corpo Markdown (estudo de
 // caso migrado verbatim); `kind: light` traz só a ficha `spec` estruturada.
@@ -24,6 +25,9 @@ const projetos = defineCollection({
         label: z.string(),
         value: z.string(),
         sub: z.string().optional(),
+        // Em que dados o número foi medido. Exigida de toda `medida` e recusada
+        // nas demais, no superRefine abaixo.
+        condicao: z.enum(METRIC_CONDICOES).optional(),
       }),
       // O que `metric` de fato é. Obrigatório e sem valor padrão de propósito:
       // só 3 dos 10 projetos têm métrica aferida, e um padrão silencioso faria
@@ -82,6 +86,14 @@ const projetos = defineCollection({
           path: ["spec"],
           message:
             "kind: light exige a ficha `spec` (problema, dados, metodo, resultado).",
+        });
+      }
+      if ((project.metricKind === "medida") !== !!project.metric.condicao) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["metric", "condicao"],
+          message:
+            "metricKind: medida exige `metric.condicao`, e só ela pode declarar uma.",
         });
       }
     }),

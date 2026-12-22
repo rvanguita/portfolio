@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Dossiê profissional - Rene Anguita",
+    "title": "Currículo - Rene Anguita",
     "author": "Rene Verinaud Anguita Junior",
     "subject": "Engenharia de Dados, pipelines, lakehouses e machine learning",
     "site": "https://rvanguita.github.io/portfolio/"
@@ -11,7 +11,7 @@
     "credential": "Ph.D. em Engenharia Elétrica - UNICAMP",
     "location": "Campinas, SP - Brasil",
     "availability": "Busco: Engenheiro de Dados pleno, Cientista de Dados ou ML Engineer - CLT ou PJ",
-    "lead": "Rigor de pesquisa aplicado a pipelines e lakehouses. Dez projetos públicos, com código aberto.",
+    "lead": "Rigor de pesquisa aplicado a pipelines e lakehouses. Dez projetos públicos, com código ou dados abertos.",
     "highlights": ["Python", "SQL", "PySpark", "Delta Lake", "Airflow"],
     "email": "renevajr@gmail.com",
     "github": "https://github.com/rvanguita",
@@ -32,7 +32,7 @@
     {
       "category": "Engenharia de Dados - MLOps",
       "title": "Rota do Perfume",
-      "summary": "Lakehouse DuckDB 100% local com propensão de compra, fila semanal e retorno das ligações como dado de treino.",
+      "summary": "Lakehouse DuckDB 100% local com propensão de compra, fila semanal de contatos e registro do retorno das ligações.",
       "evidence_label": "Arquitetura implementada",
       "evidence": "17 tarefas de pipeline - MLflow - write-back",
       "note": "Execução local, com CI e validação de contratos de dados.",
@@ -43,17 +43,49 @@
       "category": "Classificação - Risco",
       "title": "Bank Customer Churn Prediction",
       "summary": "Previsão de evasão de clientes com engenharia de features, comparação de modelos e interpretabilidade.",
-      "evidence_label": "Resultado em teste",
-      "evidence": "ROC AUC 0,929",
-      "note": "Acurácia 0,90 - MCC 0,66; dados públicos de teste.",
+      "evidence_label": "Resultado medido - conjunto de teste",
+      "evidence": "ROC AUC 0,875",
+      "note": "Acurácia 0,87 - MCC 0,55; dados públicos de teste.",
       "stack": "Python, CatBoost, LightGBM, XGBoost, SHAP, MLflow",
       "url": "https://github.com/rvanguita/bank-customer-churn"
     }
   ],
   "additional_evidence": [
-    "Energia eólica: R² 0,819 com validação temporal.",
-    "NLP: F1 0,885 e ROC AUC 0,948 no recorte binário, em validação cruzada.",
+    "Energia eólica: R² 0,867 com validação temporal.",
+    "NLP: F1 macro 0,885 e ROC AUC 0,948 no recorte binário, em validação cruzada.",
     "Otimização: artigo submetido à INDUSCON 2025."
+  ],
+  "experience": [
+    [
+      "2019-23",
+      "Aluno Pesquisador de Doutorado",
+      "CAPES - expansão de redes elétricas em Python, com Busca Tabu e métodos de apoio à decisão. Sistemas-teste publicados para reprodução."
+    ],
+    [
+      "2017-18",
+      "Aluno Pesquisador de Pós-Graduação (Mestrado)",
+      "CAPES - heurística com resultado equivalente ao método Cônico clássico em tempo computacional 10x menor. Apoio à docência."
+    ],
+    [
+      "2017",
+      "Autônomo",
+      "ICANP - projeto eletrônico para modernizar o mercado municipal de Mococa-SP, com foco em eficiência energética."
+    ],
+    [
+      "2016",
+      "Estagiário",
+      "Prefeitura da Cidade Universitária (UNICAMP) - manutenção do sistema de distribuição de energia do campus."
+    ],
+    [
+      "2016",
+      "Estágio",
+      "Café Arquitetura+Design - projeto eletrônico de uma escola e uma creche."
+    ],
+    [
+      "2013-15",
+      "Iniciação Científica",
+      "CNPq - pesquisa aplicada a sistemas elétricos, reconhecida como Melhor Iniciação Científica de 2014."
+    ]
   ],
   "trajectory": [
     [

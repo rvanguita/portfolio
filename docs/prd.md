@@ -127,10 +127,12 @@ Esta seção é a mais importante de preservar. Ela é o diferencial do produto,
 já orientou decisões concretas de implementação.
 
 **Aferição tipada.** Toda afirmação declara o que ela é, através de quatro tipos:
-`medida` (métrica calculada em dados de teste), `arquitetura` (componentes e
+`medida` (métrica calculada em dados fora do treino), `arquitetura` (componentes e
 fluxo construídos, com código disponível), `publicacao` (artigo e referência de
 pesquisa) e `desenvolvimento` (entregas ainda incompletas). **Só resultado
-medido recebe numeral grande.** A legenda publica o código ao final do catálogo.
+medido recebe numeral grande**, e a etiqueta dele diz a condição: conjunto de
+teste, validação cruzada ou validação temporal. A legenda publica o código ao final
+do catálogo.
 
 **Nada de invenção.** O produto não afirma escala de produção, senioridade,
 impacto de negócio ou vínculo empregatício que não existam. "Engenheiro de Dados
@@ -141,9 +143,9 @@ cargo exercido ou tempo de casa.
 sem métrica de referência publicada; o artigo da INDUSCON 2025 está `submetido`,
 nunca aceito ou revisado por pares; o fraud-detection e o Lake Research Map estão
 `em desenvolvimento`, e o benchmark de recuperação do segundo não tem números
-aprovados; a ficha do bank-churn mantém a ressalva de que métricas daquela
-magnitude são incomuns em dados reais e sugerem viés do dataset público. Nenhuma
-ficha afirma produção, nem quando o README do próprio projeto se descreve como
+aprovados; a ficha do bank-churn mantém a ressalva de que a busca de
+hiperparâmetros usou também as linhas de teste, que podem dar um resultado um pouco
+otimista. Nenhuma ficha afirma produção, nem quando o README do próprio projeto se descreve como
 "production-grade".
 
 **Idioma.** Toda a interface é em português. Nomes oficiais de tecnologia,
@@ -162,6 +164,11 @@ o site não faz é simular evidência: o elo só aparece onde há projeto que o 
 
 **Fidelidade dos diagramas.** Nenhum diagrama pode mostrar uma camada que o texto
 do projeto não descreve.
+
+**O repositório manda.** A ficha descreve o que o código faz hoje, não o que o README
+do projeto planeja nem o que já esteve pronto. Etapa comentada no notebook, laço que
+ninguém lê e serviço configurado à parte aparecem como são. Dado de outros autores leva
+o crédito, e repositório que só tem dados não é chamado de código.
 
 ## Critérios de aceitação
 

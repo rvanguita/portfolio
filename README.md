@@ -27,9 +27,10 @@ abertura, Bank Churn e Rota do Perfume nos cartões seguintes. O catálogo mant�
 os dez projetos e sua ordem. Cartões apresentam até cinco tecnologias principais;
 a ficha mantém a lista completa.
 
-Os resultados continuam contextualizados: **Resultado em teste**, **Arquitetura
+Os resultados continuam contextualizados: **Resultado medido**, **Arquitetura
 implementada**, **Publicação** e **Em desenvolvimento**. Apenas resultados medidos
-recebem números em destaque. A legenda fica ao final do catálogo; métricas e
+recebem números em destaque, sempre com a condição da medida: conjunto de teste,
+validação cruzada ou validação temporal. A legenda fica ao final do catálogo; métricas e
 ressalvas permanecem junto aos projetos.
 
 A página inicial resume os quatro grupos de competências com links para exemplos

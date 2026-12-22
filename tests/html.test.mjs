@@ -78,6 +78,34 @@ test("todo JSON-LD do build é JSON válido", () => {
   }
 });
 
+test("o codeRepository de cada projeto é a raiz de um repositório linkado", () => {
+  // `repos` também aponta para um script ou um relatório dentro do repositório. O
+  // schema chegou a declarar o endereço de um notebook como repositório.
+  let vistos = 0;
+  for (const [rel, html] of pages()) {
+    for (const [, body] of html.matchAll(
+      /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,
+    )) {
+      const { codeRepository } = JSON.parse(body);
+      if (!codeRepository) continue;
+      vistos++;
+      assert.match(
+        codeRepository,
+        /^https:\/\/github\.com\/[^/]+\/[^/]+$/,
+        `${rel}: codeRepository não é a raiz de um repositório`,
+      );
+      assert.ok(
+        html.includes(`href="${codeRepository}"`),
+        `${rel}: codeRepository declara um repositório que a página não mostra`,
+      );
+    }
+  }
+  assert.ok(
+    vistos > 0,
+    "nenhum codeRepository no build: o teste não olhou nada",
+  );
+});
+
 test("um <h1> por página, sem pular nível de heading", () => {
   for (const [rel, html] of pages()) {
     const levels = [...html.matchAll(/<h([1-6])\b/g)].map((m) => Number(m[1]));

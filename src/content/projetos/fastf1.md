@@ -18,16 +18,16 @@ metric:
   value: ponta a ponta
   sub: modelo preditivo experimental
 architecture:
-  caption: Da telemetria à análise de corridas — o fluxo completo do FastF1.
+  caption: Dos resultados de corrida ao painel — o fluxo completo do FastF1.
   orchestrator: Orquestração semanal · Apache Airflow
   stages:
     - layer: source
       name: Ingestão
-      detail: Corridas, sessões e telemetria
+      detail: Resultados de corridas e sprints
       tech: FastF1
     - layer: raw
       name: Raw
-      detail: Dados brutos particionados
+      detail: Um arquivo por sessão
       tech: Parquet
     - layer: bronze
       name: Bronze
@@ -42,9 +42,9 @@ architecture:
       tech: FastAPI
     - role: Painel
       tech: Streamlit
-stack: FastF1 · Delta Lake · PySpark · Apache Airflow · Scikit-Learn · MLflow · FastAPI · Streamlit · Docker · AWS S3
+stack: FastF1 · Delta Lake · PySpark · Apache Airflow · Scikit-Learn · MLflow · FastAPI · Streamlit · Docker · AWS S3 (opcional)
 repos:
-  - label: GitHub
+  - label: Código no GitHub
     url: https://github.com/rvanguita/lake-fastf1
 description: >-
   Estudo de caso da FastF1 Data Platform: ingestão de dados de Fórmula 1,
@@ -60,25 +60,30 @@ camada curada — servida por uma API e um painel, não apenas um notebook isola
 
 ## Dados
 
-A ingestão usa a biblioteca **FastF1** para extrair corridas, treinos livres,
-classificações e telemetria, gravando os dados brutos particionados em Parquet na
-camada Raw.
+A ingestão usa a biblioteca **FastF1** para buscar os resultados de corridas e
+sprints, e grava um arquivo Parquet por sessão na camada Raw. Telemetria e tempos
+de volta ainda não entram na base.
 
 ## Método
 
-Uma DAG semanal do **Apache Airflow** consolida esses dados em tabelas **Delta
-Lake**: a camada Bronze com versionamento ACID e a camada Silver curada, com
-estatísticas agregadas de pilotos, construtores e histórico de voltas; ao final,
-um espelho em MySQL e cópias arquivadas no AWS S3.
+Uma DAG semanal do **Apache Airflow** consolida esses arquivos em tabelas **Delta
+Lake**: a camada Bronze com versionamento ACID e a camada Silver, escrita em
+**SQL** sobre Spark, com estatísticas de pilotos, a classificação de cada
+temporada e as features do modelo. No fim, a DAG atualiza um espelho em MySQL. O
+envio da Raw ao S3 é manual e opcional.
 
 Sobre a camada Silver, um modelo para predição de campeonatos é treinado com
-Scikit-Learn e rastreado no **MLflow**, servido por uma API **FastAPI** de baixa
-latência e explorado num painel **Streamlit**. Todo o ambiente roda em
-contêineres Docker.
+Scikit-Learn e rastreado no **MLflow**, servido por uma API **FastAPI** e
+explorado num painel **Streamlit**. Airflow, API e painel sobem com Docker
+Compose; MLflow e MySQL são configurados à parte.
 
 ## Resultado
 
-A plataforma funciona de ponta a ponta — pipeline medalhão, API e painel. O
-modelo de campeonato usa um Random Forest calibrado, com backtest de origem móvel
+A plataforma funciona de ponta a ponta — pipeline medalhão, API e painel —, e o
+GitHub Actions roda os testes das três partes a cada PR.
+
+O modelo de campeonato usa um Random Forest calibrado, com backtest de origem móvel
 (cada temporada avaliada só com as anteriores), mas segue **experimental**: o
-repositório ainda não publica uma métrica de referência.
+código só o marca como validado quando ele acerta mais campeões do que uma regra
+simples baseada nos pontos recentes. A API serve a última versão registrada em
+qualquer caso, com esse status à vista. Até lá, esta página não cita número dele.

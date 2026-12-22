@@ -3,7 +3,7 @@ title: Otimização de Sistemas de Distribuição Elétrica
 order: 7
 category: Pesquisa Operacional
 periodo: "2025–26"
-atualizadoEm: "2026-06-29"
+atualizadoEm: "2026-12-15"
 kind: full
 metricKind: publicacao
 summary: >-
@@ -15,11 +15,11 @@ metric:
   sub: submetido · 2025 · Anguita Jr., Castro, Lavorato
 stack: AMPL · CPLEX · Python · Busca Tabu · Metaheurísticas
 repos:
-  - label: Artigo submetido — INDUSCON 2025
+  - label: Dados do artigo submetido (27 nós)
     url: https://github.com/rvanguita/induscon_2025
-  - label: Reliability Systems
+  - label: Dados de 37, 85 e 137 nós
     url: https://github.com/rvanguita/reliability-systems
-  - label: DEP-TS-MDM
+  - label: Dados de 24, 54 e 138 nós
     url: https://github.com/rvanguita/DEP-TS-MDM
 description: >-
   Pesquisa operacional do mestrado e do doutorado: planejamento multicritério da
@@ -41,7 +41,10 @@ que cada uma sacrifica.
 ## Dados
 
 Sete sistemas-teste, de **24 a 138 nós**, publicados abertamente em três repositórios —
-que é o que permite a outro grupo reproduzir ou contestar o resultado.
+que é o que permite a outro grupo reproduzir ou contestar o resultado. O de 27 nós é o do
+artigo. Os outros seis partem de dados publicados por outros grupos: os de 37, 85 e 137
+nós vêm de [Tabares et al. (2019)](https://doi.org/10.1109/TPWRS.2019.2892507), e os de
+24, 54 e 138 nós, de [Jooshaki et al.](https://doi.org/10.21227/81n1-zp95)
 
 O que cada planilha traz, para o sistema de 27 nós: diagrama unifilar da topologia
 inicial, parâmetros gerais, demanda aparente de pico e número de usuários por nó,

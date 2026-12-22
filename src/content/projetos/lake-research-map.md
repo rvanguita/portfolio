@@ -3,7 +3,7 @@ title: Lake Research Map
 order: 10
 category: Engenharia de Dados · RAG
 periodo: "2026"
-atualizadoEm: "2026-11-07"
+atualizadoEm: "2026-12-15"
 kind: full
 metricKind: arquitetura
 summary: >-
@@ -49,7 +49,7 @@ architecture:
       tech: Streamlit
 stack: Python · Apache Airflow · MySQL · SQLAlchemy · Streamlit · fastembed · Docker · Scikit-Learn · NumPy · Statsmodels · pytest · uv
 repos:
-  - label: GitHub
+  - label: Código no GitHub
     url: https://github.com/rvanguita/lake-research-map
 description: >-
   Estudo de caso do Lake Research Map: pipeline medalhão em MySQL que leva

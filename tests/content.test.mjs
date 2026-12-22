@@ -20,6 +20,9 @@ const projectFiles = globSync("src/content/projetos/*.md", { cwd: ROOT }).map(
   (rel) => [rel, readFileSync(join(ROOT, rel), "utf8")],
 );
 
+/** O texto do estudo de caso, sem o frontmatter. */
+const corpo = (md) => md.slice(md.indexOf("\n---", 3) + 4);
+
 /** Sinônimos de busca aceitos no schema: o site mostra o equivalente, não o termo. */
 const SEARCH_SYNONYMS = new Set(["Data Engineering", "Apache Spark"]);
 
@@ -111,14 +114,65 @@ test("nenhum diagrama mostra camada que o projeto não descreve", () => {
     const layers = [...arch[0].matchAll(/^\s*-?\s*layer:\s*(\w+)/gm)].map(
       (m) => m[1],
     );
+    // O frontmatter contém a própria declaração `layer: raw`, e procurar nele
+    // fazia o teste passar com qualquer camada inventada.
+    const texto = corpo(md);
     for (const layer of layers) {
       if (layer === "source") continue; // "source" é a origem, não uma camada nomeada no texto
       assert.match(
-        md,
+        texto,
         new RegExp(`\\b${layer}\\b`, "i"),
         `${rel}: o diagrama declara a camada "${layer}", que o texto do projeto não menciona`,
       );
     }
+  }
+});
+
+test("todo resultado medido diz em que condição foi medido", () => {
+  // O schema exige `metric.condicao`; isto confere que ela chega à página. Um
+  // número sem a condição não se compara com nada, e a etiqueta antiga
+  // ("Resultado em teste") era falsa para o que era validação cruzada.
+  const condicoes = [
+    ...read("src/lib/metric.ts")
+      .match(/METRIC_CONDICOES = \[([\s\S]*?)\]/)[1]
+      .matchAll(/"([^"]+)"/g),
+  ].map((m) => m[1]);
+  assert.ok(condicoes.length > 0, "METRIC_CONDICOES não encontrada");
+
+  let vistas = 0;
+  for (const [rel, html] of pages()) {
+    for (const [, etiqueta] of html.matchAll(
+      /class="metric metric--medida[^"]*"[^>]*>\s*<span class="metric-tag"[^>]*>([^<]*)</g,
+    )) {
+      vistas++;
+      assert.ok(
+        condicoes.some((c) => etiqueta.endsWith(` · ${c}`)),
+        `${rel}: "${etiqueta}" não diz a condição da medida`,
+      );
+    }
+  }
+  assert.ok(vistas > 0, "nenhum resultado medido encontrado nas páginas");
+});
+
+test("a experiência do PDF é a da trajetória", () => {
+  // O manifesto do PDF repete a trajetória de propósito, em versão curta. O que
+  // não pode divergir é o fato: período e cargo.
+  const trajetoria = read("src/data/timeline.ts").replaceAll("–", "-");
+  const dossie = JSON.parse(read("scripts/dossier-content.json"));
+  assert.ok(dossie.experience.length > 0, "o PDF ficou sem experiência");
+  const noPdf = [...dossie.experience, ...dossie.trajectory];
+  assert.equal(
+    noPdf.length,
+    [...trajetoria.matchAll(/^\s*years: "/gm)].length,
+    "o PDF e a trajetória têm quantidades diferentes de entradas",
+  );
+  for (const [anos, cargo] of noPdf) {
+    const inicio = cargo.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    assert.match(
+      trajetoria,
+      new RegExp(`years: "${anos}",[^}]*title: "${inicio}`),
+      `o PDF traz "${cargo}" (${anos}), que não está na trajetória`,
+    );
   }
 });
 
@@ -157,8 +211,8 @@ test("as ressalvas de honestidade continuam literais", () => {
     ],
     [
       "bank-churn.md",
-      /incomuns em dados/i,
-      "o bank-churn mantém a ressalva de viés do dataset",
+      /o teste ainda podem ser um pouco otimistas/i,
+      "o bank-churn diz que a busca de hiperparâmetros viu as linhas de teste",
     ],
     [
       "lake-research-map.md",
@@ -169,19 +223,19 @@ test("as ressalvas de honestidade continuam literais", () => {
   for (const [file, pattern, why] of cases) {
     const entry = projectFiles.find(([rel]) => rel.endsWith(file));
     assert.ok(entry, `${file} não encontrado`);
-    // O Markdown quebra linha no meio das frases: normalizar antes de casar,
-    // senão a ressalva "incomuns em\ndados" escapa do teste.
-    assert.match(entry[1].replace(/\s+/g, " "), pattern, why);
+    // Só o corpo: a palavra também está no frontmatter, e a ressalva apagada do
+    // texto passava. O Markdown quebra linha no meio das frases: normalizar antes,
+    // senão uma ressalva partida em duas linhas escapa do teste.
+    assert.match(corpo(entry[1]).replace(/\s+/g, " "), pattern, why);
   }
 });
 
 test("nenhuma ficha afirma produção", () => {
   // O bank-churn dizia que o XGBoost foi "levado a produção" quando o README do
   // projeto diz só que ele foi escolhido por ser o mais adequado para implantar.
-  // E o README do Lake Research Map se chama de "production-grade". Nenhum dos
-  // dez projetos roda em produção, então frase que afirme isso é inflação de
-  // escala — copiar a autodescrição de um README não a torna verdadeira. A
-  // ressalva "incomuns em dados de produção real" fala de outra coisa e não casa.
+  // E o README do Lake Research Map se chama de "production-grade". Nenhum
+  // projeto roda em produção, então frase que afirme isso é inflação de escala —
+  // copiar a autodescrição de um README não a torna verdadeira.
   const afirmaProducao =
     /levad[oa] (?:a|à|para) produção|em produção|production[- ]grade|pronto para produção/i;
   for (const [rel, md] of projectFiles) {

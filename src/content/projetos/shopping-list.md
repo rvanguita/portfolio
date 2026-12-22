@@ -3,7 +3,7 @@ title: Shopping List Intelligence
 order: 5
 category: Engenharia de Dados · OCR
 periodo: "2026"
-atualizadoEm: "2026-09-30"
+atualizadoEm: "2026-12-15"
 kind: full
 metricKind: arquitetura
 summary: >-
@@ -37,7 +37,7 @@ architecture:
       tech: Streamlit
 stack: Python · Streamlit · Google Gemini (OCR) · MySQL · SQL · Docker
 repos:
-  - label: GitHub
+  - label: Código no GitHub
     url: https://github.com/rvanguita/personal-shopping-list
 description: >-
   Shopping List Intelligence: notas fiscais via Gemini OCR e importação CSV num
@@ -82,7 +82,8 @@ doméstico é mais barato que manter agregação incremental correta.
 
 ## Resultado
 
-Seis páginas em Streamlit, da lista de compras à edição dos registros já processados.
+Seis páginas em Streamlit, da lista de compras à edição dos registros já processados. Um
+segundo painel, em **Dash**, repete as quatro páginas de análise só para leitura.
 
 A sugestão de reposição compara os dias desde a última compra com o intervalo médio
 histórico do produto. Vale dizer com todas as letras o que isso é: uma **heurística**,

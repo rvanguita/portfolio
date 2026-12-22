@@ -2,8 +2,8 @@
 title: Bank Customer Churn Prediction
 order: 2
 category: Classificação · Risco
-periodo: "2024–25"
-atualizadoEm: "2025-05-06"
+periodo: "2024–26"
+atualizadoEm: "2026-12-22"
 kind: full
 metricKind: medida
 summary: >-
@@ -11,23 +11,23 @@ summary: >-
   modelos de gradient boosting comparados, com SHAP explicando cada risco.
 leadHtml: >-
   Identificar, antes do cancelamento, quais clientes de um banco europeu têm
-  maior propensão a encerrar a conta. Reter um cliente custa bem menos do que
-  adquirir um novo — no dataset analisado, <strong>20,4%</strong> da base havia
-  deixado o banco no período coberto pelos dados.
+  maior propensão a encerrar a conta. No dataset analisado,
+  <strong>20,4%</strong> da base havia deixado o banco.
 metric:
   label: ROC AUC
-  value: "0,929"
-  sub: acurácia 0,90 · MCC 0,66
+  value: "0,875"
+  sub: acurácia 0,87 · MCC 0,55
+  condicao: conjunto de teste
 stack: Python · CatBoost · LightGBM · XGBoost · SHAP · MLflow · Docker
 repos:
-  - label: Notebook que produz a métrica
-    url: https://github.com/rvanguita/bank-customer-churn/blob/main/main.ipynb
-  - label: GitHub
+  - label: Script que produz a métrica
+    url: https://github.com/rvanguita/bank-customer-churn/blob/2940aeccac246fb12ed4a212f0a05fb05a1cb032/scripts/evaluate.py
+  - label: Código no GitHub
     url: https://github.com/rvanguita/bank-customer-churn
 description: >-
-  Estudo de caso: previsão de evasão de clientes de um banco europeu com XGBoost
-  (ROC AUC 92,9%), comparação com CatBoost e LightGBM, engenharia de features e
-  interpretabilidade via SHAP.
+  Estudo de caso: previsão de evasão de clientes de um banco europeu com CatBoost
+  (ROC AUC 0,875 em teste), comparado a XGBoost e LightGBM, com engenharia de
+  features e interpretabilidade via SHAP.
 ---
 
 ## Problema
@@ -51,18 +51,22 @@ cruzou as duas variáveis via features polinomiais (idade², saldo², idade×sal
 combinação que a análise exploratória já apontava como relevante.
 
 Três modelos de gradient boosting — **CatBoost**, **LightGBM** e **XGBoost** —
-foram comparados com validação cruzada. O CatBoost teve o melhor ROC AUC, mas com
-inferência cerca de **5×** mais lenta; para um ganho marginal de métrica, o
-XGBoost ficou como modelo final, o mais adequado para uma implantação.
+foram comparados por validação cruzada de cinco dobras, só com as 8.000 linhas de
+treino. O CatBoost foi escolhido, mas por pouco: ROC AUC médio de 0,868 contra
+0,865 do XGBoost, diferença menor que a variação entre as dobras. Ele demora mais
+para treinar (2,8 s contra 0,4 s) e prevê praticamente na mesma velocidade, cerca
+de 30 ms para 2.000 clientes. As 2.000 linhas de teste só entraram depois da
+escolha.
 
 ## Resultado
 
-No conjunto de teste, o XGBoost atinge **ROC AUC de 92,9%**, acurácia de 90% e
-Coeficiente de Matthews de 0,66 (≈ 0,877 de ROC AUC em validação cruzada). A
-análise **SHAP** aponta idade — em faixas mais avançadas — e ter exatamente dois
-produtos contratados como os fatores de maior impacto.
+No conjunto de teste, o CatBoost atinge **ROC AUC de 0,875**, acurácia de 0,87 e
+Coeficiente de Matthews de 0,55. Dos 393 clientes que saíram, ele encontra
+**198**, e três em cada quatro alertas estão certos. Na análise **SHAP**, os
+fatores de maior peso são ter exatamente dois produtos e ser cliente ativo, que
+reduzem o risco, e a idade, que o aumenta.
 
-Vale a ressalva: métricas dessa magnitude num problema de churn são incomuns em
-dados de produção real, o que sugere que o dataset público carrega algum viés de
-geração — um ponto discutido no próprio repositório, não escondido dos
-resultados.
+Vale a ressalva: os hiperparâmetros vieram de uma busca anterior que usou as 10
+mil linhas, então a validação e o teste ainda podem ser um pouco otimistas. Uma
+versão antiga media o modelo nas linhas em que ele treinou e chegava a 0,929; a
+avaliação foi refeita com dados que ele não viu.

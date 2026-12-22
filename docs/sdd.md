@@ -85,9 +85,10 @@ válida. A rede de segurança é abrir `dist/` servido na base, não o build.
 ### `src/lib/metric.ts`
 
 O vocabulário da aferição tipada: `MetricKind`, `METRIC_KINDS` (ordem de
-leitura), `METRIC_TAG` (o termo no cartão) e `METRIC_GLOSS` (o contexto na
-legenda). `Readout` e `MetricLegend` leem daqui, para que cartão e legenda não
-possam divergir.
+leitura), `METRIC_TAG` (o termo no cartão), `METRIC_CONDICOES` (em que dados um
+número foi medido), `etiqueta()` (tipo e condição juntos) e `METRIC_GLOSS` (o
+contexto na legenda). `Readout` e `MetricLegend` leem daqui, para que cartão e
+legenda não possam divergir.
 
 ### `src/data/`
 
@@ -130,23 +131,25 @@ Schema Zod da coleção `projetos`. Campos que carregam regra, não só dado:
   intervalo ("2024–25") e o `lastmod` do sitemap precisa de timestamp. Ambos vêm da
   data real dos repositórios do projeto, pela API do GitHub, e nunca de estimativa;
   projetos com mais de um repositório usam o intervalo que cobre todos.
+  `atualizadoEm` é a data do último commit na `main`, qualquer que seja; `periodo` é o tempo
+  de trabalho no projeto, e um commit só de licença ou de README não o estende.
 
 ### Componentes e contratos de props
 
-| Componente     | Props                                              | Papel                                               |
-| -------------- | -------------------------------------------------- | --------------------------------------------------- |
-| `Layout`       | `title`, `description?`, `ogType?`, `current?`     | casca das páginas, `slot="head"` para JSON-LD       |
-| `BaseHead`     | `title`, `description?`, `ogType?`                 | metadados, canonical, Open Graph, theme-color       |
-| `ReadoutStrip` | `current?`                                         | cabeçalho e navegação, marca a página ativa         |
-| `ThemeToggle`  | —                                                  | checkbox que ativa o modo escuro                    |
-| `Footer`       | —                                                  | identidade, contatos, dossiê e o elo do repositório |
-| `Trilha`       | `itens`                                            | trilha de navegação; o último item não é elo        |
-| `Channels`     | `projects`, `level?`, `columns?`                   | cartões de projeto; `level` controla o heading      |
-| `Readout`      | `kind`, `label`, `value`, `sub?`, `class?`         | resultado tipado; decide cadeia vs. linha           |
-| `MetricLegend` | —                                                  | publica os quatro tipos ao fim do catálogo          |
-| `Skills`       | `compact?`                                         | capacidades; `compact` esconde os itens na home     |
-| `Pipeline`     | `architecture`, `variant?`, `headingId?`, `class?` | diagrama de camadas                                 |
-| `Timeline`     | —                                                  | lista vertical da trajetória, `<h2>` por entrada    |
+| Componente     | Props                                                   | Papel                                               |
+| -------------- | ------------------------------------------------------- | --------------------------------------------------- |
+| `Layout`       | `title`, `description?`, `ogType?`, `current?`          | casca das páginas, `slot="head"` para JSON-LD       |
+| `BaseHead`     | `title`, `description?`, `ogType?`                      | metadados, canonical, Open Graph, theme-color       |
+| `ReadoutStrip` | `current?`                                              | cabeçalho e navegação, marca a página ativa         |
+| `ThemeToggle`  | —                                                       | checkbox que ativa o modo escuro                    |
+| `Footer`       | —                                                       | identidade, contatos, dossiê e o elo do repositório |
+| `Trilha`       | `itens`                                                 | trilha de navegação; o último item não é elo        |
+| `Channels`     | `projects`, `level?`, `columns?`                        | cartões de projeto; `level` controla o heading      |
+| `Readout`      | `kind`, `label`, `value`, `sub?`, `condicao?`, `class?` | resultado tipado; decide cadeia vs. linha           |
+| `MetricLegend` | —                                                       | publica os quatro tipos ao fim do catálogo          |
+| `Skills`       | `compact?`                                              | capacidades; `compact` esconde os itens na home     |
+| `Pipeline`     | `architecture`, `variant?`, `headingId?`, `class?`      | diagrama de camadas                                 |
+| `Timeline`     | —                                                       | lista vertical da trajetória, `<h2>` por entrada    |
 
 `level` em `Channels` existe porque a home já gastou o `h2` no título da seção e
 precisa de `h3`; o catálogo usa `h2`. É hierarquia de heading, não tamanho.
@@ -172,12 +175,17 @@ contagens que os documentos publicam.
 
 ## Aferição tipada
 
-O mecanismo que o PRD descreve como regra de produto tem três partes que precisam
+O mecanismo que o PRD descreve como regra de produto tem quatro partes que precisam
 concordar:
 
 1. `metricKind` no frontmatter do projeto;
-2. `METRIC_TAG` / `METRIC_GLOSS` em `src/lib/metric.ts`;
-3. as regras `.metric--<kind>` em `global.css`.
+2. `metric.condicao`, obrigatória quando o tipo é `medida` e recusada nos outros três.
+   Quem confere é o schema, e o descuido falha o build;
+3. `METRIC_TAG` / `METRIC_CONDICOES` / `METRIC_GLOSS` em `src/lib/metric.ts`;
+4. as regras `.metric--<kind>` em `global.css`.
+
+A condição entrou porque a etiqueta única, "Resultado em teste", era falsa para parte
+dos números: o F1 do projeto de sentimento sempre foi de validação cruzada.
 
 `Readout` também suprime repetição na apresentação: quando o `label` ou um trecho
 do `sub` repete a palavra que a etiqueta já diz, o componente esconde — sem
@@ -380,7 +388,9 @@ versões antigas. `profile.lead` é renderizado em 24 pt, então precisa ser cur
 é uma variante própria, não a `leadHtml` do site.
 
 O manifesto duplica parte da copy do perfil de propósito, mas **isso deriva**:
-mudar o site sem regenerar o PDF desalinha o currículo que a abertura promove.
+mudar o site sem regenerar o PDF desalinha o currículo que a abertura promove. A seção
+"Experiência" repete a trajetória em versão curta, e um teste confere período e cargo
+contra `src/data/timeline.ts`.
 
 Na página de projetos do dossiê, os cartões têm 64 mm de altura. Cada link para
 o GitHub começa 2 mm abaixo do fim calculado do parágrafo de tecnologias; não
@@ -471,11 +481,11 @@ JSON-LD é serializado e os links já carregam o prefixo da base. Por isso roda 
 Ela existe porque todo invariante deste documento que já quebrou foi pego por auditoria
 humana, nunca pelo pipeline. Cobre hoje:
 
-| Arquivo            | O que guarda                                                                                                                                                                                                                                                                                                                                 |
-| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `styles.test.mjs`  | as 15 cores nos três lugares; nenhum `@media prefers-color-scheme` redefinindo cor; `theme-color` ≡ `--paper`; `LAYERS` ≡ `.chain--*`; a regra base da cadeia sem o atalho `border-left`; cada `metricKind` com a sua regra; movimento só dentro do guard                                                                                    |
-| `content.test.mjs` | as contagens publicadas e as que a prosa dos documentos e a copy da abertura e do dossiê repetem, inclusive por extenso; certificado referenciado existindo em `public/`; fidelidade dos diagramas; `knowsAbout` com lastro no texto visível; as cinco ressalvas literais; nenhuma ficha afirmando produção; "pleno" só como cargo procurado |
-| `html.test.mjs`    | base em toda referência interna; toda referência resolvendo para arquivo real; todo `<script>` é `application/ld+json`, nenhum executável; um `<h1>` por página sem pular nível; canonical e título próprio por página; nenhum link com `↗` para página interna                                                                              |
+| Arquivo            | O que guarda                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `styles.test.mjs`  | as 15 cores nos três lugares; nenhum `@media prefers-color-scheme` redefinindo cor; `theme-color` ≡ `--paper`; `LAYERS` ≡ `.chain--*`; a regra base da cadeia sem o atalho `border-left`; cada `metricKind` com a sua regra; movimento só dentro do guard                                                                                                                                                                                            |
+| `content.test.mjs` | as contagens publicadas e as que a prosa dos documentos e a copy da abertura e do dossiê repetem, inclusive por extenso; certificado referenciado existindo em `public/`; fidelidade dos diagramas, lida só no corpo do texto; toda medida com a condição visível; a experiência do PDF igual à trajetória; `knowsAbout` com lastro no texto visível; as cinco ressalvas literais; nenhuma ficha afirmando produção; "pleno" só como cargo procurado |
+| `html.test.mjs`    | base em toda referência interna; toda referência resolvendo para arquivo real; todo `<script>` é `application/ld+json`, nenhum executável; um `<h1>` por página sem pular nível; canonical e título próprio por página; nenhum link com `↗` para página interna                                                                                                                                                                                      |
 
 Quatro detalhes que custaram tempo e não devem ser refeitos: os blocos de tema são
 varridos **contando chaves**, para reconhecer também regras aninhadas; o Markdown
