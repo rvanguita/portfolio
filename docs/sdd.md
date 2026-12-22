@@ -243,7 +243,7 @@ casando o termo e nunca a posição. Duas invariantes, ambas já quebradas uma v
 `name`, `detail`, `tech`) e `outputs[]` (`role`, `tech`). As três strings fixas
 do componente são rótulos de chrome — "Fluxo de dados", e os dois `aria-label`
 das listas — e são genéricas de propósito: nomear a arquitetura ali afirmaria,
-para quem usa leitor de tela, uma camada que três dos cinco casos não têm.
+para quem usa leitor de tela, uma camada que nem todo caso tem.
 
 Regras que o componente e o CSS assumem:
 
@@ -516,8 +516,9 @@ ganha uma segunda tentativa depois de 5 s antes de reprovar.
 O `atualizadoEm` não tem checagem automática. Vem da data real do repositório na hora de
 escrever a ficha e, se o projeto receber push depois, a ficha precisa ser atualizada à mão
 — o campo alimenta o `lastmod` do sitemap. `node scripts/datas_repo.mjs dono/repositório`
-mostra a criação e os últimos commits, e recusa repositório privado. Ele não escreve a data:
-o `atualizadoEm` é o último commit que mudou o trabalho, e merge de licença não é isso.
+mostra a data, com a criação e os últimos commits, e recusa repositório privado. O fim do
+`periodo` ele não sugere: licença ou README não estendem o trabalho, e só quem lê os commits
+sabe.
 
 Todas as Actions são fixadas por **SHA**, com a versão em comentário ao lado. Tag é
 ponteiro móvel, e o `deploy.yml` roda com `pages: write` e `id-token: write`.

@@ -38,6 +38,18 @@ const N = [String.raw`\d+`, ...Object.keys(POR_EXTENSO)].join("|");
 
 const valor = (bruto) => POR_EXTENSO[bruto.toLowerCase()] ?? Number(bruto);
 
+/** O que o projeto publica sobre si mesmo, em uma linha só por arquivo. */
+const documentos = () =>
+  [
+    "docs/prd.md",
+    "docs/sdd.md",
+    "docs/novo-projeto.md",
+    "README.md",
+    "CLAUDE.md",
+    "src/data/profile.ts",
+    "scripts/dossier-content.json",
+  ].map((arquivo) => [arquivo, read(arquivo).replace(/\s+/g, " ")]);
+
 const contaEm = (arquivo, padrao) => read(arquivo).match(padrao)?.length ?? 0;
 
 test("a ordem do catálogo não tem empate", () => {
@@ -74,7 +86,9 @@ test("o catálogo leva a todos os projetos, e a versão curta mantém a ressalva
     const tipo = md.match(/^metricKind:\s*(\w+)/m)[1];
     // Sem o comentário: o modelo de docs/novo-projeto.md anota alguns campos.
     const campo = (nome) =>
-      md.match(new RegExp(`^  ${nome}:\\s*(.+?)(?:\\s+#.*)?$`, "m"))?.[1];
+      md
+        .match(new RegExp(`^  ${nome}:\\s*(.+?)(?:\\s+#.*)?$`, "m"))?.[1]
+        .replace(/^(["'])(.*)\1$/, "$2");
     const ressalva = {
       medida: campo("condicao"),
       publicacao: campo("sub")?.split(" · ")[0],
@@ -254,6 +268,21 @@ test('"pleno" aparece só como cargo procurado', () => {
   }
 });
 
+test("nenhum documento publica o tamanho do catálogo", () => {
+  // Esse número muda a cada projeto e envelhece em silêncio. Só de dez para cima:
+  // abaixo disso ele costuma ser regra, como "os seis primeiros projetos".
+  const total =
+    /(?<![\p{L}\d])(?:\d{2,}|dez|onze|doze|treze|catorze|quinze|dezesseis|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen) (?:projetos|fichas|rotas|projects|routes)\b/iu;
+  for (const [arquivo, texto] of documentos()) {
+    const achado = texto.match(total)?.[0];
+    assert.equal(
+      achado,
+      undefined,
+      `${arquivo}: "${achado}" fica errado no próximo projeto`,
+    );
+  }
+});
+
 test("as contagens que os documentos publicam batem com o código", () => {
   // Só as que quase não mudam. O número de projetos, rotas, diagramas e competências
   // saiu da prosa: cada projeto novo obrigava a corrigir mais de cinquenta trechos, e
@@ -274,15 +303,7 @@ test("as contagens que os documentos publicam batem com o código", () => {
     // `years: "` e não `years:`, senão a declaração da interface entra na conta.
     ["entradas de trajetória", contaEm("src/data/timeline.ts", /years:\s*"/g)],
   ];
-  const textos = [
-    "docs/prd.md",
-    "docs/sdd.md",
-    "docs/novo-projeto.md",
-    "README.md",
-    "CLAUDE.md",
-    "src/data/profile.ts",
-    "scripts/dossier-content.json",
-  ].map((arquivo) => [arquivo, read(arquivo).replace(/\s+/g, " ")]);
+  const textos = documentos();
 
   for (const [substantivo, esperado] of checagens) {
     const padrao = new RegExp(

@@ -5,17 +5,20 @@ público, versão mínima entregue e resultado que se sustenta. Este guia diz **
 
 ## Passos
 
-1. **Datas.** `node scripts/datas_repo.mjs dono/repositório` mostra o período e os últimos
-   commits, e recusa repositório privado.
+1. **Datas.** `node scripts/datas_repo.mjs dono/repositório` dá o `atualizadoEm` e o começo
+   do `periodo`, mostra os últimos commits e recusa repositório privado.
 2. **Página.** Crie `src/content/projetos/<slug>.md` com o modelo abaixo. O slug vira a URL
    e não muda depois.
 3. **Lugar no catálogo.** `order` vai de dez em dez: para entrar entre 20 e 30, use 25. Os
    seis primeiros são cartões; os outros, linhas.
 4. **Tecnologias.** Nome novo em `stack` entra também em `CANONICAS`, em `src/lib/stack.ts`.
+   Outra grafia de um nome que já existe, como "Python 3.12", entra em `ALIAS`.
 5. **Competências.** Acrescente o slug em `projectIds`, em `src/data/skills.ts`, só nos
    itens que o repositório comprova.
 6. **Rotas.** Acrescente `/projetos/<slug>/` em `tests/rotas.txt`. Se uma tecnologia chegou
    ao segundo projeto, ela ganhou página: acrescente essa rota também.
+7. **Conferência.** `npm run format:check`, `npm run build`, `npm run check`, `npm test` e
+   `node scripts/check_links.mjs`. O build vem antes dos testes, que leem `dist/`.
 
 Só quando for o caso:
 
@@ -26,6 +29,9 @@ Só quando for o caso:
   `src/pages/index.astro`.
 
 ## Modelo
+
+Para projeto com estudo de caso escrito. Sem ele, use `kind: light` com o campo `spec`, que
+está em `src/content.config.ts`.
 
 ```yaml
 ---

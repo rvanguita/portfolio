@@ -155,8 +155,8 @@ const projetos = defineCollection({
         // projeto sem resultado válido, ou com dado pessoal, fica sem nenhuma.
         figuras: z.array(figura(contexto)).max(3).default([]),
         // Arquitetura em camadas, quando o projeto tem uma de verdade. Opcional de
-        // propósito: metade dos projetos não tem fluxo em camadas, e um diagrama genérico
-        // nos outros inventaria um pipeline que o estudo de caso não descreve.
+        // propósito: nem todo projeto tem fluxo em camadas, e um diagrama genérico
+        // inventaria um pipeline que o estudo de caso não descreve.
         // Cada diagrama tem de ser fiel ao seu próprio caso — o Rota do Perfume,
         // por exemplo, vai de bronze a gold e não tem camada raw.
         architecture: z

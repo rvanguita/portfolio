@@ -2,9 +2,9 @@
 //
 //   node scripts/datas_repo.mjs rvanguita/lake-fastf1 [outro/repo …]
 //
-// Só lê e imprime: quem escolhe a data é quem escreve a ficha. `atualizadoEm` é o
-// último commit que mudou o trabalho, e um script não distingue isso de um merge ou
-// da troca de uma licença.
+// Só lê e imprime. `atualizadoEm` é a data do último commit, qualquer que seja. O fim
+// do `periodo` quem escolhe é quem escreve a ficha: conta o trabalho no projeto, e um
+// script não distingue isso da troca de uma licença.
 //
 // Repositório privado ou inexistente reprova: o projeto só entra no site público.
 // Usa a API sem credencial, que permite 60 consultas por hora; GITHUB_TOKEN, se
@@ -32,7 +32,8 @@ async function api(caminho) {
 }
 
 const dia = (iso) => iso.slice(0, 10);
-const anos = [];
+const inicios = [];
+const ultimos = [];
 let falhas = 0;
 
 const lidos = await Promise.allSettled(
@@ -59,16 +60,15 @@ for (const [i, lido] of lidos.entries()) {
     console.log(
       `    ${dia(commit.committer.date)}  ${commit.message.split("\n")[0]}`,
     );
-  anos.push(
-    repo.created_at.slice(0, 4),
-    commits[0].commit.committer.date.slice(0, 4),
-  );
+  inicios.push(repo.created_at.slice(0, 4));
+  ultimos.push(dia(commits[0].commit.committer.date));
 }
 
-if (anos.length > 0) {
-  const [inicio, fim] = [anos.toSorted()[0], anos.toSorted().at(-1)];
-  const periodo = inicio === fim ? inicio : `${inicio}–${fim.slice(2)}`;
-  console.log(`\nperiodo: "${periodo}"`);
-  console.log("atualizadoEm: o último commit acima que mudou o trabalho");
+if (ultimos.length > 0) {
+  console.log(`\natualizadoEm: "${ultimos.toSorted().at(-1)}"`);
+  console.log(
+    `periodo: começa em ${inicios.toSorted()[0]} e vai até o ano do último commit de trabalho.`,
+  );
+  console.log("         Commit só de licença ou de README não conta.");
 }
 process.exit(falhas > 0 ? 1 : 0);

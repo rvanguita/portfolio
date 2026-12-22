@@ -18,8 +18,8 @@ FastF1. Seu diagrama documenta a ingestão, Raw em Parquet, Bronze/Silver em
 Delta Lake, orquestração semanal no Airflow e consumo via FastAPI/Streamlit.
 
 Cada projeto publica o período em que foi trabalhado, vindo da data real dos seus
-repositórios. Quando o resultado é medido, o cartão traz também o link para o arquivo
-que produz a métrica — o número fica a um clique da origem. Endereço inexistente cai
+repositórios. Quando o resultado é medido, a página do projeto traz também o link de onde
+o número saiu. Endereço inexistente cai
 numa página de erro própria, em português e com caminho de volta.
 
 A página inicial destaca o FastF1 na abertura, com Bank Churn e Rota do Perfume nos
