@@ -27,6 +27,10 @@ abertura, Bank Churn e Rota do Perfume nos cartões seguintes. O catálogo mant�
 os dez projetos e sua ordem. Cartões apresentam até cinco tecnologias principais;
 a ficha mantém a lista completa.
 
+Cada página de projeto abre com o resultado, seguido de uma ficha técnica curta e do
+estudo de caso. Quando um número ou uma tela sustenta uma seção, a figura fica ao lado
+dela, com a condição da medida e o link para a fonte num commit fixo.
+
 Os resultados continuam contextualizados: **Resultado medido**, **Arquitetura
 implementada**, **Publicação** e **Em desenvolvimento**. Apenas resultados medidos
 recebem números em destaque, sempre com a condição da medida: conjunto de teste,
@@ -87,6 +91,9 @@ Imports entre diretórios usam aliases como `@components/`, `@data/` e `@lib/`.
   `public/certificates/`. Os caminhos são codificados por segmento.
 - Projetos `kind: full` usam o corpo Markdown; `kind: light` usam a ficha
   problema/dados/método/resultado no frontmatter.
+- `ficha` (contexto, dados e entrega) é obrigatória. `figuras` é opcional: cada uma diz a
+  seção, a leitura em uma frase, a condição da medida e a fonte num commit fixo. Capturas
+  ficam em `src/assets/`, já recortadas e em WebP.
 - `order` determina a ordem do catálogo; os três primeiros aparecem na página inicial.
   Novos projetos geram automaticamente a rota e entram no sitemap.
 - Resultados experimentais e projetos em desenvolvimento mantêm suas ressalvas.

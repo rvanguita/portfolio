@@ -316,6 +316,10 @@ pre { overflow-x: auto; }
 @container (max-width: 25rem) {
   .fig-medida { grid-template-columns: minmax(0, 1fr); gap: .4rem; }
 }
+/* Com o texto muito ampliado, partir a palavra ainda é melhor que alargar a página. */
+@container (max-width: 12rem) {
+  .fig th, .fig td { overflow-wrap: anywhere; }
+}
 .fig-tela { display: block; margin-top: var(--s-4); border: 1px solid var(--rule); border-radius: .4rem; overflow: hidden; }
 .fig-tela img { width: 100%; height: auto; }
 .fig-condicao { margin-top: var(--s-4); font-size: var(--fs-sm); color: var(--ink-soft); }
@@ -446,9 +450,13 @@ pre { overflow-x: auto; }
     --layer-silver: #426a91; --layer-gold: #5f4e0e; --shadow: none;
     color-scheme: light;
   }
-  .strip, .skip-link, .hero-contact, .contact-actions, .doc-nav, .foot-links { display: none !important; }
+  .strip, .skip-link, .hero-contact, .contact-actions, .doc-nav, .foot-links, .foot-colofon, .foot-bottom { display: none !important; }
   .page, .hero, .foot-inner { padding: 1rem 0; max-width: none; }
-  .hero, .channels, .skills--compact, .background, .doc-head, .doc-corpo, .section--split, .certs-group > ul { display: block; }
+  .hero, .channels, .skills--compact, .background, .doc-corpo, .section--split, .certs-group > ul { display: block; }
+  /* O resultado fica ao lado do título também no papel: empilhado, ele empurrava o
+     diagrama para a segunda folha e a primeira saía pela metade. */
+  .doc-head { grid-template-columns: minmax(0, 1fr) 16rem; column-gap: 2rem; }
+  .doc-head > .metric { grid-column: 2; grid-row: 2 / span 2; }
   .hero h1 { font-size: 3rem; }
   .spotlight { margin-top: 2rem; }
   .section, .contact { padding-top: 2rem; margin-top: 1rem; }

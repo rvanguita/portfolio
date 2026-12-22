@@ -87,20 +87,25 @@ JSON-LD `Person` na abertura.
 5. O catálogo lista os 10 projetos com categoria, período, resumo, resultado
    tipado, até cinco tecnologias e links para ficha e repositório. Quando o
    resultado é medido, um dos links aponta para o arquivo que produz a métrica.
-6. Cada ficha de projeto traz problema, dados, método e resultado; o trilho
-   lateral repete o resultado e a stack completa.
-7. Projetos que têm arquitetura em camadas real exibem um diagrama fiel ao
+6. Cada ficha de projeto abre com o resultado, junto do título. Depois vêm a ficha
+   técnica — contexto, dados, entrega e a stack completa — e o estudo de caso:
+   problema, dados, método e resultado.
+7. A seção do estudo de caso que tem número ou tela para mostrar ganha uma figura ao
+   lado: gráfico de barras, tabela ou captura. Ela diz em uma frase o que se lê, em
+   que condição foi medido e onde está a fonte. Projeto sem resultado válido, ou cujos
+   valores são pessoais, fica sem figura.
+8. Projetos que têm arquitetura em camadas real exibem um diagrama fiel ao
    próprio estudo de caso. Os que não têm, não exibem diagrama nenhum.
-8. Cada grupo de competência tem um resumo, os itens e link para os projetos que
+9. Cada grupo de competência tem um resumo, os itens e link para os projetos que
    o comprovam. Referência inválida quebra o build.
-9. O catálogo publica a legenda dos quatro tipos de resultado, para o leitor
-   entender o código visual em vez de adivinhá-lo.
-10. O padrão do site é o modo claro, independentemente da preferência do sistema.
+10. O catálogo publica a legenda dos quatro tipos de resultado, para o leitor
+    entender o código visual em vez de adivinhá-lo.
+11. O padrão do site é o modo claro, independentemente da preferência do sistema.
     Um controle no cabeçalho liga o escuro, sem JavaScript de cliente.
-11. Páginas a mais de um nível da abertura — fichas e páginas de tecnologia —
+12. Páginas a mais de um nível da abertura — fichas e páginas de tecnologia —
     publicam trilha de navegação, com a página atual marcada e sem ser elo. O
     dado estruturado correspondente espelha a trilha visível, item a item.
-12. Toda tecnologia usada por dois projetos ou mais tem página própria, listando
+13. Toda tecnologia usada por dois projetos ou mais tem página própria, listando
     esses projetos. Com um só, não tem: a página repetiria a ficha. A etiqueta de
     tecnologia vira elo onde a página existe, e o item de competência aponta para
     ela em vez de para um único projeto.
@@ -164,6 +169,11 @@ o site não faz é simular evidência: o elo só aparece onde há projeto que o 
 
 **Fidelidade dos diagramas.** Nenhum diagrama pode mostrar uma camada que o texto
 do projeto não descreve.
+
+**Toda figura leva à fonte, num commit fixo.** O elo aponta para o arquivo como ele
+estava quando o número foi lido, e não para a `main`, para continuar conferível mesmo
+que o repositório mude. A barra parte sempre do zero, e a medida do resultado não pode
+sair com dois valores na mesma página.
 
 **O repositório manda.** A ficha descreve o que o código faz hoje, não o que o README
 do projeto planeja nem o que já esteve pronto. Etapa comentada no notebook, laço que
@@ -239,8 +249,8 @@ no CLAUDE.md, e a guarda reprova a PR para cada documento que ficar para trás.
 
 Entregue e publicado: as 28 rotas navegáveis mais a página de erro, os 10 projetos
 (todos com estudo de caso em Markdown), 29 itens de
-competência, 24 certificados, 5 diagramas de arquitetura, a ficha de triagem, o
-dossiê em PDF e o deploy automático em cada push para `main`.
+competência, 24 certificados, 5 diagramas de arquitetura, as figuras dos estudos de
+caso, a ficha de triagem, o dossiê em PDF e o deploy automático em cada push para `main`.
 
 Cada projeto publica o período em que foi trabalhado e, quando o resultado é
 medido, o link para o arquivo que produz a métrica. Cada ficha injeta o próprio
