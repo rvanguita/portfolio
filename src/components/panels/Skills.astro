@@ -1,6 +1,6 @@
 ---
-import { getCollection } from "astro:content";
 import { skills } from "@data/skills";
+import { acha, catalogo, porOrdem } from "@lib/projetos";
 import { url } from "@lib/url";
 import { paginasDeTecnologia } from "@lib/stack";
 
@@ -8,7 +8,8 @@ interface Props {
   compact?: boolean;
 }
 const { compact = false } = Astro.props;
-const projects = await getCollection("projetos");
+const projects = await catalogo();
+const find = (id: string) => acha(projects, id);
 
 // A página da tecnologia é o destino certo de um item que vários projetos
 // demonstram — e só existe com dois projetos ou mais atrás.
@@ -21,12 +22,6 @@ const projects = await getCollection("projetos");
 const paginaPorTecnologia = new Map(
   paginasDeTecnologia(projects).map((pagina) => [pagina.nome, pagina.slug]),
 );
-const find = (id: string) => {
-  const project = projects.find((entry) => entry.id === id);
-  if (!project)
-    throw new Error(`Projeto não encontrado nas competências: ${id}`);
-  return project;
-};
 
 const groups = skills.map((group) => ({
   ...group,
@@ -42,10 +37,10 @@ const groups = skills.map((group) => ({
         titulo: `Projetos com ${item.name}`,
       };
     }
-    // Sem página, o elo aponta para o projeto de maior prioridade no catálogo
-    // que demonstra o item — `projectIds` já vem nessa ordem. Item sem projeto
-    // fica sem elo, em vez de apontar para algo que não o comprova.
-    const evidence = item.projectIds.map(find)[0];
+    // Sem página, o elo aponta para o projeto que demonstra o item e vem primeiro
+    // no catálogo. Item sem projeto fica sem elo, em vez de apontar para algo que
+    // não o comprova.
+    const [evidence] = item.projectIds.map(find).sort(porOrdem);
     return {
       ...item,
       href: evidence ? url(`/projetos/${evidence.id}/`) : undefined,

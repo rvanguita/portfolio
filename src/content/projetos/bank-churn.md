@@ -1,6 +1,6 @@
 ---
 title: Bank Customer Churn Prediction
-order: 2
+order: 20
 category: Classificação · Risco
 periodo: "2024–26"
 atualizadoEm: "2026-12-22"

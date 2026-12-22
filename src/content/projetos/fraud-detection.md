@@ -1,6 +1,6 @@
 ---
 title: Credit Card Fraud Detection
-order: 8
+order: 90
 category: Detecção de Fraude
 periodo: "2025"
 atualizadoEm: "2026-12-15"

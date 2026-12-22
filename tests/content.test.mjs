@@ -32,18 +32,12 @@ const SEARCH_SYNONYMS = new Set(["Data Engineering", "Apache Spark"]);
  */
 const POR_EXTENSO = {
   três: 3,
-  tres: 3,
   quatro: 4,
-  cinco: 5,
   nove: 9,
-  dez: 10,
   quinze: 15,
   three: 3,
   four: 4,
-  five: 5,
   nine: 9,
-  ten: 10,
-  thirteen: 13,
   fifteen: 15,
 };
 
@@ -52,48 +46,53 @@ const N = [String.raw`\d+`, ...Object.keys(POR_EXTENSO)].join("|");
 
 const valor = (bruto) => POR_EXTENSO[bruto.toLowerCase()] ?? Number(bruto);
 
-// Derivadas uma vez e usadas nos dois testes: o de código afirma o número que os
-// documentos publicam hoje, o de prosa confronta os documentos com o real. Se as
-// duas pontas lessem fontes diferentes, elas poderiam divergir em silêncio — que
-// é justamente a falha que estes testes existem para pegar.
-// Cada item é `{ name, projectIds }`: contar `name:` é imune tanto à lista de
-// evidências aninhada quanto a um regex não-guloso parar no `]` errado.
-const itens = (read("src/data/skills.ts").match(/name:\s*"/g) ?? []).length;
-const grupos = [...read("src/data/skills.ts").matchAll(/items:\s*\[/g)].length;
-const certificados = (
-  read("src/data/certificates.ts").match(/file:\s*"/g) ?? []
-).length;
-// `years: "` e não `years:`, senão a declaração da interface (`years: string;`)
-// entra na conta — a mesma armadilha que o teste dos certificados evita.
-const entradas = (read("src/data/timeline.ts").match(/years:\s*"/g) ?? [])
-  .length;
-const comArquitetura = projectFiles.filter(([, md]) =>
-  /^architecture:/m.test(md),
-).length;
-const estudosDeCaso = projectFiles.filter(([, md]) =>
-  /^kind:\s*full\b/m.test(md),
-).length;
-// Sai das rotas construídas, não do vocabulário: o que os documentos publicam é
-// quantas páginas existem, e é o build que decide isso ao aplicar o mínimo de
-// dois projetos.
-const paginasDeTecnologia = routes().filter(([rel]) =>
-  rel.startsWith("projetos/stack/"),
-).length;
+const contaEm = (arquivo, padrao) => read(arquivo).match(padrao)?.length ?? 0;
 
-test("as contagens publicadas continuam de pé", () => {
-  assert.equal(routes().length, 28, "28 rotas");
-  assert.equal(projectFiles.length, 10, "10 projetos");
+test("a ordem do catálogo não tem empate", () => {
+  const ordens = projectFiles.map(([rel, md]) => [
+    Number(md.match(/^order:\s*(\d+)/m)?.[1]),
+    rel,
+  ]);
+  const vistos = new Map();
+  for (const [ordem, rel] of ordens) {
+    assert.ok(
+      !vistos.has(ordem),
+      `${rel} e ${vistos.get(ordem)} têm o mesmo order (${ordem})`,
+    );
+    vistos.set(ordem, rel);
+  }
+});
 
-  assert.equal(grupos, 4, "4 grupos de competência");
-  assert.equal(itens, 29, "29 itens de competência");
-  assert.equal(certificados, 24, "24 certificados");
-  assert.equal(comArquitetura, 5, "5 projetos declaram arquitetura");
-  assert.equal(estudosDeCaso, 10, "10 estudos de caso em Markdown");
-  assert.equal(entradas, 9, "9 entradas de trajetória");
-  assert.equal(paginasDeTecnologia, 13, "13 páginas de tecnologia");
-  // A lista canônica vive em helpers.mjs; styles.test.mjs confere que cada cor
-  // existe nos três lugares, e aqui só a contagem que os documentos publicam.
-  assert.equal(TOKENS.length, 15, "15 cores semânticas");
+test("o catálogo leva a todos os projetos, e a versão curta mantém a ressalva", () => {
+  const html = read("dist/projetos/index.html");
+  // Cada projeto é um <article> (cartão) ou um <li> da lista compacta.
+  const blocos = [
+    ...html.matchAll(/<article class="project-card".*?<\/article>/gs),
+    ...(html.match(/<section class="mais".*?<\/section>/s)?.[0] ?? "").matchAll(
+      /<li>.*?<\/li>/gs,
+    ),
+  ].map(([bloco]) => bloco);
+  assert.equal(blocos.length, projectFiles.length);
+
+  for (const [rel, md] of projectFiles) {
+    const slug = rel.split("/").pop().replace(".md", "");
+    const bloco = blocos.find((b) => b.includes(`/projetos/${slug}/"`));
+    assert.ok(bloco, `${slug} não aparece no catálogo`);
+    const texto = visibleText(bloco);
+    const tipo = md.match(/^metricKind:\s*(\w+)/m)[1];
+    const campo = (nome) =>
+      md.match(new RegExp(`^  ${nome}:\\s*(.+)$`, "m"))?.[1];
+    const ressalva = {
+      medida: campo("condicao"),
+      publicacao: campo("sub")?.split(" · ")[0],
+      desenvolvimento: "Em desenvolvimento",
+      arquitetura: "Arquitetura implementada",
+    }[tipo];
+    assert.ok(
+      ressalva && texto.includes(ressalva),
+      `${slug}: o catálogo não diz "${ressalva}"`,
+    );
+  }
 });
 
 test("cada certificado referenciado existe em public/", () => {
@@ -263,131 +262,51 @@ test('"pleno" aparece só como cargo procurado', () => {
 });
 
 test("as contagens que os documentos publicam batem com o código", () => {
-  // Esta classe de erro já reapareceu três vezes: alguém muda o conteúdo e os
-  // números no PRD, no SDD e no README ficam para trás.
+  // Só as que quase não mudam. O número de projetos, rotas, diagramas e competências
+  // saiu da prosa: cada projeto novo obrigava a corrigir mais de cinquenta trechos, e
+  // nenhum deles dizia algo que o catálogo não diga. As rotas estão em rotas.txt.
   //
-  // Duas armadilhas, ambas já vividas. O Markdown quebra linha no meio das
-  // frases, então "29 itens de\ncompetência" escapa de um padrão ingênuo — daí a
-  // normalização do espaço antes de casar. E um padrão que não casa com nada
-  // passa em silêncio, dando falsa segurança: por isso cada checagem exige pelo
-  // menos uma ocorrência.
-  //
-  // Os padrões são específicos porque "N projetos" e "N itens" também aparecem
-  // como recorte legítimo — "só os 5 projetos com fluxo em camadas", "as
-  // outras 18 rotas sem lastmod", ou "3 grupos, 24 itens" falando de
-  // certificados. Os lookbehinds são a lista dos marcadores que abrem um
-  // recorte: "só os", "dos", "outros", "outras".
-  //
-  // A terceira armadilha é a prosa escrever o número por extenso. "Quinze cores
-  // semânticas" no SDD e "nove projetos" no README passavam em silêncio por um
-  // padrão que só casa `\d+`, e obrigar a prosa a virar numeral seria dobrar o
-  // texto ao regex — o certo é a guarda ler o que os documentos já escrevem.
-  //
-  // A quarta: o número tem de começar onde começa a palavra. Um lookbehind que
-  // barra "outras 18 rotas" no "1" não barra o "8", e o regex recomeça ali e lê
-  // "8 rotas"; do mesmo jeito, "dezenove" contém "nove". Por isso todo padrão
-  // ganha, no `map` abaixo, a exigência de não haver letra nem dígito antes.
+  // Três armadilhas já vividas. O Markdown quebra linha no meio da frase, daí a
+  // normalização do espaço. Um padrão que não casa com nada passa em silêncio, daí a
+  // exigência de ao menos uma ocorrência. E o número tem de começar onde começa a
+  // palavra: "dezenove" contém "nove".
+  const certificados = contaEm("src/data/certificates.ts", /file:\s*"/g);
   const checagens = [
-    [`(?<!outras )(${N}) rotas`, "gi", routes().length, "rotas"],
-    [`(${N}) skill items`, "gi", itens, "skill items"],
-    [`(${N}) certificate entries`, "gi", certificados, "certificate entries"],
-    // Todo "N itens" conta competência, menos a linha dos certificados, que usa
-    // a mesma palavra para outra coisa ("3 grupos, 24 itens").
-    [`(?<!3 grupos, )(${N}) itens`, "gi", itens, "itens de competência"],
-    [`(${N}) certificados`, "gi", certificados, "certificados"],
+    ["(?:certificados|certificate entries)", certificados],
+    ["(?:cores|semantic colors)", TOKENS.length],
     [
-      `(?<!só os )(?<!dos )(?<!outros )(${N}) projetos`,
-      "gi",
-      projectFiles.length,
-      "projetos",
+      "grupos de (?:capacidade|compet[êe]ncias?)",
+      contaEm("src/data/skills.ts", /items:\s*\[/g),
     ],
-    // O CLAUDE.md publica as mesmas contagens em inglês, e ficou de fora na
-    // primeira versão deste teste — que é como a drift voltaria justamente pelo
-    // arquivo que orienta quem trabalha aqui.
-    [`(${N}) projects`, "gi", projectFiles.length, "projects"],
-    // Os quatro abaixo eram a lacuna seguinte: são exatamente os números que o
-    // SDD nomeia como os primeiros a envelhecer, e nenhum tinha guarda.
-    //
-    // Os substantivos vão qualificados porque a palavra solta pertence a outra
-    // contagem no mesmo parágrafo: "3 grupos" são os dos certificados, e
-    // "dez entradas" são as do .prettierignore.
-    [`(${N}) cores`, "gi", TOKENS.length, "cores semânticas"],
-    [`(${N}) semantic colors`, "gi", TOKENS.length, "semantic colors"],
-    [
-      `(${N}) grupos de (?:capacidade|compet[êe]ncias?)`,
-      "gi",
-      grupos,
-      "grupos de competência",
-    ],
-    [`(${N}) entradas de trajetória`, "gi", entradas, "entradas de trajetória"],
-    [
-      `(${N}) diagramas de arquitetura`,
-      "gi",
-      comArquitetura,
-      "diagramas de arquitetura",
-    ],
-    [
-      `(${N}) (?:páginas de tecnologia|technology pages)`,
-      "gi",
-      paginasDeTecnologia,
-      "páginas de tecnologia",
-    ],
-    // A rodada seguinte: os sinônimos com que a prosa conta a mesma coisa. O
-    // décimo projeto entrou e "nove fichas", "9 arquivos Markdown", "ten project
-    // details" e "nine entries" ficaram para trás sem nenhum padrão que os lesse.
-    // "Entries" não entra: "the first three entries" é recorte legítimo, e a
-    // frase que contava as fichas passou a dizer "projects".
-    [
-      `(?<!só as )(?<!das )(?<!outras )(${N}) fichas`,
-      "gi",
-      projectFiles.length,
-      "fichas",
-    ],
-    [
-      `(${N}) arquivos Markdown`,
-      "gi",
-      projectFiles.length,
-      "arquivos Markdown",
-    ],
-    [`(${N}) project details`, "gi", projectFiles.length, "project details"],
-    [`(${N}) estudos de caso`, "gi", estudosDeCaso, "estudos de caso"],
-    [`(${N}) navigable routes`, "gi", routes().length, "navigable routes"],
-  ].map(([fonte, flags, esperado, rotulo]) => [
-    new RegExp(String.raw`(?<![\p{L}\d])` + fonte, `${flags}u`),
-    esperado,
-    rotulo,
-  ]);
-
-  const vistos = new Map(checagens.map(([, , rotulo]) => [rotulo, 0]));
-  // Os documentos e a copy escrita à mão. O "Nove projetos públicos" da abertura
-  // e do dossiê sobreviveu ao décimo projeto porque esta lista só tinha os
-  // documentos: a frase mais visível do site era a única sem guarda.
-  for (const arquivo of [
+    // `years: "` e não `years:`, senão a declaração da interface entra na conta.
+    ["entradas de trajetória", contaEm("src/data/timeline.ts", /years:\s*"/g)],
+  ];
+  const textos = [
     "docs/prd.md",
     "docs/sdd.md",
+    "docs/novo-projeto.md",
     "README.md",
     "CLAUDE.md",
     "src/data/profile.ts",
     "scripts/dossier-content.json",
-  ]) {
-    // Normalizar o espaço: o número e o substantivo podem estar em linhas diferentes.
-    const texto = read(arquivo).replace(/\s+/g, " ");
-    for (const [padrao, esperado, rotulo] of checagens) {
+  ].map((arquivo) => [arquivo, read(arquivo).replace(/\s+/g, " ")]);
+
+  for (const [substantivo, esperado] of checagens) {
+    const padrao = new RegExp(
+      String.raw`(?<![\p{L}\d])(${N}) ${substantivo}`,
+      "giu",
+    );
+    let vistos = 0;
+    for (const [arquivo, texto] of textos) {
       for (const [trecho, numero] of texto.matchAll(padrao)) {
-        vistos.set(rotulo, vistos.get(rotulo) + 1);
+        vistos += 1;
         assert.equal(
           valor(numero),
           esperado,
-          `${arquivo}: "${trecho.trim()}" não bate com o código (${esperado} ${rotulo})`,
+          `${arquivo}: "${trecho}" não bate com o código (${esperado})`,
         );
       }
     }
-  }
-
-  for (const [rotulo, n] of vistos) {
-    assert.ok(
-      n > 0,
-      `nenhum documento menciona "${rotulo}" — o padrão virou letra morta`,
-    );
+    assert.ok(vistos > 0, `nenhum documento diz "N ${substantivo}"`);
   }
 });

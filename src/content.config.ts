@@ -2,7 +2,7 @@ import { defineCollection } from "astro:content";
 import { z } from "astro/zod";
 import { glob } from "astro/loaders";
 import type { SchemaContext } from "astro:content";
-import { METRIC_CONDICOES } from "./lib/metric";
+import { STATUS_DE_ARTIGO, METRIC_CONDICOES } from "./lib/metric";
 import { SECOES, formata } from "./lib/estudo";
 
 /** Texto que a página mostra: vazio, passaria no build e só se veria na tela. */
@@ -135,7 +135,7 @@ const projetos = defineCollection({
           condicao: z.enum(METRIC_CONDICOES).optional(),
         }),
         // O que `metric` de fato é. Obrigatório e sem valor padrão de propósito:
-        // só 3 dos 10 projetos têm métrica aferida, e um padrão silencioso faria
+        // poucos projetos têm métrica aferida, e um padrão silencioso faria
         // escopo, arquitetura e propriedade de dataset passarem por resultado.
         metricKind: z.enum([
           "medida",
@@ -155,7 +155,7 @@ const projetos = defineCollection({
         // projeto sem resultado válido, ou com dado pessoal, fica sem nenhuma.
         figuras: z.array(figura(contexto)).max(3).default([]),
         // Arquitetura em camadas, quando o projeto tem uma de verdade. Opcional de
-        // propósito: só 5 dos 10 projetos têm fluxo medalhão, e um diagrama genérico
+        // propósito: metade dos projetos não tem fluxo em camadas, e um diagrama genérico
         // nos outros inventaria um pipeline que o estudo de caso não descreve.
         // Cada diagrama tem de ser fiel ao seu próprio caso — o Rota do Perfume,
         // por exemplo, vai de bronze a gold e não tem camada raw.
@@ -209,6 +209,17 @@ const projetos = defineCollection({
             path: ["metric", "condicao"],
             message:
               "metricKind: medida exige `metric.condicao`, e só ela pode declarar uma.",
+          });
+        }
+        // "Publicação" sozinha deixaria um artigo submetido parecer publicado.
+        if (
+          project.metricKind === "publicacao" &&
+          !STATUS_DE_ARTIGO.some((s) => project.metric.sub?.startsWith(s))
+        ) {
+          ctx.addIssue({
+            code: "custom",
+            path: ["metric", "sub"],
+            message: `metricKind: publicacao abre \`sub\` com o status do artigo: ${STATUS_DE_ARTIGO.join(", ")}.`,
           });
         }
         if (project.kind === "light" && project.figuras.length > 0) {

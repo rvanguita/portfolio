@@ -1,6 +1,6 @@
 ---
 title: Otimização de Sistemas de Distribuição Elétrica
-order: 7
+order: 80
 category: Pesquisa Operacional
 periodo: "2025–26"
 atualizadoEm: "2026-12-15"

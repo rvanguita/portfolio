@@ -1,6 +1,6 @@
 ---
 title: Personal Expenses
-order: 4
+order: 40
 category: Engenharia de Dados · Categorização
 periodo: "2026"
 atualizadoEm: "2026-09-30"
@@ -36,7 +36,7 @@ architecture:
   outputs:
     - role: App
       tech: Streamlit
-stack: Python · Streamlit · MySQL · Google Gemini · Plotly · Docker · pytest
+stack: Python · Streamlit · MySQL · Google Gemini · Plotly · Dash · Docker · pytest · GitHub Actions
 ficha:
   contexto: Projeto individual, para uso próprio
   dados: "Faturas próprias; nenhum valor é publicado"

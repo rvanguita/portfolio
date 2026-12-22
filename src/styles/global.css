@@ -138,17 +138,24 @@ pre { overflow-x: auto; }
 /* Projetos: o problema abre a leitura, a evidência vem com seu contexto. */
 .channels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); }
 .channels--pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.project-card { display: flex; flex-direction: column; gap: var(--s-4); min-width: 0; padding: clamp(1.25rem, 2.4vw, 2rem); background: var(--well); border: 1px solid var(--rule); border-radius: var(--radius); }
+.project-card { position: relative; display: flex; flex-direction: column; gap: .75rem; min-width: 0; padding: var(--s-5); background: var(--well); border: 1px solid var(--rule); border-radius: var(--radius); }
 .project-card:hover { border-color: var(--rule-strong); box-shadow: var(--shadow); }
 .project-category { font-size: var(--fs-sm); color: var(--ink-soft); }
-.project-title { font-size: 1.5rem; }
-.project-title a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); text-decoration: none; }
-.project-title a:hover { color: var(--accent); }
+.project-title { font-size: 1.25rem; }
+.project-title a, .mais h3 a { color: var(--ink); text-decoration: none; }
+/* O cartão inteiro é o alvo do título: um elo só para a página, em vez de dois. */
+.project-title a::after, .mais h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.project-title a:hover, .mais h3 a:hover { color: var(--accent); }
 .project-summary { color: var(--ink-soft); }
 .project-outcome { margin-top: auto; }
-.project-tech { padding-top: .25rem; }
-.project-links { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem; padding-top: var(--s-3); border-top: 1px solid var(--rule); }
-.project-links a { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; font-size: var(--fs-sm); font-weight: 500; text-decoration: none; }
+.project-tech { font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--ink-soft); }
+.project-tech li { display: inline; }
+.project-tech li:not(:last-child)::after { content: " ·"; }
+.project-tech li:not(:last-child)::after { content: " ·" / ""; }
+.project-card .metric { padding-block: .35rem; }
+.project-card .metric--medida .metric-value { font-size: 1.75rem; }
+.project-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.25rem; padding-top: .25rem; border-top: 1px solid var(--rule); }
+.project-links a { position: relative; display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; font-size: var(--fs-sm); font-weight: 500; text-decoration: none; }
 .project-links a:hover { text-decoration: underline; }
 /* Faixas alinhadas entre os cards de uma linha: título, resumo, resultado,
    etiquetas e links começam na mesma altura, e o resultado de um card fica na
@@ -163,6 +170,13 @@ pre { overflow-x: auto; }
   .project-outcome { margin-top: 0; align-self: start; }
   .project-tech, .project-links { align-content: start; }
 }
+
+/* Do sétimo projeto em diante: uma linha por projeto. */
+.mais { margin-top: var(--s-7); }
+.mais h2 { margin-bottom: var(--s-3); font-size: var(--fs-xl); }
+.mais li { position: relative; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.2fr); align-items: baseline; gap: 0 var(--s-5); padding-block: var(--s-4); border-top: 1px solid var(--rule); }
+.mais h3 { font-size: 1.0625rem; line-height: 1.4; letter-spacing: -.02em; }
+.mais p { font-size: var(--fs-sm); color: var(--ink-soft); }
 
 /* Evidências distintas, sem transformar escopo de arquitetura em métrica. */
 .metric { display: grid; grid-template-columns: minmax(0, 1fr); gap: .35rem; padding: var(--s-4) 0 var(--s-4) var(--s-4); border-left: 2px solid var(--rule); }
@@ -396,23 +410,25 @@ pre { overflow-x: auto; }
   .pipeline--full .pipeline-outputs::before { left: calc(var(--node-gap) * -1); top: 50%; height: 0; width: var(--node-gap); border-left: 0; border-top: 1px solid var(--rule-strong); }
 }
 @media (max-width: 67rem) {
-  .strip-inner { gap: var(--s-3); }
+  :root { --strip-h: 4rem; }
+  .strip-inner { gap: var(--s-3); padding-block: .5rem; }
   .strip-nav { gap: 0 var(--s-4); }
   .channels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Título à esquerda em duas linhas da grade; tipo e resultado empilhados à direita. */
+  .mais li { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mais h3 { grid-row: span 2; }
   .hero { gap: var(--s-6); }
   .hero h1 { font-size: clamp(2.8rem, 5.7vw, 4.5rem); }
   .doc-head, .doc-corpo { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: var(--s-6); }
   .section--split { grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); gap: var(--s-6); }
 }
 @media (max-width: 54rem) {
-  :root { --strip-h: 7.5rem; }
-  .strip-inner { display: grid; grid-template-columns: 1fr auto; gap: 0; padding-block: .5rem 0; }
-  .strip-nav { grid-column: 1 / -1; grid-row: 2; justify-content: space-between; gap: 0 1rem; }
-  .theme-toggle-btn { grid-column: 2; grid-row: 1; }
   .hero { grid-template-columns: minmax(0, 1fr); gap: var(--s-7); }
   .hero h1 { font-size: var(--fs-hero); max-width: 16ch; }
   .hero .lead { max-width: 52ch; }
-  .spotlight { max-width: 38rem; width: 100%; }
+  /* Coluna única, mas ainda larga: o diagrama vai ao lado do texto do destaque. */
+  .spotlight { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, auto) 1fr; column-gap: var(--s-6); }
+  .spotlight .pipeline { grid-column: 2; grid-row: 1 / -1; margin-top: 0; }
   .section--split, .doc-head, .doc-corpo { grid-template-columns: minmax(0, 1fr); }
   .section--split .section-head { position: static; }
   .doc-head > .metric, .doc-corpo > .ficha, .doc-corpo > .doc-lado { grid-column: 1; grid-row: auto; }
@@ -421,21 +437,31 @@ pre { overflow-x: auto; }
   .background { grid-template-columns: minmax(0, 1fr); }
   .background-certs { border-left: 0; border-top: 1px solid var(--rule); padding-left: 0; padding-top: var(--s-6); }
 }
-@media (max-width: 40rem) {
-  :root { --s-9: 4rem; --s-8: 3rem; }
-  .strip-nav { gap: 0 1rem; justify-content: flex-start; }
-  .strip-nav a { min-width: 5rem; }
-  .strip-inner { position: static; }
+/* O nome, cinco seções e o botão de tema não cabem numa linha. Sem a caixa do <nav>,
+   os elos entram na mesma dobra do nome: duas linhas cheias em vez de três. */
+@media (max-width: 44rem) {
   .strip { position: static; }
   html { scroll-padding-top: 1.5rem; }
+  .strip-inner { flex-wrap: wrap; gap: 0 .5rem; padding-block: .25rem 0; }
+  .strip-nav { display: contents; }
+  .brand-mark { display: none; }
+  .theme-toggle-btn { order: 1; }
+  .strip-inner::after { content: ""; order: 1; flex-basis: 100%; }
+  .strip-nav a:nth-child(n + 3) { order: 2; }
+}
+@media (max-width: 40rem) {
+  :root { --s-9: 4rem; --s-8: 3rem; }
+  .spotlight { display: block; }
+  .spotlight .pipeline { margin-top: var(--s-5); }
   .page { padding-top: var(--s-6); }
   .page--home { padding-top: 0; }
   .hero { padding-top: var(--s-6); }
   .hero h1 { max-width: 12ch; }
   .hero-contact { gap: var(--s-3); }
   .hero-contact .button { flex: 1 1 9rem; padding-inline: 1rem; }
-  .channels, .skills--compact, .certs-group > ul, .doc-nav, .legend { grid-template-columns: minmax(0, 1fr); }
+  .channels, .mais li, .skills--compact, .certs-group > ul, .doc-nav, .legend { grid-template-columns: minmax(0, 1fr); }
   .skills--compact { gap: 0; }
+  .mais h3 { grid-row: auto; }
   .spec { grid-template-columns: minmax(0, 1fr); gap: var(--s-2); }
   .spec dd { margin-bottom: var(--s-4); }
   .screening-row { grid-template-columns: minmax(0, 1fr); gap: .15rem; }
@@ -471,7 +497,7 @@ pre { overflow-x: auto; }
   .spotlight { margin-top: 2rem; }
   .section, .contact { padding-top: 2rem; margin-top: 1rem; }
   .section--split .section-head { position: static; }
-  .project-card, .skill, .tl-row, .ficha, .fig, .pipeline { break-inside: avoid; margin-bottom: 1.5rem; }
+  .project-card, .mais li, .skill, .tl-row, .ficha, .fig, .pipeline { break-inside: avoid; margin-bottom: 1.5rem; }
   /* O grupo de certificados é mais alto que uma folha: inteiro, ele pulava
      para a página seguinte, deixava a primeira só com o título e quebrava
      do mesmo jeito. Ele quebra entre itens, nunca no meio de um. */

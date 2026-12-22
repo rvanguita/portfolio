@@ -47,3 +47,34 @@ export const METRIC_GLOSS: Record<MetricKind, string> = {
 /** A etiqueta completa: o tipo e, quando há medida, a condição dela. */
 export const etiqueta = (kind: MetricKind, condicao?: MetricCondicao) =>
   [METRIC_TAG[kind], condicao].filter(Boolean).join(" · ");
+
+/** Em que pé está um artigo. Abre o `sub` de toda publicação; o schema exige. */
+export const STATUS_DE_ARTIGO = ["submetido", "aceito", "publicado"] as const;
+
+interface Resultado {
+  metricKind: MetricKind;
+  metric: {
+    label: string;
+    value: string;
+    sub?: string;
+    condicao?: MetricCondicao;
+  };
+}
+
+/**
+ * O resultado em uma linha, para a lista compacta do catálogo. A ressalva vai junto:
+ * a medida leva a condição, e o artigo leva o status.
+ */
+export function emUmaLinha({ metricKind, metric }: Resultado): string {
+  const tipo = METRIC_TAG[metricKind];
+  switch (metricKind) {
+    case "medida":
+      return `${metric.value} de ${metric.label} · ${metric.condicao}`;
+    case "publicacao":
+      return `${tipo} · ${metric.value} · ${metric.sub?.split(" · ")[0]}`;
+    case "arquitetura":
+      return `${tipo} · ${metric.value}`;
+    case "desenvolvimento":
+      return tipo;
+  }
+}

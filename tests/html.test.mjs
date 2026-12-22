@@ -6,7 +6,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, globSync } from "node:fs";
 import { join } from "node:path";
-import { DIST, ROOT, pages, read, visibleText } from "./helpers.mjs";
+import { DIST, ROOT, pages, read, routes, visibleText } from "./helpers.mjs";
 
 const BASE = "/portfolio/";
 
@@ -122,6 +122,20 @@ test("um <h1> por página, sem pular nível de heading", () => {
       );
     }
   }
+});
+
+test("as rotas publicadas são exatamente as de rotas.txt", () => {
+  // Uma URL que some quebra o link de quem já a recebeu, e uma que aparece sem
+  // querer entra no sitemap. As duas exigem mudar a lista de propósito.
+  const publicadas = routes().map(
+    ([rel]) => `/${rel.replace("index.html", "")}`,
+  );
+  const listadas = read("tests/rotas.txt").split("\n").filter(Boolean);
+  const sem = (a, b) => a.filter((rota) => !b.includes(rota));
+  assert.deepEqual(
+    { novas: sem(publicadas, listadas), sumiram: sem(listadas, publicadas) },
+    { novas: [], sumiram: [] },
+  );
 });
 
 test("toda página declara canonical e título próprio", () => {

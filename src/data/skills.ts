@@ -1,7 +1,7 @@
 // Competências agrupadas pela aplicação, com Engenharia de Dados em primeiro plano.
 /**
  * Um item de competência. `projectIds` lista os projetos que o demonstram, em
- * ordem de catálogo — vazio quando nenhum projeto publicado o sustenta.
+ * qualquer ordem — vazio quando nenhum projeto publicado o sustenta.
  *
  * Item sem projeto não é item inventado: a pessoa pode dominar a ferramenta sem
  * ter um projeto público que a use. A regra de honestidade deste produto é não

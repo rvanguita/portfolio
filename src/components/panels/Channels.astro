@@ -1,10 +1,10 @@
 ---
-import type { CollectionEntry } from "astro:content";
+import type { Projeto } from "@lib/projetos";
 import { url } from "@lib/url";
 import Readout from "./Readout.astro";
 
 interface Props {
-  projects: CollectionEntry<"projetos">[];
+  projects: Projeto[];
   level?: 2 | 3;
   columns?: 2 | 3;
 }
@@ -16,16 +16,13 @@ const Title = `h${level}` as "h2" | "h3";
   {projects.map((project) => (
     <article class="project-card">
       <p class="project-category">{project.data.category} · {project.data.periodo}</p>
-      <Title class="project-title"><a href={url(`/projetos/${project.id}/`)}>{project.data.title}</a></Title>
+      <Title class="project-title"><a href={url(`/projetos/${project.id}/`)}>{project.data.title}&nbsp;<span aria-hidden="true">→</span></a></Title>
       <p class="project-summary">{project.data.summary}</p>
       <Readout class="project-outcome" kind={project.data.metricKind} label={project.data.metric.label} value={project.data.metric.value} sub={project.data.metric.sub} condicao={project.data.metric.condicao} />
-      <ul class="tech-tags project-tech" aria-label={`Principais tecnologias de ${project.data.title}`}>
+      <ul class="project-tech" aria-label={`Principais tecnologias de ${project.data.title}`}>
         {project.data.stack.split(" · ").slice(0, 5).map((tech) => <li>{tech}</li>)}
       </ul>
       <div class="project-links">
-        <a href={url(`/projetos/${project.id}/`)}>
-          {project.data.kind === "full" ? "Ver estudo de caso" : "Conhecer o projeto"} <span aria-hidden="true">→</span>
-        </a>
         {project.data.repos.map((repo) => (
           <a href={repo.url} target="_blank" rel="noopener noreferrer" aria-label={`${repo.label} — ${project.data.title}`}>
             {repo.label} <span aria-hidden="true">↗</span>
