@@ -16,8 +16,12 @@ visual signature, beside the professional identity and direct contact actions.
 Keep the page focused on capabilities and evidence a recruiter can assess.
 
 Contextual results distinguish `medida`, `arquitetura`, `publicacao` and
-`desenvolvimento`. Only measured results receive large numerals. Each card
+`desenvolvimento`. Only measured results receive large numerals. A `medida` must
+declare `metric.condicao` (conjunto de teste, validação cruzada or validação
+temporal), which the tag prints; the schema rejects it on the other three. Each card
 retains its type and qualifications; the explanatory legend follows the catalog.
+Case studies describe what the repository does today: check a claim against the code,
+not against the project's own README.
 Do not imply that a submitted article has already been accepted or peer reviewed.
 
 ## Architecture and content
@@ -55,8 +59,10 @@ Do not imply that a submitted article has already been accepted or peer reviewed
   belongs on the list, unlinked. Knowing a tool without a public project that uses
   it is not invention — the rule here is never to inflate scale, seniority or
   impact, and never to simulate evidence that is not there.
-- `src/lib/metric.ts`: the measurement vocabulary (terms and glosses). Readout and
-  MetricLegend both read it so the card and the legend cannot drift apart.
+- `src/lib/metric.ts`: the measurement vocabulary (terms, conditions and glosses).
+  Readout and MetricLegend both read it so the card and the legend cannot drift apart.
+- `repos[].label` is the whole link text ("Código no GitHub", "Dados de 37, 85 e 137
+  nós"). A repository that only holds data must not be labelled as code.
 - `src/components/viz/Pipeline.astro`: semantic HTML layer diagram, driven by
   the optional `architecture` field in a project's frontmatter — never by
   constants in the component. Five of the ten projects have a real layered
