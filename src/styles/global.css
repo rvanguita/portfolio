@@ -286,6 +286,12 @@ pre { overflow-x: auto; }
 .ficha dl { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: .6rem var(--s-4); padding-top: .35rem; }
 .ficha dt { font-weight: 500; }
 .ficha dd { color: var(--ink-soft); }
+/* 19rem é menos que qualquer celular com o texto normal: só vale para texto ampliado,
+   quando o rótulo ao lado deixa a tecnologia sem largura. */
+@media (max-width: 19rem) {
+  .ficha dl { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
+  .ficha dd { margin-bottom: .6rem; }
+}
 
 /* Figuras do estudo de caso. A barra mora dentro da célula do valor, que está
    sempre escrito: a cor e o comprimento só reforçam um número que já se lê. */
@@ -315,6 +321,10 @@ pre { overflow-x: auto; }
    também ao lado do texto em 1024 px. */
 @container (max-width: 25rem) {
   .fig-medida { grid-template-columns: minmax(0, 1fr); gap: .4rem; }
+}
+/* Quatro colunas em 320 px só cabem com o intervalo menor. */
+@container (max-width: 16rem) {
+  .fig th, .fig td { padding-right: .5rem; }
 }
 /* Com o texto muito ampliado, partir a palavra ainda é melhor que alargar a página. */
 @container (max-width: 12rem) {

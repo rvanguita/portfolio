@@ -24,6 +24,27 @@ ficha:
   contexto: Estudo individual sobre base pública
   dados: "Duas turbinas onshore, com leituras a cada 10 minutos, do Zenodo"
   entrega: Modelo, esquemas de validação comparados e leitura por SHAP
+figuras:
+  - forma: barras
+    secao: Método
+    titulo: Embaralhar as linhas esconde parte do erro
+    leitura: >-
+      Com as linhas embaralhadas, o modelo treina em instantes vizinhos aos do teste.
+      Na ordem do tempo o erro cresce, e cresce mais quando ele só vê um mês.
+    condicao: >-
+      Erro em % da potência nominal, sempre nas mesmas 82.508 linhas: julho de 2010 a
+      abril de 2011.
+    colunas: [Treina com, Erro (RMSE)]
+    casas: 1
+    unidade: "%"
+    series:
+      - { rotulo: Linhas embaralhadas, valor: 10.8787 }
+      - { rotulo: Todos os meses anteriores, valor: 11.6227, destaque: true }
+      - { rotulo: Só o mês anterior, valor: 12.0744 }
+      - { rotulo: Só o mês retrasado, valor: 12.7909 }
+    fontes:
+      - label: Métricas de cada esquema
+        url: https://github.com/rvanguita/wind-farm/blob/f6b7e9a54dd5a640f528ed579026fb07b6112830/results/metrics.json
 repos:
   - label: Script que produz a métrica
     url: https://github.com/rvanguita/wind-farm/blob/f6b7e9a54dd5a640f528ed579026fb07b6112830/scripts/evaluate.py
