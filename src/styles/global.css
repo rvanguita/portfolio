@@ -267,6 +267,7 @@ pre { overflow-x: auto; }
 .mod-head h1 { font-size: clamp(2.25rem, 4vw, 3.5rem); }
 .count { color: var(--ink-soft); font-size: var(--fs-sm); }
 .module-intro { margin-top: var(--s-4); margin-bottom: var(--s-7); max-width: var(--measure); font-size: var(--fs-md); color: var(--ink-soft); }
+.module-intro .text-link { display: flex; width: fit-content; }
 .stack-back { margin-top: var(--s-6); }
 /* Estudo de caso em duas colunas: à esquerda o texto, na medida de leitura; à
    direita o que o prova. O resultado divide a primeira tela com o título, a
@@ -507,6 +508,7 @@ pre { overflow-x: auto; }
   .certs-group li { break-inside: avoid; }
   /* Título nunca fica sozinho no pé da página, longe do texto que abre. */
   h2, h3 { break-after: avoid; }
+  .section-head { break-inside: avoid; break-after: avoid; }
   .doc-body { margin-bottom: 1.5rem; }
   /* A barra é dado: sem isto o navegador economiza tinta e imprime a coluna vazia. */
   .fig-barra { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
