@@ -202,8 +202,8 @@ test("as ressalvas de honestidade continuam literais", () => {
     ],
     [
       "bank-churn.md",
-      /incomuns em dados/i,
-      "o bank-churn mantém a ressalva de viés do dataset",
+      /teste ainda pode ser um pouco otimista/i,
+      "o bank-churn diz que a busca de hiperparâmetros viu as linhas de teste",
     ],
     [
       "lake-research-map.md",
@@ -215,7 +215,7 @@ test("as ressalvas de honestidade continuam literais", () => {
     const entry = projectFiles.find(([rel]) => rel.endsWith(file));
     assert.ok(entry, `${file} não encontrado`);
     // O Markdown quebra linha no meio das frases: normalizar antes de casar,
-    // senão a ressalva "incomuns em\ndados" escapa do teste.
+    // senão uma ressalva partida em duas linhas escapa do teste.
     assert.match(entry[1].replace(/\s+/g, " "), pattern, why);
   }
 });
@@ -223,10 +223,9 @@ test("as ressalvas de honestidade continuam literais", () => {
 test("nenhuma ficha afirma produção", () => {
   // O bank-churn dizia que o XGBoost foi "levado a produção" quando o README do
   // projeto diz só que ele foi escolhido por ser o mais adequado para implantar.
-  // E o README do Lake Research Map se chama de "production-grade". Nenhum dos
-  // dez projetos roda em produção, então frase que afirme isso é inflação de
-  // escala — copiar a autodescrição de um README não a torna verdadeira. A
-  // ressalva "incomuns em dados de produção real" fala de outra coisa e não casa.
+  // E o README do Lake Research Map se chama de "production-grade". Nenhum
+  // projeto roda em produção, então frase que afirme isso é inflação de escala —
+  // copiar a autodescrição de um README não a torna verdadeira.
   const afirmaProducao =
     /levad[oa] (?:a|à|para) produção|em produção|production[- ]grade|pronto para produção/i;
   for (const [rel, md] of projectFiles) {

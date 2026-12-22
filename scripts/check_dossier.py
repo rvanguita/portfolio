@@ -18,7 +18,7 @@ for index, page in enumerate(reader.pages, 1):
     assert abs(height - 841.89) < 1, f"page {index} is not A4 tall"
 
 text = "\n".join(page.extract_text() or "" for page in reader.pages)
-for required in ["Engenheiro de Dados", "FastF1 Data Platform", "Rota do Perfume", "Bank Customer Churn Prediction", "ROC AUC 0,929", "24 certificados", "CLT ou PJ", "Inglês avançado (C1)"]:
+for required in ["Engenheiro de Dados", "FastF1 Data Platform", "Rota do Perfume", "Bank Customer Churn Prediction", "ROC AUC 0,875", "24 certificados", "CLT ou PJ", "Inglês avançado (C1)"]:
     assert required in text, f"missing required text: {required}"
 # "Cientista de Dados" saiu da lista proibida: agora é um cargo-alvo declarado,
 # no site e no dossiê. O resto continua sendo resíduo de versões antigas.

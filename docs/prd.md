@@ -143,9 +143,9 @@ cargo exercido ou tempo de casa.
 sem métrica de referência publicada; o artigo da INDUSCON 2025 está `submetido`,
 nunca aceito ou revisado por pares; o fraud-detection e o Lake Research Map estão
 `em desenvolvimento`, e o benchmark de recuperação do segundo não tem números
-aprovados; a ficha do bank-churn mantém a ressalva de que métricas daquela
-magnitude são incomuns em dados reais e sugerem viés do dataset público. Nenhuma
-ficha afirma produção, nem quando o README do próprio projeto se descreve como
+aprovados; a ficha do bank-churn mantém a ressalva de que a busca de
+hiperparâmetros usou também as linhas de teste, que podem dar um resultado um pouco
+otimista. Nenhuma ficha afirma produção, nem quando o README do próprio projeto se descreve como
 "production-grade".
 
 **Idioma.** Toda a interface é em português. Nomes oficiais de tecnologia,

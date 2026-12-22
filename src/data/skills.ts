@@ -84,7 +84,7 @@ export const skills: SkillGroup[] = [
   {
     title: "Ciência de Dados e ML",
     summary:
-      "Preparação de dados, comparação de modelos sob validação cruzada e leitura dos fatores que explicam cada previsão — incluindo trocar ganho de métrica por latência de inferência quando o custo não compensa.",
+      "Preparação de dados, comparação de modelos por validação cruzada, medição em dados que o modelo não viu e leitura dos fatores que explicam cada previsão.",
     projectIds: ["bank-churn"],
     items: [
       { name: "Pandas", projectIds: ["fastf1", "bank-churn", "wind-farm"] },

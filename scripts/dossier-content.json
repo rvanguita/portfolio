@@ -44,14 +44,14 @@
       "title": "Bank Customer Churn Prediction",
       "summary": "Previsão de evasão de clientes com engenharia de features, comparação de modelos e interpretabilidade.",
       "evidence_label": "Resultado medido - conjunto de teste",
-      "evidence": "ROC AUC 0,929",
-      "note": "Acurácia 0,90 - MCC 0,66; dados públicos de teste.",
+      "evidence": "ROC AUC 0,875",
+      "note": "Acurácia 0,87 - MCC 0,55; dados públicos de teste.",
       "stack": "Python, CatBoost, LightGBM, XGBoost, SHAP, MLflow",
       "url": "https://github.com/rvanguita/bank-customer-churn"
     }
   ],
   "additional_evidence": [
-    "Energia eólica: R² 0,819 com validação temporal.",
+    "Energia eólica: R² 0,867 com validação temporal.",
     "NLP: F1 macro 0,885 e ROC AUC 0,948 no recorte binário, em validação cruzada.",
     "Otimização: artigo submetido à INDUSCON 2025."
   ],
