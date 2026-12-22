@@ -92,7 +92,7 @@ Imports entre diretórios usam aliases como `@components/`, `@data/` e `@lib/`.
 - Projetos `kind: full` usam o corpo Markdown; `kind: light` usam a ficha
   problema/dados/método/resultado no frontmatter.
 - `ficha` (contexto, dados e entrega) é obrigatória. `figuras` é opcional: cada uma diz a
-  seção, a leitura em uma frase, a condição da medida e a fonte num commit fixo. Capturas
+  seção, a leitura em uma ou duas frases, a condição da medida e a fonte num commit fixo. Capturas
   ficam em `src/assets/`, já recortadas e em WebP.
 - `order` determina a ordem do catálogo; os três primeiros aparecem na página inicial.
   Novos projetos geram automaticamente a rota e entram no sitemap.

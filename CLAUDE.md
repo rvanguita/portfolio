@@ -71,7 +71,7 @@ Do not imply that a submitted article has already been accepted or peer reviewed
   the declared stage and output counts through --stage-count/--output-count.
 - `src/components/viz/Figura.astro`: evidence beside the case-study section it proves,
   from the `figuras` field: `barras`, `tabela` or `tela`. Each one declares section,
-  one-sentence reading, measurement condition and a source pinned to a 40-digit commit;
+  one- or two-sentence reading, measurement condition and a source pinned to a 40-digit commit;
   open that source before typing a number. The value is always written next to its bar,
   bars start at zero, and there is no hover layer. A project without a valid result, or
   whose values are personal (Personal Expenses, Shopping List), gets no figure.

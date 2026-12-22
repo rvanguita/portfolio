@@ -28,8 +28,8 @@ figuras:
     secao: Resultado
     titulo: Achar mais clientes custa mais alertas falsos
     leitura: >-
-      O LightGBM encontra mais gente que saiu, mas dá o triplo de alertas falsos.
-      CatBoost e XGBoost praticamente empatam.
+      O LightGBM, treinado para dar mais peso a quem sai, encontra mais gente e dá o
+      triplo de alertas falsos. CatBoost e XGBoost praticamente empatam.
     condicao: >-
       Medido em 2.000 clientes de teste, dos quais 393 saíram, com alerta a partir de
       50% de probabilidade.

@@ -5,10 +5,13 @@ import type { SchemaContext } from "astro:content";
 import { METRIC_CONDICOES } from "./lib/metric";
 import { SECOES, formata } from "./lib/estudo";
 
+/** Texto que a página mostra: vazio, passaria no build e só se veria na tela. */
+const texto = z.string().trim().min(1, "texto vazio");
+
 // Commit fixo, e não `main`: o número citado continua conferível mesmo que o
 // repositório mude depois.
 const fonte = z.object({
-  label: z.string(),
+  label: texto,
   url: z
     .string()
     .regex(
@@ -22,11 +25,11 @@ const figura = ({ image }: SchemaContext) => {
   const comum = {
     // O <h2> ao lado do qual a figura aparece.
     secao: z.enum(SECOES),
-    titulo: z.string(),
+    titulo: texto,
     // O que a figura mostra, em uma ou duas frases: quem não lê o gráfico lê isto.
-    leitura: z.string(),
+    leitura: texto,
     // Em que dados o número foi medido, ou de quando é a captura.
-    condicao: z.string(),
+    condicao: texto,
     fontes: z.array(fonte).min(1),
   };
   return z.discriminatedUnion("forma", [
@@ -34,16 +37,16 @@ const figura = ({ image }: SchemaContext) => {
       ...comum,
       forma: z.literal("barras"),
       // O que se compara e a medida, nessa ordem.
-      colunas: z.tuple([z.string(), z.string()]),
+      colunas: z.tuple([texto, texto]),
       casas: z.number().int().min(0).default(0),
       unidade: z.string().default(""),
       // Fim da escala, que começa sempre no zero. Sem ele, vale a maior barra.
       maximo: z.number().positive().optional(),
-      marca: z.object({ valor: z.number(), rotulo: z.string() }).optional(),
+      marca: z.object({ valor: z.number().min(0), rotulo: texto }).optional(),
       series: z
         .array(
           z.object({
-            rotulo: z.string(),
+            rotulo: texto,
             valor: z.number().min(0),
             grupo: z.string().optional(),
             // Só para barra que É uma camada de armazenamento, como no diagrama.
@@ -56,11 +59,11 @@ const figura = ({ image }: SchemaContext) => {
     z.object({
       ...comum,
       forma: z.literal("tabela"),
-      colunas: z.array(z.string()).min(2),
+      colunas: z.array(texto).min(2),
       linhas: z
         .array(
           z.object({
-            celulas: z.array(z.string()).min(2),
+            celulas: z.array(texto).min(2),
             grupo: z.string().optional(),
           }),
         )
@@ -70,10 +73,39 @@ const figura = ({ image }: SchemaContext) => {
       ...comum,
       forma: z.literal("tela"),
       imagem: image(),
-      alt: z.string(),
+      alt: texto,
     }),
   ]);
 };
+
+type Figura = z.infer<ReturnType<typeof figura>>;
+
+/** O que o formato aceita e a página mostraria errado. */
+function defeito(figura: Figura, resultado: { label: string; value: string }) {
+  let repetidos: (string | undefined)[] | undefined;
+  if (figura.forma === "barras") {
+    const { series, marca, casas, unidade } = figura;
+    const maximo = figura.maximo ?? Math.max(...series.map((s) => s.valor));
+    if (series.some((s) => s.valor > maximo))
+      return "há barra maior que `maximo`.";
+    if (marca && marca.valor > maximo) return "`marca` fica fora da escala.";
+    if (figura.colunas[1] === resultado.label)
+      repetidos = series
+        .filter((s) => s.destaque)
+        .map((s) => formata(s.valor, casas, unidade));
+  }
+  if (figura.forma === "tabela") {
+    const { colunas, linhas } = figura;
+    if (linhas.some((l) => l.celulas.length !== colunas.length))
+      return "cada linha precisa de uma célula por coluna.";
+    const coluna = colunas.indexOf(resultado.label);
+    if (coluna > 0) repetidos = linhas.map((l) => l.celulas[coluna]);
+  }
+  // A mesma medida não pode sair com dois valores na mesma página: a barra em
+  // destaque, ou uma linha da tabela, repete o número do topo.
+  if (repetidos && !repetidos.includes(resultado.value))
+    return `${resultado.label} mostra ${repetidos.join(", ") || "nenhum destaque"}, e o resultado do projeto é ${resultado.value}.`;
+}
 
 // Coleção 'projetos'. `kind: full` traz corpo Markdown (estudo de
 // caso migrado verbatim); `kind: light` traz só a ficha `spec` estruturada.
@@ -115,9 +147,9 @@ const projetos = defineCollection({
         // A leitura de dez segundos, ao lado do texto: para que o projeto existe,
         // com que dados trabalha e o que entrega hoje.
         ficha: z.object({
-          contexto: z.string(),
-          dados: z.string(),
-          entrega: z.string(),
+          contexto: texto,
+          dados: texto,
+          entrega: texto,
         }),
         // Figuras do estudo de caso. Opcional de propósito, como `architecture`:
         // projeto sem resultado válido, ou com dado pessoal, fica sem nenhuma.
@@ -187,42 +219,10 @@ const projetos = defineCollection({
               "kind: light não tem seções de texto onde uma figura possa aparecer.",
           });
         }
-        // Barra maior que a escala vazaria do trilho; linha com célula a menos
-        // desalinharia a tabela. Os dois passariam no build e só se veriam na tela.
         project.figuras.forEach((figura, i) => {
-          const problema =
-            figura.forma === "barras" &&
-            figura.series.some((s) => s.valor > (figura.maximo ?? Infinity))
-              ? "há barra maior que `maximo`."
-              : figura.forma === "tabela" &&
-                  figura.linhas.some(
-                    (l) => l.celulas.length !== figura.colunas.length,
-                  )
-                ? "cada linha precisa de uma célula por coluna."
-                : undefined;
-          if (problema) {
-            ctx.addIssue({
-              code: "custom",
-              path: ["figuras", i],
-              message: problema,
-            });
-          }
-        });
-        // A mesma medida não pode sair com dois valores na mesma página: a barra em
-        // destaque repete o número do topo.
-        project.figuras.forEach((figura, i) => {
-          if (figura.forma !== "barras") return;
-          if (figura.colunas[1] !== project.metric.label) return;
-          const escolhida = figura.series.find((serie) => serie.destaque);
-          const valor =
-            escolhida && formata(escolhida.valor, figura.casas, figura.unidade);
-          if (valor !== project.metric.value) {
-            ctx.addIssue({
-              code: "custom",
-              path: ["figuras", i, "series"],
-              message: `a barra em destaque mostra "${valor}", e o resultado do projeto é "${project.metric.value}".`,
-            });
-          }
+          const message = defeito(figura, project.metric);
+          if (message)
+            ctx.addIssue({ code: "custom", path: ["figuras", i], message });
         });
       }),
 });

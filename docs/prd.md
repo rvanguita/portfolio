@@ -91,7 +91,7 @@ JSON-LD `Person` na abertura.
    técnica — contexto, dados, entrega e a stack completa — e o estudo de caso:
    problema, dados, método e resultado.
 7. A seção do estudo de caso que tem número ou tela para mostrar ganha uma figura ao
-   lado: gráfico de barras, tabela ou captura. Ela diz em uma frase o que se lê, em
+   lado: gráfico de barras, tabela ou captura. Ela diz em uma ou duas frases o que se lê, em
    que condição foi medido e onde está a fonte. Projeto sem resultado válido, ou cujos
    valores são pessoais, fica sem figura.
 8. Projetos que têm arquitetura em camadas real exibem um diagrama fiel ao

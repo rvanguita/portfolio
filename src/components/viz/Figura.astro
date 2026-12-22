@@ -24,18 +24,25 @@ const barras = figura.forma === "barras" ? figura : undefined;
 const maximo = barras
   ? (barras.maximo ?? Math.max(...barras.series.map((serie) => serie.valor)))
   : 1;
+// O <figcaption> nomeia a figura, não a tabela que está dentro dela.
+const id = `fig-${figura.titulo
+  .normalize("NFD")
+  .replace(/\p{M}/gu, "")
+  .replace(/[^a-z\d]+/gi, "-")
+  .toLowerCase()}`;
 const parte = (valor: number) => `${((100 * valor) / maximo).toFixed(2)}%`;
 ---
 
 <figure class:list={["fig", cls]}>
   <figcaption>
-    <span class="fig-titulo">{figura.titulo}</span>
+    <span class="fig-titulo" id={id}>{figura.titulo}</span>
     <span class="fig-leitura">{figura.leitura}</span>
   </figcaption>
 
   {
     barras && (
       <table
+        aria-labelledby={id}
         class:list={{
           "fig-tabela--destaque": barras.series.some((s) => s.destaque),
         }}
@@ -90,7 +97,7 @@ const parte = (valor: number) => `${((100 * valor) / maximo).toFixed(2)}%`;
 
   {
     figura.forma === "tabela" && (
-      <table class="fig-tabela--dados">
+      <table class="fig-tabela--dados" aria-labelledby={id}>
         <thead>
           <tr>
             {figura.colunas.map((coluna) => (

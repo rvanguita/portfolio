@@ -6,7 +6,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, globSync } from "node:fs";
 import { join } from "node:path";
-import { DIST, ROOT, pages, read } from "./helpers.mjs";
+import { DIST, ROOT, pages, read, visibleText } from "./helpers.mjs";
 
 const BASE = "/portfolio/";
 
@@ -185,6 +185,28 @@ test("o resultado do projeto vem antes do texto, e a ficha técnica está comple
       ["Contexto", "Dados", "Entrega", "Tecnologias"],
       `${rel}: ficha técnica incompleta`,
     );
+    for (const [, valor] of ficha.matchAll(/<dd[^>]*>(.*?)<\/dd>/gs)) {
+      assert.ok(visibleText(valor), `${rel}: campo vazio na ficha técnica`);
+    }
+  }
+});
+
+test("todo estudo de caso tem as quatro seções, na ordem", () => {
+  // Uma seção que falta só derruba o build quando alguma figura a pede.
+  const secoes = ["Problema", "Dados", "Método", "Resultado"];
+  const completos = fichas.filter(([rel]) =>
+    /^kind: full$/m.test(read(`src/content/projetos/${rel.split("/")[1]}.md`)),
+  );
+  assert.ok(completos.length > 0, "nenhum estudo de caso encontrado no build");
+  for (const [rel, html] of completos) {
+    const titulos = [...html.matchAll(/<h2\b[^>]*>(.*?)<\/h2>/gs)].map((m) =>
+      visibleText(m[1]),
+    );
+    assert.deepEqual(
+      titulos.filter((titulo) => secoes.includes(titulo)),
+      secoes,
+      `${rel}: seção faltando ou fora de ordem`,
+    );
   }
 });
 
@@ -202,11 +224,27 @@ test("toda figura traz o dado escrito e a fonte num commit fixo", () => {
   assert.equal(figuras.length, declaradas, "figura declarada e não publicada");
 
   for (const [rel, html] of figuras) {
-    assert.match(
-      html,
-      /<tbody>|<img[^>]+alt="[^"]{40,}"/,
-      `${rel}: figura sem tabela e sem descrição`,
-    );
+    if (html.includes("<table")) {
+      const corpo = [...html.matchAll(/<tbody>(.*?)<\/tbody>/gs)];
+      const celulas = corpo.flatMap(([, linhas]) =>
+        [...linhas.matchAll(/<t[hd]\b[^>]*>(.*?)<\/t[hd]>/gs)].map((m) =>
+          visibleText(m[1]),
+        ),
+      );
+      assert.ok(celulas.length > 1, `${rel}: tabela sem linhas`);
+      assert.ok(celulas.every(Boolean), `${rel}: célula vazia na figura`);
+      const nome = html.match(/<table[^>]+aria-labelledby="([^"]+)"/)?.[1];
+      assert.ok(
+        nome && html.includes(`id="${nome}"`),
+        `${rel}: tabela sem nome`,
+      );
+    } else {
+      assert.match(
+        html,
+        /<img[^>]+alt="[^"]{40,}"/,
+        `${rel}: figura sem tabela e sem descrição`,
+      );
+    }
     const fontes = html.match(/<ul class="fig-fontes">.*?<\/ul>/s)?.[0] ?? "";
     const links = [...fontes.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
     assert.ok(links.length > 0, `${rel}: figura sem fonte`);
@@ -220,12 +258,14 @@ test("o comprimento da barra é proporcional ao número ao lado", () => {
   let barras = 0;
   for (const [rel, html] of fichas) {
     for (const [tabela] of html.matchAll(/<table.*?<\/table>/gs)) {
+      const trilhos = tabela.match(/class="fig-barra"/g)?.length ?? 0;
       const razoes = [
         ...tabela.matchAll(/fig-valor"[^>]*>\s*([\d.,]+).*?--p:([\d.]+)%/gs),
       ].map(([, escrito, parte]) => {
         const valor = Number(escrito.replaceAll(".", "").replace(",", "."));
         return Number(parte) / valor;
       });
+      assert.equal(razoes.length, trilhos, `${rel}: barra sem número ao lado`);
       barras += razoes.length;
       for (const razao of razoes) {
         // O número impresso é arredondado, então a razão varia um pouco.

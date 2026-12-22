@@ -269,12 +269,13 @@ fichas têm as mesmas quatro seções, então MDX só acrescentaria uma dependê
 O schema recusa, no build:
 
 - fonte que não seja `blob` ou `tree` num commit de 40 dígitos;
-- barra maior que `maximo`, que vazaria do trilho;
-- linha de tabela com número de células diferente do de colunas;
-- barra em destaque com valor diferente do resultado do projeto, quando as duas medem a
-  mesma coisa.
+- barra ou `marca` maior que `maximo`, que vazaria do trilho;
+- texto vazio, e linha de tabela com número de células diferente do de colunas;
+- figura com uma coluna de nome igual ao da medida do projeto e sem o valor dela: na barra
+  em destaque ou em uma das linhas da tabela.
 
-A página falha se a figura pede uma seção que o texto não tem.
+A página falha se a figura pede uma seção que o texto não tem, e um teste exige as quatro
+seções em todo estudo de caso, com ou sem figura.
 
 Decisões de desenho:
 
