@@ -80,7 +80,7 @@ def footer(canvas: Canvas, page_number: int, content: dict[str, Any], styles: di
     canvas.line(MARGIN, y + 5 * mm, PAGE_W - MARGIN, y + 5 * mm)
     canvas.setFont("Helvetica", 7.5)
     canvas.setFillColor(MUTED)
-    canvas.drawString(MARGIN, y, "Rene Anguita - Dossiê profissional")
+    canvas.drawString(MARGIN, y, "Rene Anguita - Currículo")
     canvas.drawRightString(PAGE_W - MARGIN, y, f"{page_number} / 3")
 
 
@@ -187,11 +187,11 @@ def draw_project_card(canvas: Canvas, project: dict[str, Any], x: float, top: fl
     y -= 2.5 * mm
     y = para(canvas, project["summary"], styles["card_body"], inner_x, y, inner_w)
     y -= 3 * mm
-    metric_color = GREEN if project["evidence_label"] == "Resultado em teste" else BLUE
+    metric_color = GREEN if project["evidence_label"].startswith("Resultado medido") else BLUE
     canvas.setFillColor(PALE_GREEN if metric_color == GREEN else PALE_BLUE)
-    canvas.roundRect(inner_x, y - 15 * mm, inner_w, 15 * mm, 1.8 * mm, fill=1, stroke=0)
-    para(canvas, project["evidence_label"], ParagraphStyle("metric_label", parent=styles["label"], textColor=metric_color), inner_x + 4 * mm, y - 4 * mm, inner_w - 8 * mm)
-    para(canvas, project["evidence"], styles["metric"], inner_x + 4 * mm, y - 9 * mm, inner_w - 8 * mm)
+    canvas.roundRect(inner_x, y - 16 * mm, inner_w, 16 * mm, 1.8 * mm, fill=1, stroke=0)
+    para(canvas, project["evidence_label"], ParagraphStyle("metric_label", parent=styles["label"], textColor=metric_color), inner_x + 4 * mm, y - 3.5 * mm, inner_w - 8 * mm)
+    para(canvas, project["evidence"], styles["metric"], inner_x + 4 * mm, y - 7.8 * mm, inner_w - 8 * mm)
     y -= 19 * mm
     y = para(canvas, project["note"], styles["card_note"], inner_x, y, inner_w)
     y -= 2 * mm
@@ -216,25 +216,34 @@ def draw_page_two(canvas: Canvas, content: dict[str, Any], styles: dict[str, Par
     footer(canvas, 2, content, styles)
 
 
+def draw_entries(canvas: Canvas, entries: list[list[str]], x: float, top: float, width: float, gap: float, styles: dict[str, ParagraphStyle]) -> float:
+    years_style = ParagraphStyle("years", parent=styles["label"], fontName="Courier", textColor=BLUE)
+    y = top
+    for years, title, detail in entries:
+        canvas.setStrokeColor(BLUE)
+        canvas.setLineWidth(1.2)
+        canvas.circle(x + 1.5 * mm, y - 1.5 * mm, 1.5 * mm, fill=0, stroke=1)
+        y = para(canvas, years, years_style, x + 7 * mm, y, width - 7 * mm)
+        y = para(canvas, title, styles["timeline_title"], x + 7 * mm, y - 1.2 * mm, width - 7 * mm)
+        y = para(canvas, detail, styles["small"], x + 7 * mm, y - 1.2 * mm, width - 7 * mm) - gap
+    return y
+
+
 def draw_page_three(canvas: Canvas, content: dict[str, Any], styles: dict[str, ParagraphStyle]) -> None:
     y = PAGE_H - MARGIN
-    y = para(canvas, "Trajetória e competências", styles["section"], MARGIN, y, CONTENT_W)
+    y = para(canvas, "Experiência, formação e competências", styles["section"], MARGIN, y, CONTENT_W)
     y = para(canvas, "Formação em Engenharia Elétrica e pesquisa aplicada como base para modelar problemas, avaliar soluções e construir processos reproduzíveis.", styles["body_muted"], MARGIN, y - 5 * mm, CONTENT_W)
     y -= 10 * mm
     left_w = 0.53 * CONTENT_W
     right_x = MARGIN + left_w + 10 * mm
     right_w = CONTENT_W - left_w - 10 * mm
-    para(canvas, "FORMAÇÃO", styles["label"], MARGIN, y, left_w)
-    ty = y - 8 * mm
-    for years, title, detail in content["trajectory"]:
-        canvas.setStrokeColor(BLUE)
-        canvas.setLineWidth(1.2)
-        canvas.circle(MARGIN + 1.5 * mm, ty - 1.5 * mm, 1.5 * mm, fill=0, stroke=1)
-        ty = para(canvas, years, ParagraphStyle("years", parent=styles["label"], fontName="Courier", textColor=BLUE), MARGIN + 7 * mm, ty, left_w - 7 * mm)
-        ty = para(canvas, title, styles["timeline_title"], MARGIN + 7 * mm, ty - 1.5 * mm, left_w - 7 * mm)
-        ty = para(canvas, detail, styles["small"], MARGIN + 7 * mm, ty - 1.5 * mm, left_w - 7 * mm) - 8 * mm
-    para(canvas, "COMPETÊNCIAS ESSENCIAIS", styles["label"], right_x, y, right_w)
-    sy = y - 8 * mm
+    para(canvas, "EXPERIÊNCIA", styles["label"], MARGIN, y, left_w)
+    ty = draw_entries(canvas, content["experience"], MARGIN, y - 7 * mm, left_w, 5.5 * mm, styles)
+    para(canvas, "FORMAÇÃO", styles["label"], right_x, y, right_w)
+    sy = draw_entries(canvas, content["trajectory"], right_x, y - 7 * mm, right_w, 5.5 * mm, styles)
+    sy -= 3 * mm
+    para(canvas, "COMPETÊNCIAS ESSENCIAIS", styles["label"], right_x, sy, right_w)
+    sy -= 7 * mm
     for title, tools in content["skills"]:
         sy = para(canvas, title, styles["timeline_title"], right_x, sy, right_w)
         sy = para(canvas, tools, styles["small"], right_x, sy - 1.5 * mm, right_w) - 5 * mm
