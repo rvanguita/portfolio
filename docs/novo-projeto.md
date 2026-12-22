@@ -21,7 +21,7 @@ Só quando for o caso:
 
 - **Home:** o destaque e os dois cartões são escolhidos em `src/data/home.ts`.
 - **PDF:** se o projeto entrar no currículo, edite `scripts/dossier-content.json` e regenere
-  com `npm run dossier`.
+  com `npm run dossier:generate`.
 - **Tema novo:** se ele provar uma capacidade que ninguém provava, veja `knowsAbout` em
   `src/pages/index.astro`.
 
