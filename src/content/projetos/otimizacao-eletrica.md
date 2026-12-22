@@ -14,6 +14,34 @@ metric:
   value: INDUSCON
   sub: submetido · 2025 · Anguita Jr., Castro, Lavorato
 stack: AMPL · CPLEX · Python · Busca Tabu · Metaheurísticas
+ficha:
+  contexto: Pesquisa do mestrado (PUC-Campinas) e do doutorado (UNICAMP)
+  dados: "Sete sistemas-teste abertos, de 24 a 138 nós"
+  entrega: Planilhas publicadas em três repositórios e artigo submetido
+figuras:
+  - forma: tabela
+    secao: Dados
+    titulo: Os sete sistemas-teste
+    leitura: >-
+      O de 27 nós é o do artigo. Os outros já foram usados por outros grupos, o que
+      permite comparar resultados.
+    condicao: Contagem feita nas planilhas publicadas; os nós incluem as subestações.
+    colunas: [Sistema, Trechos, Subestações]
+    linhas:
+      - { grupo: Do artigo submetido, celulas: [27 nós, "39", "3"] }
+      - { grupo: De Tabares et al. (2019), celulas: [37 nós, "36", "1"] }
+      - { grupo: De Tabares et al. (2019), celulas: [85 nós, "83", "2"] }
+      - { grupo: De Tabares et al. (2019), celulas: [137 nós, "135", "2"] }
+      - { grupo: De Jooshaki et al., celulas: [24 nós, "33", "4"] }
+      - { grupo: De Jooshaki et al., celulas: [54 nós, "63", "4"] }
+      - { grupo: De Jooshaki et al., celulas: [138 nós, "151", "3"] }
+    fontes:
+      - label: 27 nós
+        url: https://github.com/rvanguita/induscon_2025/tree/71ccce9fc9c801f94149b57b4f382f1fa3eb5526
+      - label: 37, 85 e 137 nós
+        url: https://github.com/rvanguita/reliability-systems/tree/becde7f2b6671b81da7cffff86792878bb0b7626
+      - label: 24, 54 e 138 nós
+        url: https://github.com/rvanguita/DEP-TS-MDM/tree/d3c780570c0d6a79932674b15f79f3b62cecac13
 repos:
   - label: Dados do artigo submetido (27 nós)
     url: https://github.com/rvanguita/induscon_2025

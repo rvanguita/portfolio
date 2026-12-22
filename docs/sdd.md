@@ -22,7 +22,7 @@ competência e projeto **falha o build** em vez de renderizar vazio.
 | Astro      | `^7.5.1`, `compressHTML: true`. `output` não é declarado — estático é o padrão                                                                                                                                                                                                                                                                                                                                                                                 |
 | Node       | `24.20.0`, fixado em `mise.toml` e em todo workflow                                                                                                                                                                                                                                                                                                                                                                                                            |
 | TypeScript | `astro check` seguido de `tsc --noEmit`                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| Imagens    | `passthroughImageService()` — assets servidos direto de `public/`, sem `sharp`                                                                                                                                                                                                                                                                                                                                                                                 |
+| Imagens    | `passthroughImageService()` — arquivos servidos como estão, sem `sharp`                                                                                                                                                                                                                                                                                                                                                                                        |
 | Fontes     | Archivo Variable no eixo de **peso** (display), IBM Plex Sans 400/500 (corpo), IBM Plex Mono 400 (tecnologia e metadado), via fontsource                                                                                                                                                                                                                                                                                                                       |
 | npm        | No Linux do CI nenhuma dependência roda script de instalação (o `fsevents`, opcional do Vite, só se instala no macOS): o Astro 7.5 deixou de depender do esbuild (o Vite 8 compila com Rolldown e só o aceita como par opcional), e a aprovação `allowScripts` dele saiu junto. Se um pacote novo trouxer script, o `npm ci` avisa; aprove com `npm install-scripts approve <pacote>`, que fixa a versão, e limpe o que sobrar com `npm install-scripts prune` |
 | Sitemap    | `@astrojs/sitemap`                                                                                                                                                                                                                                                                                                                                                                                                                                             |
@@ -44,12 +44,13 @@ src/
   config.ts              SITE e NAV — fonte única, compartilhada com astro.config.mjs
   content.config.ts      schema Zod da coleção `projetos`
   data/                  profile, skills, timeline, certificates
-  lib/                   url.ts, metric.ts, stack.ts
+  lib/                   url.ts, metric.ts, stack.ts, estudo.ts
+  assets/                capturas de tela dos projetos, já otimizadas
   content/projetos/      10 arquivos Markdown
   components/
     layout/              BaseHead, Layout, ReadoutStrip, ThemeToggle, Trilha, Footer
     panels/              Channels, Readout, MetricLegend, Skills
-    viz/                 Pipeline, Timeline
+    viz/                 Pipeline, Figura, Timeline
   pages/                 index, projetos/index, projetos/[slug],
                          projetos/stack/[tech], trajetoria, competencias,
                          certificacoes, 404
@@ -90,6 +91,12 @@ número foi medido), `etiqueta()` (tipo e condição juntos) e `METRIC_GLOSS` (o
 contexto na legenda). `Readout` e `MetricLegend` leem daqui, para que cartão e
 legenda não possam divergir.
 
+### `src/lib/estudo.ts`
+
+O estudo de caso: `SECOES` (as quatro seções que todo projeto tem), `secoesDe()` (corta
+o HTML em cada `<h2>`), `porGrupo()` (as linhas de uma figura, por grupo) e `formata()`
+(o número com vírgula decimal e ponto de milhar). O schema e a página leem daqui.
+
 ### `src/data/`
 
 | Arquivo           | Exporta                     | Contrato                                                                                   |
@@ -125,6 +132,10 @@ Schema Zod da coleção `projetos`. Campos que carregam regra, não só dado:
   passarem por resultado medido;
 - `architecture`: opcional. Só os 5 projetos com fluxo em camadas real o
   declaram;
+- `ficha`: `contexto`, `dados` e `entrega`, uma linha cada. É o que alguém com trinta
+  segundos quer saber antes do texto;
+- `figuras`: até três por projeto, cada uma presa a uma seção. Ver "Figuras do estudo
+  de caso";
 - `order`: controla o catálogo; as três primeiras entradas aparecem na home;
 - `periodo` e `atualizadoEm`: o intervalo de trabalho para exibição e a data em ISO
   para máquina. São dois campos porque servem a coisas diferentes — `periodo` é um
@@ -149,6 +160,7 @@ Schema Zod da coleção `projetos`. Campos que carregam regra, não só dado:
 | `MetricLegend` | —                                                       | publica os quatro tipos ao fim do catálogo          |
 | `Skills`       | `compact?`                                              | capacidades; `compact` esconde os itens na home     |
 | `Pipeline`     | `architecture`, `variant?`, `headingId?`, `class?`      | diagrama de camadas                                 |
+| `Figura`       | `figura`, `class?`                                      | barras, tabela ou captura, com condição e fonte     |
 | `Timeline`     | —                                                       | lista vertical da trajetória, `<h2>` por entrada    |
 
 `level` em `Channels` existe porque a home já gastou o `h2` no título da seção e
@@ -232,10 +244,55 @@ Regras que o componente e o CSS assumem:
 Os outros cinco projetos, sem fluxo em camadas, **não** têm diagrama, e isso é
 decisão de produto: inventar pipeline onde não há contraria a regra de fidelidade.
 
-Na ficha, o diagrama vem **logo depois do cabeçalho**, antes do estudo de caso: é o
-resumo visual do projeto, e quem passa o olho vê a arquitetura antes do texto. O trilho
-desce para a linha do texto por `.doc:has(> .doc-figure) .doc-rail`; as fichas sem
-`architecture` seguem com cabeçalho, texto e trilho lado a lado.
+Na página do projeto, o diagrama vem **logo depois do cabeçalho**, antes do estudo de
+caso: é o resumo visual, e quem passa o olho vê a arquitetura antes do texto.
+
+## Página do projeto
+
+A ordem é resultado, diagrama, ficha técnica e estudo de caso. O resultado morava numa
+coluna lateral que, no celular, caía para depois do texto inteiro: em 360 px ele começava
+entre 2.114 e 5.100 px. Hoje vem no HTML logo depois do `<h1>`, e a grade só o põe à
+direita quando há largura.
+
+`.doc-corpo` é uma grade de duas colunas: o texto à esquerda, na medida de leitura; à
+direita, a ficha técnica e as figuras, cada uma na linha da seção que prova. Quando
+"Problema" e "Dados" não têm figura, a ficha ocupa as duas linhas (`.ficha--livre`), senão
+ela empurraria "Dados" para baixo.
+
+## Figuras do estudo de caso
+
+`Figura.astro` tem três formas: `barras` (uma medida só, comparada), `tabela` (inventário)
+e `tela` (captura do próprio projeto). Os dados moram no frontmatter, e o Markdown continua
+puro: `[slug].astro` corta o HTML pronto em cada `<h2>` e encaixa a figura na seção. As
+fichas têm as mesmas quatro seções, então MDX só acrescentaria uma dependência.
+
+O schema recusa, no build:
+
+- fonte que não seja `blob` ou `tree` num commit de 40 dígitos;
+- barra ou `marca` maior que `maximo`, que vazaria do trilho;
+- texto vazio, e linha de tabela com número de células diferente do de colunas;
+- figura com uma coluna de nome igual ao da medida do projeto e sem o valor dela: na barra
+  em destaque ou em uma das linhas da tabela.
+
+A página falha se a figura pede uma seção que o texto não tem, e um teste exige as quatro
+seções em todo estudo de caso, com ou sem figura.
+
+Decisões de desenho:
+
+- **A barra reforça, nunca carrega.** Ela mora na célula do valor, que está sempre escrito.
+  Leitor de tela, impressão e alto contraste recebem o mesmo dado, e por isso não há dica
+  ao passar o mouse.
+- **Escala do zero, linear.** Não há opção para mudar isso, e um teste confere que a razão
+  entre barra e número é a mesma em todas as linhas.
+- **Duas cores.** `--accent-bright` na linha em destaque e `--rule-strong` nas outras, um
+  par conferido para daltonismo nos dois temas. As cores de camada só aparecem quando a
+  linha diz o nome da camada.
+- **Quem aperta é a coluna, não a tela.** A figura é estreita no celular e também ao lado
+  do texto em 1024 px. Por isso o número sobe para cima da barra por consulta de contêiner,
+  e não por `@media`.
+- **Captura entra pronta.** O build não transforma imagem, então o arquivo em `src/assets/`
+  já vai recortado e em WebP sem perda (`cwebp -lossless`), que numa tela chapada sai menor
+  que o formato com perda. `image()` no schema dá largura e altura, e a página não pula.
 
 ## Vocabulário canônico da stack
 
@@ -485,7 +542,7 @@ humana, nunca pelo pipeline. Cobre hoje:
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `styles.test.mjs`  | as 15 cores nos três lugares; nenhum `@media prefers-color-scheme` redefinindo cor; `theme-color` ≡ `--paper`; `LAYERS` ≡ `.chain--*`; a regra base da cadeia sem o atalho `border-left`; cada `metricKind` com a sua regra; movimento só dentro do guard                                                                                                                                                                                            |
 | `content.test.mjs` | as contagens publicadas e as que a prosa dos documentos e a copy da abertura e do dossiê repetem, inclusive por extenso; certificado referenciado existindo em `public/`; fidelidade dos diagramas, lida só no corpo do texto; toda medida com a condição visível; a experiência do PDF igual à trajetória; `knowsAbout` com lastro no texto visível; as cinco ressalvas literais; nenhuma ficha afirmando produção; "pleno" só como cargo procurado |
-| `html.test.mjs`    | base em toda referência interna; toda referência resolvendo para arquivo real; todo `<script>` é `application/ld+json`, nenhum executável; um `<h1>` por página sem pular nível; canonical e título próprio por página; nenhum link com `↗` para página interna                                                                                                                                                                                      |
+| `html.test.mjs`    | base em toda referência interna; toda referência resolvendo para arquivo real; todo `<script>` é `application/ld+json`, nenhum executável; um `<h1>` por página sem pular nível; canonical e título próprio por página; resultado antes do texto e ficha técnica completa em todo projeto; toda figura com o dado escrito e a fonte num commit fixo; barra proporcional ao número; nenhum link com `↗` para página interna                           |
 
 Quatro detalhes que custaram tempo e não devem ser refeitos: os blocos de tema são
 varridos **contando chaves**, para reconhecer também regras aninhadas; o Markdown
@@ -550,6 +607,7 @@ sozinhos. Os demais continuam sendo disciplina.
 | Contagem do documento atrasada em relação ao código | **teste** cruza a prosa do PRD, do SDD, do README, do CLAUDE.md e a copy da abertura e do dossiê com o dado                      |
 | Duas grafias da mesma tecnologia virarem duas rotas | `CANONICAS` em `src/lib/stack.ts` **falha o build** em termo desconhecido                                                        |
 | Diagrama afirmar camada inexistente                 | **teste** (`content.test.mjs`) confronta cada camada com o texto do caso                                                         |
+| Figura sem fonte, fora de escala ou contraditória   | **schema** e **teste** (`html.test.mjs`)                                                                                         |
 | Metadado afirmando o que a página não mostra        | **teste** confere `knowsAbout` contra o texto visível                                                                            |
 | Ressalva de honestidade removida sem querer         | **teste** exige as cinco literais, nenhuma ficha afirmando produção e "pleno" só como cargo procurado                            |
 | PDF desalinhado do manifesto                        | **CI** regenera e exige árvore limpa; sobreposição ainda é revisão visual                                                        |

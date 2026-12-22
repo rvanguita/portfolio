@@ -4,9 +4,9 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
+import { existsSync, globSync } from "node:fs";
 import { join } from "node:path";
-import { DIST, pages } from "./helpers.mjs";
+import { DIST, ROOT, pages, read, visibleText } from "./helpers.mjs";
 
 const BASE = "/portfolio/";
 
@@ -160,4 +160,121 @@ test("↗ não marca link para página interna", () => {
   }
   // Sem isso, um build sem nenhuma seta passaria em silêncio.
   assert.ok(vistos > 0, "nenhum link com ↗ no build: o teste não olhou nada");
+});
+
+/** As fichas dos projetos: toda página de projeto, menos o índice e as de tecnologia. */
+const fichas = pages().filter(([rel]) =>
+  /^projetos\/(?!stack\/)[^/]+\/index\.html$/.test(rel),
+);
+
+test("o resultado do projeto vem antes do texto, e a ficha técnica está completa", () => {
+  assert.ok(fichas.length > 0, "nenhuma ficha de projeto encontrada no build");
+  for (const [rel, html] of fichas) {
+    const [titulo, resultado, resumo] = [
+      "<h1",
+      'class="metric',
+      'class="lead',
+    ].map((marca) => html.indexOf(marca));
+    assert.ok(
+      0 < titulo && titulo < resultado && resultado < resumo,
+      `${rel}: o resultado precisa ficar entre o título e o resumo`,
+    );
+    const ficha = html.match(/<aside class="ficha.*?<\/aside>/s)?.[0] ?? "";
+    assert.deepEqual(
+      [...ficha.matchAll(/<dt[^>]*>(.*?)<\/dt>/gs)].map((m) => m[1].trim()),
+      ["Contexto", "Dados", "Entrega", "Tecnologias"],
+      `${rel}: ficha técnica incompleta`,
+    );
+    for (const [, valor] of ficha.matchAll(/<dd[^>]*>(.*?)<\/dd>/gs)) {
+      assert.ok(visibleText(valor), `${rel}: campo vazio na ficha técnica`);
+    }
+  }
+});
+
+test("todo estudo de caso tem as quatro seções, na ordem", () => {
+  // Uma seção que falta só derruba o build quando alguma figura a pede.
+  const secoes = ["Problema", "Dados", "Método", "Resultado"];
+  const completos = fichas.filter(([rel]) =>
+    /^kind: full$/m.test(read(`src/content/projetos/${rel.split("/")[1]}.md`)),
+  );
+  assert.ok(completos.length > 0, "nenhum estudo de caso encontrado no build");
+  for (const [rel, html] of completos) {
+    const titulos = [...html.matchAll(/<h2\b[^>]*>(.*?)<\/h2>/gs)].map((m) =>
+      visibleText(m[1]),
+    );
+    assert.deepEqual(
+      titulos.filter((titulo) => secoes.includes(titulo)),
+      secoes,
+      `${rel}: seção faltando ou fora de ordem`,
+    );
+  }
+});
+
+test("toda figura traz o dado escrito e a fonte num commit fixo", () => {
+  const figuras = fichas.flatMap(([rel, html]) =>
+    [...html.matchAll(/<figure class="fig[ "].*?<\/figure>/gs)].map((m) => [
+      rel,
+      m[0],
+    ]),
+  );
+  const declaradas = globSync("src/content/projetos/*.md", { cwd: ROOT })
+    .map((rel) => read(rel).match(/^  - forma: /gm)?.length ?? 0)
+    .reduce((soma, n) => soma + n, 0);
+  assert.ok(declaradas > 0, "nenhum projeto declara figura");
+  assert.equal(figuras.length, declaradas, "figura declarada e não publicada");
+
+  for (const [rel, html] of figuras) {
+    if (html.includes("<table")) {
+      const corpo = [...html.matchAll(/<tbody>(.*?)<\/tbody>/gs)];
+      const celulas = corpo.flatMap(([, linhas]) =>
+        [...linhas.matchAll(/<t[hd]\b[^>]*>(.*?)<\/t[hd]>/gs)].map((m) =>
+          visibleText(m[1]),
+        ),
+      );
+      assert.ok(celulas.length > 1, `${rel}: tabela sem linhas`);
+      assert.ok(celulas.every(Boolean), `${rel}: célula vazia na figura`);
+      const nome = html.match(/<table[^>]+aria-labelledby="([^"]+)"/)?.[1];
+      assert.ok(
+        nome && html.includes(`id="${nome}"`),
+        `${rel}: tabela sem nome`,
+      );
+    } else {
+      assert.match(
+        html,
+        /<img[^>]+alt="[^"]{40,}"/,
+        `${rel}: figura sem tabela e sem descrição`,
+      );
+    }
+    const fontes = html.match(/<ul class="fig-fontes">.*?<\/ul>/s)?.[0] ?? "";
+    const links = [...fontes.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+    assert.ok(links.length > 0, `${rel}: figura sem fonte`);
+    for (const link of links) {
+      assert.match(link, /\/(?:blob|tree)\/[0-9a-f]{40}(?:\/|$)/, rel);
+    }
+  }
+});
+
+test("o comprimento da barra é proporcional ao número ao lado", () => {
+  let barras = 0;
+  for (const [rel, html] of fichas) {
+    for (const [tabela] of html.matchAll(/<table.*?<\/table>/gs)) {
+      const trilhos = tabela.match(/class="fig-barra"/g)?.length ?? 0;
+      const razoes = [
+        ...tabela.matchAll(/fig-valor"[^>]*>\s*([\d.,]+).*?--p:([\d.]+)%/gs),
+      ].map(([, escrito, parte]) => {
+        const valor = Number(escrito.replaceAll(".", "").replace(",", "."));
+        return Number(parte) / valor;
+      });
+      assert.equal(razoes.length, trilhos, `${rel}: barra sem número ao lado`);
+      barras += razoes.length;
+      for (const razao of razoes) {
+        // O número impresso é arredondado, então a razão varia um pouco.
+        assert.ok(
+          Math.abs(razao / razoes[0] - 1) < 0.01,
+          `${rel}: barra fora de proporção (${razoes.join(", ")})`,
+        );
+      }
+    }
+  }
+  assert.ok(barras > 0, "nenhuma barra encontrada: o teste ficou cego");
 });

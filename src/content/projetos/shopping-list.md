@@ -36,6 +36,10 @@ architecture:
     - role: Painel
       tech: Streamlit
 stack: Python · Streamlit · Google Gemini (OCR) · MySQL · SQL · Docker
+ficha:
+  contexto: Projeto individual, para uso próprio
+  dados: "Notas fiscais próprias; nenhum valor é publicado"
+  entrega: App Streamlit de seis páginas e painel Dash só de leitura
 repos:
   - label: Código no GitHub
     url: https://github.com/rvanguita/personal-shopping-list

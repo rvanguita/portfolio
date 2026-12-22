@@ -69,6 +69,17 @@ Do not imply that a submitted article has already been accepted or peer reviewed
   flow and declare it; the other five must not, because a generic diagram
   would invent a pipeline their case study never describes. The grid follows
   the declared stage and output counts through --stage-count/--output-count.
+- `src/components/viz/Figura.astro`: evidence beside the case-study section it proves,
+  from the `figuras` field: `barras`, `tabela` or `tela`. Each one declares section,
+  one- or two-sentence reading, measurement condition and a source pinned to a 40-digit commit;
+  open that source before typing a number. The value is always written next to its bar,
+  bars start at zero, and there is no hover layer. A project without a valid result, or
+  whose values are personal (Personal Expenses, Shopping List), gets no figure.
+  Screenshots go in `src/assets/` already cropped and in lossless WebP — the build does
+  not transform images — and must not show third-party photos or personal data.
+- `src/lib/estudo.ts`: the four section names every case study has, and the split of the
+  rendered Markdown at each `<h2>` that places the figures. The project page puts the
+  result right after the `<h1>`; a test guards that order.
 - `src/components/viz/Timeline.astro`: vertical list of existing experiences.
 
 All visible interface copy is Portuguese. Keep official technology names, project

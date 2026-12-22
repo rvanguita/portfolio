@@ -19,6 +19,28 @@ metric:
   sub: acurácia 0,87 · MCC 0,55
   condicao: conjunto de teste
 stack: Python · CatBoost · LightGBM · XGBoost · SHAP · MLflow · Docker
+ficha:
+  contexto: Estudo individual sobre base pública
+  dados: "10 mil clientes de um banco europeu, do Kaggle"
+  entrega: Três modelos comparados e leitura de cada risco por SHAP
+figuras:
+  - forma: tabela
+    secao: Resultado
+    titulo: Achar mais clientes custa mais alertas falsos
+    leitura: >-
+      O LightGBM, treinado para dar mais peso a quem sai, encontra mais gente e dá o
+      triplo de alertas falsos. CatBoost e XGBoost praticamente empatam.
+    condicao: >-
+      Medido em 2.000 clientes de teste, dos quais 393 saíram, com alerta a partir de
+      50% de probabilidade.
+    colunas: [Modelo, ROC AUC, Alertas certos, Alertas falsos]
+    linhas:
+      - { celulas: [CatBoost, "0,875", "198", "64"] }
+      - { celulas: [XGBoost, "0,874", "202", "73"] }
+      - { celulas: [LightGBM, "0,861", "270", "199"] }
+    fontes:
+      - label: Métricas dos três modelos
+        url: https://github.com/rvanguita/bank-customer-churn/blob/2940aeccac246fb12ed4a212f0a05fb05a1cb032/results/metrics.json
 repos:
   - label: Script que produz a métrica
     url: https://github.com/rvanguita/bank-customer-churn/blob/2940aeccac246fb12ed4a212f0a05fb05a1cb032/scripts/evaluate.py
