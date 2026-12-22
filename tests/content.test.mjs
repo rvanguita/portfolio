@@ -211,7 +211,7 @@ test("as ressalvas de honestidade continuam literais", () => {
     ],
     [
       "bank-churn.md",
-      /teste ainda pode ser um pouco otimista/i,
+      /o teste ainda podem ser um pouco otimistas/i,
       "o bank-churn diz que a busca de hiperparâmetros viu as linhas de teste",
     ],
     [

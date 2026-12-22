@@ -67,6 +67,6 @@ fatores de maior peso são ter exatamente dois produtos e ser cliente ativo, que
 reduzem o risco, e a idade, que o aumenta.
 
 Vale a ressalva: os hiperparâmetros vieram de uma busca anterior que usou as 10
-mil linhas, então o teste ainda pode ser um pouco otimista. Uma versão antiga
-media o modelo nas linhas em que ele treinou e chegava a 0,929; a avaliação foi
-refeita com dados que ele não viu.
+mil linhas, então a validação e o teste ainda podem ser um pouco otimistas. Uma
+versão antiga media o modelo nas linhas em que ele treinou e chegava a 0,929; a
+avaliação foi refeita com dados que ele não viu.
