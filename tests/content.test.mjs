@@ -6,15 +6,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { globSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import {
-  ROOT,
-  DIST,
-  read,
-  pages,
-  routes,
-  visibleText,
-  TOKENS,
-} from "./helpers.mjs";
+import { ROOT, DIST, read, pages, visibleText, TOKENS } from "./helpers.mjs";
 
 const projectFiles = globSync("src/content/projetos/*.md", { cwd: ROOT }).map(
   (rel) => [rel, readFileSync(join(ROOT, rel), "utf8")],

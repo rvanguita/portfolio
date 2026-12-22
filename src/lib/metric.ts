@@ -68,8 +68,13 @@ interface Resultado {
 export function emUmaLinha({ metricKind, metric }: Resultado): string {
   const tipo = METRIC_TAG[metricKind];
   switch (metricKind) {
-    case "medida":
-      return `${metric.value} de ${metric.label} · ${metric.condicao}`;
+    case "medida": {
+      // O número vem logo depois do nome: "F1 macro 0,885 · binário · validação cruzada".
+      const [nome, ...recorte] = metric.label.split(" · ");
+      return [`${nome} ${metric.value}`, ...recorte, metric.condicao].join(
+        " · ",
+      );
+    }
     case "publicacao":
       return `${tipo} · ${metric.value} · ${metric.sub?.split(" · ")[0]}`;
     case "arquitetura":

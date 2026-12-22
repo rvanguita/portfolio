@@ -150,8 +150,9 @@ pre { overflow-x: auto; }
 .project-outcome { margin-top: auto; }
 .project-tech { font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--ink-soft); }
 .project-tech li { display: inline; }
-.project-tech li:not(:last-child)::after { content: " ·"; }
-.project-tech li:not(:last-child)::after { content: " ·" / ""; }
+/* O espaço rígido prende o ponto à tecnologia anterior: a linha nunca começa por ele. */
+.project-tech li:not(:last-child)::after { content: "\a0· "; }
+.project-tech li:not(:last-child)::after { content: "\a0· " / ""; }
 .project-card .metric { padding-block: .35rem; }
 .project-card .metric--medida .metric-value { font-size: 1.75rem; }
 .project-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.25rem; padding-top: .25rem; border-top: 1px solid var(--rule); }
@@ -429,6 +430,7 @@ pre { overflow-x: auto; }
   /* Coluna única, mas ainda larga: o diagrama vai ao lado do texto do destaque. */
   .spotlight { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, auto) 1fr; column-gap: var(--s-6); }
   .spotlight .pipeline { grid-column: 2; grid-row: 1 / -1; margin-top: 0; }
+  .spotlight-links { align-self: start; }
   .section--split, .doc-head, .doc-corpo { grid-template-columns: minmax(0, 1fr); }
   .section--split .section-head { position: static; }
   .doc-head > .metric, .doc-corpo > .ficha, .doc-corpo > .doc-lado { grid-column: 1; grid-row: auto; }
