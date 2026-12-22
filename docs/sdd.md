@@ -131,8 +131,8 @@ Schema Zod da coleção `projetos`. Campos que carregam regra, não só dado:
   intervalo ("2024–25") e o `lastmod` do sitemap precisa de timestamp. Ambos vêm da
   data real dos repositórios do projeto, pela API do GitHub, e nunca de estimativa;
   projetos com mais de um repositório usam o intervalo que cobre todos.
-  `atualizadoEm` segue o último push, qualquer que seja; `periodo` é o tempo de trabalho no
-  projeto, e um commit só de licença ou de README não o estende.
+  `atualizadoEm` é a data do último commit na `main`, qualquer que seja; `periodo` é o tempo
+  de trabalho no projeto, e um commit só de licença ou de README não o estende.
 
 ### Componentes e contratos de props
 
