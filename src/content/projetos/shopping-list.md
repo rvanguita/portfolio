@@ -3,7 +3,7 @@ title: Shopping List Intelligence
 order: 5
 category: Engenharia de Dados · OCR
 periodo: "2026"
-atualizadoEm: "2026-09-30"
+atualizadoEm: "2026-12-15"
 kind: full
 metricKind: arquitetura
 summary: >-

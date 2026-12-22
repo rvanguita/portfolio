@@ -84,5 +84,6 @@ GitHub Actions roda os testes das três partes a cada PR.
 
 O modelo de campeonato usa um Random Forest calibrado, com backtest de origem móvel
 (cada temporada avaliada só com as anteriores), mas segue **experimental**: o
-código só o promove quando ele acerta mais campeões do que uma regra simples
-baseada nos pontos recentes. Até lá, esta página não cita número dele.
+código só o marca como validado quando ele acerta mais campeões do que uma regra
+simples baseada nos pontos recentes. A API serve a última versão registrada em
+qualquer caso, com esse status à vista. Até lá, esta página não cita número dele.

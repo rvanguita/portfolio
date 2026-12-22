@@ -3,7 +3,7 @@ title: Sentiment Identification NLP
 order: 9
 category: NLP · Classificação
 periodo: "2025"
-atualizadoEm: "2025-04-23"
+atualizadoEm: "2026-12-15"
 kind: full
 metricKind: medida
 summary: >-
@@ -60,14 +60,16 @@ A parte interessante é o que a fase 2 obrigou a olhar: **calibração de probab
 vez de esconder o desempenho ruim na mais rara, e a matriz de confusão especificamente
 entre neutro e as outras duas.
 
-No fim, uma função usa o modelo binário: recebe uma frase e devolve o rótulo **junto com o
+No fim, uma função usa o modelo binário: recebe uma frase e mostra o rótulo **junto com o
 grau de confiança**, em vez de só o rótulo. É o que permite a quem consome decidir quando
 não confiar.
 
 ## Resultado
 
 No recorte binário, em validação cruzada estratificada: **F1 macro de 0,885** e **ROC AUC
-de 0,948**.
+de 0,948**. Duas ressalvas: os hiperparâmetros foram escolhidos nas mesmas dobras, então o
+resultado pode ser um pouco otimista; e a célula que mede esse recorte está desativada no
+notebook, por isso os números vêm da tabela do README.
 
 No multiclasse, o F1 macro cai para **0,621**. Essa queda é o resultado do experimento, não
 um efeito colateral dele — acrescentar uma classe sub-representada custa caro, e o número

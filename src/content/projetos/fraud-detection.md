@@ -3,7 +3,7 @@ title: Credit Card Fraud Detection
 order: 8
 category: Detecção de Fraude
 periodo: "2025"
-atualizadoEm: "2025-05-08"
+atualizadoEm: "2026-12-15"
 kind: full
 metricKind: desenvolvimento
 summary: >-
@@ -50,10 +50,10 @@ no teste ao mesmo tempo.
 
 ## Método
 
-Dois caminhos de modelo, deliberadamente diferentes. O primeiro é **XGBoost** com
-**SMOTE** dentro do pipeline, para que a amostra sintética nasça só na partição de treino
-de cada dobra e não vaze para a validação, e com hiperparâmetros buscados por **Optuna**
-em validação estratificada. O segundo é uma rede **LSTM** com **focal loss**, que ataca o
+Dois caminhos de modelo, deliberadamente diferentes. O primeiro é **XGBoost**, com
+hiperparâmetros buscados por **Optuna** em validação estratificada. Na busca, o **SMOTE**
+fica dentro do pipeline, para que a amostra sintética nasça só na partição de treino de
+cada dobra e não vaze para a validação. O segundo é uma rede **LSTM** com **focal loss**, que ataca o
 mesmo problema pelo lado da função de custo: dá peso ao caso raro em vez de reequilibrar a
 amostra.
 
@@ -66,8 +66,9 @@ hiperparâmetros, a avaliação e os gráficos —, não espalhado pelo notebook
 
 ## Resultado
 
-**Em desenvolvimento.** O código dos dois caminhos está escrito, mas a avaliação do
-XGBoost está desativada no notebook e a LSTM só passou por um treino curto, de uma época.
+**Em desenvolvimento.** O código dos dois caminhos está escrito, mas no notebook a busca
+do Optuna e a avaliação do XGBoost estão desativadas, e o pipeline final ainda não usa o
+SMOTE nem os parâmetros da busca. A LSTM só passou por um treino curto, de uma época.
 **Não há resultado consolidado** para publicar.
 
 Não vou anunciar número aqui antes de ter a métrica certa medida do jeito certo — que é

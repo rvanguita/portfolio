@@ -62,9 +62,9 @@ escolha.
 
 No conjunto de teste, o CatBoost atinge **ROC AUC de 0,875**, acurácia de 0,87 e
 Coeficiente de Matthews de 0,55. Dos 393 clientes que saíram, ele encontra
-**198**, e três em cada quatro alertas estão certos. A análise **SHAP** aponta
-idade — em faixas mais avançadas — e ter exatamente dois produtos contratados
-como os fatores de maior impacto.
+**198**, e três em cada quatro alertas estão certos. Na análise **SHAP**, os
+fatores de maior peso são ter exatamente dois produtos e ser cliente ativo, que
+reduzem o risco, e a idade, que o aumenta.
 
 Vale a ressalva: os hiperparâmetros vieram de uma busca anterior que usou as 10
 mil linhas, então o teste ainda pode ser um pouco otimista. Uma versão antiga

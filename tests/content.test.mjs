@@ -20,6 +20,9 @@ const projectFiles = globSync("src/content/projetos/*.md", { cwd: ROOT }).map(
   (rel) => [rel, readFileSync(join(ROOT, rel), "utf8")],
 );
 
+/** O texto do estudo de caso, sem o frontmatter. */
+const corpo = (md) => md.slice(md.indexOf("\n---", 3) + 4);
+
 /** Sinônimos de busca aceitos no schema: o site mostra o equivalente, não o termo. */
 const SEARCH_SYNONYMS = new Set(["Data Engineering", "Apache Spark"]);
 
@@ -111,13 +114,13 @@ test("nenhum diagrama mostra camada que o projeto não descreve", () => {
     const layers = [...arch[0].matchAll(/^\s*-?\s*layer:\s*(\w+)/gm)].map(
       (m) => m[1],
     );
-    // Só o corpo. O frontmatter contém a própria declaração `layer: raw`, e
-    // procurar nele fazia o teste passar com qualquer camada inventada.
-    const corpo = md.slice(md.indexOf("\n---", 3) + 4);
+    // O frontmatter contém a própria declaração `layer: raw`, e procurar nele
+    // fazia o teste passar com qualquer camada inventada.
+    const texto = corpo(md);
     for (const layer of layers) {
       if (layer === "source") continue; // "source" é a origem, não uma camada nomeada no texto
       assert.match(
-        corpo,
+        texto,
         new RegExp(`\\b${layer}\\b`, "i"),
         `${rel}: o diagrama declara a camada "${layer}", que o texto do projeto não menciona`,
       );
@@ -157,7 +160,13 @@ test("a experiência do PDF é a da trajetória", () => {
   const trajetoria = read("src/data/timeline.ts").replaceAll("–", "-");
   const dossie = JSON.parse(read("scripts/dossier-content.json"));
   assert.ok(dossie.experience.length > 0, "o PDF ficou sem experiência");
-  for (const [anos, cargo] of [...dossie.experience, ...dossie.trajectory]) {
+  const noPdf = [...dossie.experience, ...dossie.trajectory];
+  assert.equal(
+    noPdf.length,
+    [...trajetoria.matchAll(/^\s*years: "/gm)].length,
+    "o PDF e a trajetória têm quantidades diferentes de entradas",
+  );
+  for (const [anos, cargo] of noPdf) {
     const inicio = cargo.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     assert.match(
       trajetoria,
@@ -214,9 +223,10 @@ test("as ressalvas de honestidade continuam literais", () => {
   for (const [file, pattern, why] of cases) {
     const entry = projectFiles.find(([rel]) => rel.endsWith(file));
     assert.ok(entry, `${file} não encontrado`);
-    // O Markdown quebra linha no meio das frases: normalizar antes de casar,
+    // Só o corpo: a palavra também está no frontmatter, e a ressalva apagada do
+    // texto passava. O Markdown quebra linha no meio das frases: normalizar antes,
     // senão uma ressalva partida em duas linhas escapa do teste.
-    assert.match(entry[1].replace(/\s+/g, " "), pattern, why);
+    assert.match(corpo(entry[1]).replace(/\s+/g, " "), pattern, why);
   }
 });
 

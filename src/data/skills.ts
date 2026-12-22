@@ -102,12 +102,7 @@ export const skills: SkillGroup[] = [
       },
       {
         name: "Regressão & Classificação",
-        projectIds: [
-          "bank-churn",
-          "personal-expenses",
-          "wind-farm",
-          "sentiment-nlp",
-        ],
+        projectIds: ["bank-churn", "wind-farm", "sentiment-nlp"],
       },
       { name: "Feature Engineering", projectIds: ["bank-churn"] },
     ],
