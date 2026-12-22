@@ -19,6 +19,10 @@ metric:
   sub: acurácia 0,87 · MCC 0,55
   condicao: conjunto de teste
 stack: Python · CatBoost · LightGBM · XGBoost · SHAP · MLflow · Docker
+ficha:
+  contexto: Estudo individual sobre base pública
+  dados: "10 mil clientes de um banco europeu, do Kaggle"
+  entrega: Três modelos comparados e leitura de cada risco por SHAP
 repos:
   - label: Script que produz a métrica
     url: https://github.com/rvanguita/bank-customer-churn/blob/2940aeccac246fb12ed4a212f0a05fb05a1cb032/scripts/evaluate.py

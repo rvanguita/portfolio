@@ -1,0 +1,156 @@
+---
+// A evidência de uma seção do estudo de caso, em três formas:
+//
+//   barras   uma medida só, comparada; a barra mora na célula do valor
+//   tabela   inventário, sem grandeza que valha comparar em barra
+//   tela     captura do próprio projeto
+//
+// `barras` é uma tabela de verdade. O valor está sempre escrito, então a barra
+// reforça o número e nunca o carrega sozinha: leitor de tela, impressão e alto
+// contraste recebem o mesmo dado, e uma dica ao passar o mouse não faria falta.
+//
+// Toda figura diz a condição da medida e leva à fonte num commit fixo, para o
+// número continuar conferível mesmo que o repositório mude depois.
+import type { CollectionEntry } from "astro:content";
+import { formata } from "@lib/estudo";
+
+interface Props {
+  figura: CollectionEntry<"projetos">["data"]["figuras"][number];
+  class?: string;
+}
+const { figura, class: cls } = Astro.props;
+
+const barras = figura.forma === "barras" ? figura : undefined;
+const maximo = barras
+  ? (barras.maximo ?? Math.max(...barras.series.map((serie) => serie.valor)))
+  : 1;
+const parte = (valor: number) => `${((100 * valor) / maximo).toFixed(2)}%`;
+
+// Um <tbody> por grupo, na ordem em que os grupos aparecem. Sem grupo, um só.
+const grupos = barras ? [...new Set(barras.series.map((s) => s.grupo))] : [];
+---
+
+<figure class:list={["fig", cls]}>
+  <figcaption>
+    <span class="fig-titulo">{figura.titulo}</span>
+    <span class="fig-leitura">{figura.leitura}</span>
+  </figcaption>
+
+  {
+    barras && (
+      <table
+        class:list={{
+          "fig-tabela--destaque": barras.series.some((s) => s.destaque),
+        }}
+      >
+        <thead>
+          <tr>
+            {barras.colunas.map((coluna) => (
+              <th scope="col">{coluna}</th>
+            ))}
+          </tr>
+        </thead>
+        {grupos.map((grupo) => (
+          <tbody>
+            {grupo && (
+              <tr>
+                <th class="fig-grupo" scope="rowgroup" colspan="2">
+                  {grupo}
+                </th>
+              </tr>
+            )}
+            {barras.series
+              .filter((serie) => serie.grupo === grupo)
+              .map((serie) => (
+                <tr class:list={{ "fig-escolha": serie.destaque }}>
+                  <th scope="row">{serie.rotulo}</th>
+                  <td>
+                    <span class="fig-medida">
+                      <span class="fig-valor">
+                        {formata(serie.valor, barras.casas, barras.unidade)}
+                      </span>
+                      <span
+                        class="fig-trilho"
+                        style={
+                          barras.marca && `--m:${parte(barras.marca.valor)}`
+                        }
+                      >
+                        <span
+                          class="fig-barra"
+                          style={[
+                            `--p:${parte(serie.valor)}`,
+                            serie.camada &&
+                              `--cor:var(--layer-${serie.camada})`,
+                          ]
+                            .filter(Boolean)
+                            .join(";")}
+                        />
+                      </span>
+                    </span>
+                  </td>
+                </tr>
+              ))}
+          </tbody>
+        ))}
+      </table>
+    )
+  }
+
+  {
+    figura.forma === "tabela" && (
+      <table class="fig-tabela--dados">
+        <thead>
+          <tr>
+            {figura.colunas.map((coluna) => (
+              <th scope="col">{coluna}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {figura.linhas.map(({ celulas: [primeira, ...demais], destaque }) => (
+            <tr class:list={{ "fig-escolha": destaque }}>
+              <th scope="row">{primeira}</th>
+              {demais.map((celula) => (
+                <td>{celula}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    )
+  }
+
+  {
+    figura.forma === "tela" && (
+      <a class="fig-tela" href={figura.imagem.src}>
+        <img
+          src={figura.imagem.src}
+          width={figura.imagem.width}
+          height={figura.imagem.height}
+          alt={figura.alt}
+          loading="lazy"
+          decoding="async"
+        />
+      </a>
+    )
+  }
+
+  <p class="fig-condicao">
+    {figura.condicao}
+    {
+      barras?.marca &&
+        `A linha tracejada marca ${barras.marca.rotulo} (${formata(barras.marca.valor, 1, barras.unidade)}).`
+    }
+  </p>
+  <ul class="fig-fontes">
+    {
+      figura.fontes.map((fonte) => (
+        <li>
+          <a href={fonte.url} target="_blank" rel="noopener noreferrer">
+            {fonte.label} <span aria-hidden="true">↗</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</figure>

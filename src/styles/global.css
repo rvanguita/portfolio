@@ -253,26 +253,62 @@ pre { overflow-x: auto; }
 .count { color: var(--ink-soft); font-size: var(--fs-sm); }
 .module-intro { margin-top: var(--s-4); margin-bottom: var(--s-7); max-width: var(--measure); font-size: var(--fs-md); color: var(--ink-soft); }
 .stack-back { margin-top: var(--s-6); }
-.doc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 17rem); gap: var(--s-7); margin-top: var(--s-4); }
-.doc > * { min-width: 0; grid-column: 1; }
-.doc-head { grid-column: 1 / -1; padding-bottom: var(--s-6); border-bottom: 1px solid var(--rule); }
+/* Estudo de caso em duas colunas: à esquerda o texto, na medida de leitura; à
+   direita o que o prova. O resultado divide a primeira tela com o título, a
+   ficha fica ao lado do problema e cada figura ao lado da sua seção. No
+   celular tudo empilha na ordem do HTML, com o resultado logo abaixo do título. */
+.doc { margin-top: var(--s-4); }
+.doc-head, .doc-corpo { display: grid; grid-template-columns: minmax(0, var(--measure)) minmax(0, 1fr); column-gap: 4rem; }
+.doc-head { padding-bottom: var(--s-6); border-bottom: 1px solid var(--rule); }
+.doc-head > * { grid-column: 1; min-width: 0; }
 .doc-cat { color: var(--accent); font-size: var(--fs-sm); }
-.doc-head h1 { margin-top: var(--s-3); font-size: clamp(2rem, 4vw, 3.25rem); max-width: 26ch; }
-.doc .lead { margin-top: var(--s-5); max-width: var(--measure); font-size: var(--fs-md); color: var(--ink-soft); }
+.doc-head h1 { margin-top: var(--s-3); font-size: clamp(2rem, 3.4vw, 2.75rem); }
+.doc-head > .metric { grid-column: 2; grid-row: 2 / span 2; align-self: start; margin-top: var(--s-3); }
+.doc-head > .metric--medida .metric-value { font-size: 3rem; line-height: 1.1; }
+.doc .lead { margin-top: var(--s-5); font-size: var(--fs-md); color: var(--ink-soft); }
 .doc-actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-5); }
-.doc-rail { grid-column: 2; grid-row: 2; display: grid; align-self: start; gap: var(--s-5); padding: var(--s-5); border: 1px solid var(--rule); border-radius: var(--radius); background: var(--well); }
-.doc-rail h2 { font-family: var(--font-sans); font-size: var(--fs-sm); letter-spacing: 0; font-weight: 500; margin-bottom: var(--s-3); }
-.doc-rail .metric { padding-block: .25rem; }
-.doc-body { max-width: var(--measure); }
-.doc-body h2 { margin-top: var(--s-6); margin-bottom: var(--s-3); font-size: var(--fs-xl); }
-.doc-body > :first-child { margin-top: 0; }
+.doc-head > .doc-actions { grid-column: 1 / -1; }
+.doc-figure { margin-top: var(--s-6); }
+.doc-corpo { row-gap: var(--s-6); align-items: start; margin-top: var(--s-6); }
+.doc-corpo > * { grid-column: 1; min-width: 0; }
+.doc-corpo > .ficha { grid-column: 2; grid-row: 1; }
+.doc-corpo > .doc-lado { grid-column: 2; display: grid; gap: var(--s-5); }
+.doc-corpo > .doc-larga { grid-column: 1 / -1; }
+.doc-body h2 { margin-bottom: var(--s-3); font-size: var(--fs-xl); }
 .doc-body p + p { margin-top: var(--s-4); }
 .doc-body ul, .doc-body ol { margin-top: var(--s-4); padding-left: var(--s-5); list-style: disc; }
 .doc-body li + li { margin-top: var(--s-2); }
-.doc-figure { grid-column: 1 / -1; }
-/* Com diagrama, ele ocupa a segunda linha logo abaixo do cabeçalho, e o trilho
-   desce junto com o texto para a terceira. */
-.doc:has(> .doc-figure) .doc-rail { grid-row: 3; }
+.ficha dl { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: .6rem var(--s-4); padding-top: .35rem; }
+.ficha dt { font-weight: 500; }
+.ficha dd { color: var(--ink-soft); }
+
+/* Figuras do estudo de caso. A barra mora dentro da célula do valor, que está
+   sempre escrito: a cor e o comprimento só reforçam um número que já se lê. */
+.fig { min-width: 0; padding: var(--s-5); border: 1px solid var(--rule); border-radius: var(--radius-sm); background: var(--well); }
+.fig-titulo { display: block; font-family: var(--font-display); font-size: var(--fs-md); font-weight: 600; line-height: 1.3; letter-spacing: -.02em; text-wrap: balance; }
+.fig-leitura { display: block; margin-top: .4rem; color: var(--ink-soft); }
+.fig table { width: 100%; margin-top: var(--s-4); border-collapse: collapse; }
+.fig th, .fig td { padding: .5rem 1rem .5rem 0; font-weight: 400; text-align: left; vertical-align: top; }
+.fig th:last-child, .fig td:last-child { padding-right: 0; }
+.fig thead th { padding-block: 0 .4rem; font-size: var(--fs-sm); color: var(--ink-soft); }
+.fig tbody tr { border-top: 1px solid var(--rule); }
+.fig tbody th { width: 42%; }
+.fig tbody .fig-grupo { padding-top: .8rem; font-weight: 500; }
+.fig-medida { display: grid; grid-template-columns: 4rem minmax(0, 1fr); align-items: center; gap: .75rem; }
+.fig-valor, .fig-tabela--dados td, .fig-tabela--dados tbody th { font-variant-numeric: tabular-nums; }
+.fig-valor { white-space: nowrap; }
+.fig-trilho { position: relative; height: .75rem; border-left: 1px solid var(--rule-strong); }
+.fig-trilho[style]::after { content: ""; position: absolute; left: var(--m); top: -.3rem; bottom: -.3rem; border-left: 1px dashed var(--ink-soft); }
+.fig-barra { display: block; width: max(2px, var(--p)); height: 100%; border-radius: 0 4px 4px 0; background: var(--cor, var(--accent-bright)); }
+.fig-tabela--destaque tr:not(.fig-escolha) .fig-barra { background: var(--rule-strong); }
+.fig-escolha > * , .fig-escolha .fig-valor { font-weight: 500; }
+.fig-tabela--dados tbody th { width: auto; }
+.fig-tela { display: block; margin-top: var(--s-4); border: 1px solid var(--rule); border-radius: .4rem; overflow: hidden; }
+.fig-tela img { width: 100%; height: auto; }
+.fig-condicao { margin-top: var(--s-4); font-size: var(--fs-sm); color: var(--ink-soft); }
+.fig-fontes { display: flex; flex-wrap: wrap; gap: 0 var(--s-5); }
+.fig-fontes a { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; font-size: var(--fs-sm); text-decoration: none; }
+.fig-fontes a:hover { text-decoration: underline; }
 .spec { display: grid; grid-template-columns: minmax(0, 6rem) minmax(0, 1fr); gap: var(--s-5); align-content: start; }
 .spec dt { font-weight: 500; color: var(--ink); }
 .spec dd { margin: 0; color: var(--ink-soft); }
@@ -338,7 +374,7 @@ pre { overflow-x: auto; }
   .channels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero { gap: var(--s-6); }
   .hero h1 { font-size: clamp(2.8rem, 5.7vw, 4.5rem); }
-  .doc { grid-template-columns: minmax(0, 1fr) minmax(0, 15rem); gap: var(--s-6); }
+  .doc-head, .doc-corpo { grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); column-gap: var(--s-6); }
   .section--split { grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); gap: var(--s-6); }
 }
 @media (max-width: 54rem) {
@@ -350,9 +386,9 @@ pre { overflow-x: auto; }
   .hero h1 { font-size: var(--fs-hero); max-width: 16ch; }
   .hero .lead { max-width: 52ch; }
   .spotlight { max-width: 38rem; width: 100%; }
-  .section--split, .doc { grid-template-columns: minmax(0, 1fr); }
+  .section--split, .doc-head, .doc-corpo { grid-template-columns: minmax(0, 1fr); }
   .section--split .section-head { position: static; }
-  .doc-rail, .doc:has(> .doc-figure) .doc-rail { grid-column: 1; grid-row: auto; }
+  .doc-head > .metric, .doc-corpo > .ficha, .doc-corpo > .doc-lado { grid-column: 1; grid-row: auto; }
   .legend { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .skill { grid-template-columns: minmax(0, 1fr); gap: var(--s-3); }
   .background { grid-template-columns: minmax(0, 1fr); }
@@ -382,6 +418,12 @@ pre { overflow-x: auto; }
 @media (prefers-reduced-motion: no-preference) {
   a, .theme-toggle-btn, .project-card { transition: border-color .16s ease, box-shadow .16s ease; }
 }
+/* Alto contraste: o navegador troca todo fundo pela cor do sistema e as barras
+   sumiriam. As duas cores de sistema mantêm a escolhida distinta das outras. */
+@media (forced-colors: active) {
+  .fig-barra { background: CanvasText !important; }
+  .fig-escolha .fig-barra { background: Highlight !important; }
+}
 @media print {
   :root, :root:has(#theme-toggle:checked) {
     --paper: #fff; --well: #fff; --ink: #000; --ink-soft: #444;
@@ -393,12 +435,12 @@ pre { overflow-x: auto; }
   }
   .strip, .skip-link, .hero-contact, .contact-actions, .doc-nav, .foot-links { display: none !important; }
   .page, .hero, .foot-inner { padding: 1rem 0; max-width: none; }
-  .hero, .channels, .skills--compact, .background, .doc, .section--split, .certs-group > ul { display: block; }
+  .hero, .channels, .skills--compact, .background, .doc-head, .doc-corpo, .section--split, .certs-group > ul { display: block; }
   .hero h1 { font-size: 3rem; }
   .spotlight { margin-top: 2rem; }
   .section, .contact { padding-top: 2rem; margin-top: 1rem; }
   .section--split .section-head { position: static; }
-  .project-card, .skill, .tl-row, .doc-rail, .pipeline { break-inside: avoid; margin-bottom: 1.5rem; }
+  .project-card, .skill, .tl-row, .ficha, .fig, .pipeline { break-inside: avoid; margin-bottom: 1.5rem; }
   /* O grupo de certificados é mais alto que uma folha: inteiro, ele pulava
      para a página seguinte, deixava a primeira só com o título e quebrava
      do mesmo jeito. Ele quebra entre itens, nunca no meio de um. */
@@ -406,7 +448,9 @@ pre { overflow-x: auto; }
   .certs-group li { break-inside: avoid; }
   /* Título nunca fica sozinho no pé da página, longe do texto que abre. */
   h2, h3 { break-after: avoid; }
-  .doc-rail { margin-top: 1.5rem; }
+  .doc-body { margin-bottom: 1.5rem; }
+  /* A barra é dado: sem isto o navegador economiza tinta e imprime a coluna vazia. */
+  .fig-barra { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .background-certs { border: 0; padding: 1rem 0 0; }
   .foot { margin-top: 1rem; }
 }

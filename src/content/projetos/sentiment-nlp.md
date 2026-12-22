@@ -15,6 +15,29 @@ metric:
   sub: ROC AUC 0,948 · com a classe neutra, F1 0,621
   condicao: validação cruzada
 stack: Python · NLTK/RSLP · TF-IDF · XGBoost · Optuna
+ficha:
+  contexto: Estudo individual sobre base pública
+  dados: "36.159 avaliações de e-commerce em português, da Olist"
+  entrega: Experimento com e sem a classe neutra, e função que devolve rótulo e confiança
+figuras:
+  - forma: barras
+    secao: Resultado
+    titulo: O modelo quase nunca reconhece o neutro
+    leitura: >-
+      De cada 100 avaliações neutras, ele acerta 9. As outras se dividem quase ao meio:
+      47 viram negativas e 44, positivas.
+    condicao: Modelo de três classes, em validação cruzada com 36.159 avaliações.
+    colunas: [Classe real, Acerto na classe]
+    casas: 1
+    unidade: "%"
+    maximo: 100
+    series:
+      - { rotulo: Positivo, valor: 93.05 }
+      - { rotulo: Negativo, valor: 86.48 }
+      - { rotulo: Neutro, valor: 9.05, destaque: true }
+    fontes:
+      - label: Matriz de confusão no notebook
+        url: https://github.com/rvanguita/sentiment-identification-nlp/blob/bcdcd5e7dc1edf35c9d9c74a680dc7096e8b61cc/main.ipynb
 repos:
   - label: Resultados no README
     url: https://github.com/rvanguita/sentiment-identification-nlp#model-training-and-evaluation

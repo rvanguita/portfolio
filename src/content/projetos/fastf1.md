@@ -43,6 +43,26 @@ architecture:
     - role: Painel
       tech: Streamlit
 stack: FastF1 · Delta Lake · PySpark · Apache Airflow · Scikit-Learn · MLflow · FastAPI · Streamlit · Docker · AWS S3 (opcional)
+ficha:
+  contexto: Projeto individual de plataforma de dados
+  dados: "Resultados de corridas e sprints da Fórmula 1, pela biblioteca FastF1"
+  entrega: DAG semanal, API, painel de seis telas e testes a cada PR
+figuras:
+  - forma: tela
+    secao: Resultado
+    titulo: Uma temporada inteira no painel Paddock
+    leitura: >-
+      Cada linha é um piloto e cada coluna, uma corrida de 2024. O painel lê esse
+      mapa direto da camada Silver.
+    condicao: Captura da aba Corridas, com dados até 06/12/2026.
+    imagem: ../../assets/fastf1-paddock.webp
+    alt: >-
+      Aba Corridas do painel Paddock, na temporada de 2024: mapa com a posição de
+      chegada de 24 pilotos em 24 corridas, colorido por vitória, pódio, zona de
+      pontos e abandono.
+    fontes:
+      - label: Telas do painel no repositório
+        url: https://github.com/rvanguita/lake-fastf1/tree/cb615287751ab0f9e7a05e49f795766e75c81dc2/img
 repos:
   - label: Código no GitHub
     url: https://github.com/rvanguita/lake-fastf1

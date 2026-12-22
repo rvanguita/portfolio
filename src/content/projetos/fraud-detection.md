@@ -14,6 +14,10 @@ metric:
   value: "0,17%"
   sub: 284.807 registros · em desenvolvimento
 stack: Python · XGBoost · Optuna · SMOTE · TensorFlow (LSTM)
+ficha:
+  contexto: Estudo individual, em desenvolvimento
+  dados: "284.807 transações reais de cartão, do Kaggle; 0,17% são fraude"
+  entrega: Código dos dois caminhos de modelo; resultado ainda não medido
 repos:
   - label: Código no GitHub
     url: https://github.com/rvanguita/fraud-detection

@@ -20,6 +20,10 @@ metric:
   sub: RMSE 11,6% · MAE 8,3% da potência nominal
   condicao: validação temporal
 stack: Python · XGBoost · SHAP · Pandas · Matplotlib
+ficha:
+  contexto: Estudo individual sobre base pública
+  dados: "Duas turbinas onshore, com leituras a cada 10 minutos, do Zenodo"
+  entrega: Modelo, esquemas de validação comparados e leitura por SHAP
 repos:
   - label: Script que produz a métrica
     url: https://github.com/rvanguita/wind-farm/blob/f6b7e9a54dd5a640f528ed579026fb07b6112830/scripts/evaluate.py

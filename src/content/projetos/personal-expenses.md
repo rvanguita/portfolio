@@ -37,6 +37,10 @@ architecture:
     - role: App
       tech: Streamlit
 stack: Python · Streamlit · MySQL · Google Gemini · Plotly · Docker · pytest
+ficha:
+  contexto: Projeto individual, para uso próprio
+  dados: "Faturas próprias; nenhum valor é publicado"
+  entrega: App Streamlit, painel Dash e testes que rodam sem banco
 repos:
   - label: Código no GitHub
     url: https://github.com/rvanguita/personal-expenses

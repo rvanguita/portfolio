@@ -1,13 +1,15 @@
 ---
-import { getCollection, render } from "astro:content";
+import { getCollection } from "astro:content";
 import type { GetStaticPaths } from "astro";
 import Layout from "@components/layout/Layout.astro";
 import Trilha from "@components/layout/Trilha.astro";
 import Readout from "@components/panels/Readout.astro";
+import Figura from "@components/viz/Figura.astro";
 import Pipeline from "@components/viz/Pipeline.astro";
 import { url, absoluteUrl } from "@lib/url";
 import { tecnologiasDe, paginasDeTecnologia } from "@lib/stack";
 import { METRIC_TAG } from "@lib/metric";
+import { secoesDe } from "@lib/estudo";
 import { profile } from "@data/profile";
 
 export const getStaticPaths = (async () => {
@@ -27,7 +29,18 @@ export const getStaticPaths = (async () => {
 
 const { entry, prev, next, comPagina } = Astro.props;
 const { data } = entry;
-const { Content } = await render(entry);
+
+// O texto sai partido em seções para que cada figura fique ao lado da que ela
+// prova. Uma figura presa a uma seção que o texto não tem sumiria da página em
+// silêncio, então ela derruba o build.
+const secoes = secoesDe(entry.rendered?.html ?? "");
+for (const { secao, titulo } of data.figuras) {
+  if (!secoes.some((s) => s.titulo === secao)) {
+    throw new Error(
+      `${entry.id}: a figura "${titulo}" pede a seção "${secao}", que o texto não tem.`,
+    );
+  }
+}
 
 const trilha = [
   { rotulo: "Início", href: url("/") },
@@ -95,9 +108,20 @@ const breadcrumb = {
   <div class="page">
     <Trilha itens={trilha} />
     <article class="doc">
+      {
+        /* O resultado vem logo depois do título, no HTML e na tela: em 360 px ele
+           cabe na primeira dobra, e no desktop divide o cabeçalho com o texto. */
+      }
       <header class="doc-head">
         <p class="doc-cat">{data.category} · {data.periodo}</p>
         <h1>{data.title}</h1>
+        <Readout
+          kind={data.metricKind}
+          label={data.metric.label}
+          value={data.metric.value}
+          sub={data.metric.sub}
+          condicao={data.metric.condicao}
+        />
         {
           data.leadHtml ? (
             <p class="lead" set:html={data.leadHtml} />
@@ -122,9 +146,8 @@ const breadcrumb = {
       </header>
 
       {
-        /* O diagrama sai do frontmatter do próprio projeto: cinco dos dez
-           têm arquitetura em camadas de verdade e passam a mostrá-la, em vez
-           de descrever Raw/Bronze/Silver só em prosa. Vem logo depois do
+        /* O diagrama sai do frontmatter do próprio projeto: só os que têm
+           arquitetura em camadas de verdade o mostram. Vem logo depois do
            cabeçalho: é o resumo visual do projeto, e quem passa o olho vê a
            arquitetura antes do texto, não no fim dele. */
         data.architecture && (
@@ -137,70 +160,76 @@ const breadcrumb = {
         )
       }
 
-      {
-        data.kind === "full" ? (
-          <div class="doc-body">
-            <Content />
-          </div>
-        ) : (
-          <dl class="spec">
-            <>
+      <div class="doc-corpo">
+        <aside class="ficha" aria-label="Ficha técnica">
+          <dl>
+            <dt>Contexto</dt>
+            <dd>{data.ficha.contexto}</dd>
+            <dt>Dados</dt>
+            <dd>{data.ficha.dados}</dd>
+            <dt>Entrega</dt>
+            <dd>{data.ficha.entrega}</dd>
+            <dt>Tecnologias</dt>
+            <dd>
+              <ul class="tech-tags">
+                {
+                  tecnologiasDe(data.stack).map((tech) =>
+                    comPagina[tech] ? (
+                      <li>
+                        <a
+                          class="tech-link"
+                          href={url(`/projetos/stack/${comPagina[tech]}/`)}
+                        >
+                          {tech}
+                        </a>
+                      </li>
+                    ) : (
+                      <li>{tech}</li>
+                    ),
+                  )
+                }
+              </ul>
+            </dd>
+          </dl>
+        </aside>
+
+        {
+          data.kind === "full" ? (
+            secoes.map(({ titulo, html }) => {
+              const figuras = data.figuras.filter((f) => f.secao === titulo);
+              // Uma tela não se lê em meia largura: ela cruza as duas colunas.
+              const telas = figuras.filter((f) => f.forma === "tela");
+              const doLado = figuras.filter((f) => f.forma !== "tela");
+              return (
+                <>
+                  <section class="doc-body" set:html={html} />
+                  {doLado.length > 0 && (
+                    <div class="doc-lado">
+                      {doLado.map((figura) => (
+                        <Figura figura={figura} />
+                      ))}
+                    </div>
+                  )}
+                  {telas.map((figura) => (
+                    <Figura figura={figura} class="doc-larga" />
+                  ))}
+                </>
+              );
+            })
+          ) : (
+            <dl class="spec">
               <dt>Problema</dt>
               <dd>{data.spec?.problema}</dd>
-            </>
-            <>
               <dt>Dados</dt>
               <dd>{data.spec?.dados}</dd>
-            </>
-            <>
               <dt>Método</dt>
               <dd>{data.spec?.metodo}</dd>
-            </>
-            <>
               <dt>Resultado</dt>
               <dd set:html={data.spec?.resultado} />
-            </>
-          </dl>
-        )
-      }
-
-      {
-        /* Trilho lateral: a aferição e as tecnologias ficam conferíveis sem
-          precisar descer a prosa inteira. */
-      }
-      <aside class="doc-rail" aria-label="Ficha técnica">
-        <div class="doc-rail-block">
-          <h2>Resultado e contexto</h2>
-          <Readout
-            kind={data.metricKind}
-            label={data.metric.label}
-            value={data.metric.value}
-            sub={data.metric.sub}
-            condicao={data.metric.condicao}
-          />
-        </div>
-        <div class="doc-rail-block">
-          <h2>Tecnologias</h2>
-          <ul class="tech-tags">
-            {
-              tecnologiasDe(data.stack).map((tech) =>
-                comPagina[tech] ? (
-                  <li>
-                    <a
-                      class="tech-link"
-                      href={url(`/projetos/stack/${comPagina[tech]}/`)}
-                    >
-                      {tech}
-                    </a>
-                  </li>
-                ) : (
-                  <li>{tech}</li>
-                ),
-              )
-            }
-          </ul>
-        </div>
-      </aside>
+            </dl>
+          )
+        }
+      </div>
     </article>
 
     <nav class="doc-nav" aria-label="Outros projetos">

@@ -48,6 +48,27 @@ architecture:
     - role: Painel
       tech: Streamlit
 stack: Python · Apache Airflow · MySQL · SQLAlchemy · Streamlit · fastembed · Docker · Scikit-Learn · NumPy · Statsmodels · pytest · uv
+ficha:
+  contexto: Revisão sistemática na área da minha pesquisa de doutorado
+  dados: "Exports da IEEE Xplore e da ScienceDirect, com citações da OpenAlex"
+  entrega: Corpus versionado, 7 DAGs e painel de 10 páginas
+figuras:
+  - forma: barras
+    secao: Dados
+    titulo: A Silver fica com um registro por DOI
+    leitura: >-
+      Metade das linhas da Elsevier vinha de buscas que se sobrepõem. A queda mede essa
+      repetição, não artigo descartado: só 48 linhas saíram por falta de DOI.
+    condicao: Contagem da versão ativa do corpus, conferida em 22/09/2026.
+    colunas: [Camada, Registros]
+    series:
+      - { grupo: Elsevier, rotulo: Bronze, valor: 3289, camada: bronze }
+      - { grupo: Elsevier, rotulo: Silver, valor: 1647, camada: silver }
+      - { grupo: IEEE, rotulo: Bronze, valor: 1588, camada: bronze }
+      - { grupo: IEEE, rotulo: Silver, valor: 1468, camada: silver }
+    fontes:
+      - label: Reconciliação do corpus
+        url: https://github.com/rvanguita/lake-research-map/blob/5b1ba4b1f15d572d3475208a1def72426500a9ea/docs/evidence/2026-09-22-spec-reconciliation.md
 repos:
   - label: Código no GitHub
     url: https://github.com/rvanguita/lake-research-map
