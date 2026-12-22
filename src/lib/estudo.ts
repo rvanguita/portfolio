@@ -18,6 +18,11 @@ export function secoesDe(html: string) {
     }));
 }
 
+/** As linhas de uma figura, um bloco por grupo, na ordem em que os grupos aparecem. */
+export const porGrupo = <T extends { grupo?: string }>(linhas: T[]) => [
+  ...Map.groupBy(linhas, ({ grupo }) => grupo),
+];
+
 /** O número como o site escreve: vírgula decimal, ponto de milhar, unidade colada. */
 export const formata = (valor: number, casas = 0, unidade = "") =>
   valor.toLocaleString("pt-BR", {

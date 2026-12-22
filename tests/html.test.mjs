@@ -4,9 +4,9 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
+import { existsSync, globSync } from "node:fs";
 import { join } from "node:path";
-import { DIST, pages } from "./helpers.mjs";
+import { DIST, ROOT, pages, read } from "./helpers.mjs";
 
 const BASE = "/portfolio/";
 
@@ -160,4 +160,81 @@ test("↗ não marca link para página interna", () => {
   }
   // Sem isso, um build sem nenhuma seta passaria em silêncio.
   assert.ok(vistos > 0, "nenhum link com ↗ no build: o teste não olhou nada");
+});
+
+/** As fichas dos projetos: toda página de projeto, menos o índice e as de tecnologia. */
+const fichas = pages().filter(([rel]) =>
+  /^projetos\/(?!stack\/)[^/]+\/index\.html$/.test(rel),
+);
+
+test("o resultado do projeto vem antes do texto, e a ficha técnica está completa", () => {
+  assert.ok(fichas.length > 0, "nenhuma ficha de projeto encontrada no build");
+  for (const [rel, html] of fichas) {
+    const [titulo, resultado, resumo] = [
+      "<h1",
+      'class="metric',
+      'class="lead',
+    ].map((marca) => html.indexOf(marca));
+    assert.ok(
+      0 < titulo && titulo < resultado && resultado < resumo,
+      `${rel}: o resultado precisa ficar entre o título e o resumo`,
+    );
+    const ficha = html.match(/<aside class="ficha.*?<\/aside>/s)?.[0] ?? "";
+    assert.deepEqual(
+      [...ficha.matchAll(/<dt[^>]*>(.*?)<\/dt>/gs)].map((m) => m[1].trim()),
+      ["Contexto", "Dados", "Entrega", "Tecnologias"],
+      `${rel}: ficha técnica incompleta`,
+    );
+  }
+});
+
+test("toda figura traz o dado escrito e a fonte num commit fixo", () => {
+  const figuras = fichas.flatMap(([rel, html]) =>
+    [...html.matchAll(/<figure class="fig[ "].*?<\/figure>/gs)].map((m) => [
+      rel,
+      m[0],
+    ]),
+  );
+  const declaradas = globSync("src/content/projetos/*.md", { cwd: ROOT })
+    .map((rel) => read(rel).match(/^  - forma: /gm)?.length ?? 0)
+    .reduce((soma, n) => soma + n, 0);
+  assert.ok(declaradas > 0, "nenhum projeto declara figura");
+  assert.equal(figuras.length, declaradas, "figura declarada e não publicada");
+
+  for (const [rel, html] of figuras) {
+    assert.match(
+      html,
+      /<tbody>|<img[^>]+alt="[^"]{40,}"/,
+      `${rel}: figura sem tabela e sem descrição`,
+    );
+    const fontes = html.match(/<ul class="fig-fontes">.*?<\/ul>/s)?.[0] ?? "";
+    const links = [...fontes.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+    assert.ok(links.length > 0, `${rel}: figura sem fonte`);
+    for (const link of links) {
+      assert.match(link, /\/(?:blob|tree)\/[0-9a-f]{40}(?:\/|$)/, rel);
+    }
+  }
+});
+
+test("o comprimento da barra é proporcional ao número ao lado", () => {
+  let barras = 0;
+  for (const [rel, html] of fichas) {
+    for (const [tabela] of html.matchAll(/<table.*?<\/table>/gs)) {
+      const razoes = [
+        ...tabela.matchAll(/fig-valor"[^>]*>\s*([\d.,]+).*?--p:([\d.]+)%/gs),
+      ].map(([, escrito, parte]) => {
+        const valor = Number(escrito.replaceAll(".", "").replace(",", "."));
+        return Number(parte) / valor;
+      });
+      barras += razoes.length;
+      for (const razao of razoes) {
+        // O número impresso é arredondado, então a razão varia um pouco.
+        assert.ok(
+          Math.abs(razao / razoes[0] - 1) < 0.01,
+          `${rel}: barra fora de proporção (${razoes.join(", ")})`,
+        );
+      }
+    }
+  }
+  assert.ok(barras > 0, "nenhuma barra encontrada: o teste ficou cego");
 });

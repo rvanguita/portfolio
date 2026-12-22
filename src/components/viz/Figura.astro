@@ -12,7 +12,7 @@
 // Toda figura diz a condição da medida e leva à fonte num commit fixo, para o
 // número continuar conferível mesmo que o repositório mude depois.
 import type { CollectionEntry } from "astro:content";
-import { formata } from "@lib/estudo";
+import { formata, porGrupo } from "@lib/estudo";
 
 interface Props {
   figura: CollectionEntry<"projetos">["data"]["figuras"][number];
@@ -25,9 +25,6 @@ const maximo = barras
   ? (barras.maximo ?? Math.max(...barras.series.map((serie) => serie.valor)))
   : 1;
 const parte = (valor: number) => `${((100 * valor) / maximo).toFixed(2)}%`;
-
-// Um <tbody> por grupo, na ordem em que os grupos aparecem. Sem grupo, um só.
-const grupos = barras ? [...new Set(barras.series.map((s) => s.grupo))] : [];
 ---
 
 <figure class:list={["fig", cls]}>
@@ -50,7 +47,7 @@ const grupos = barras ? [...new Set(barras.series.map((s) => s.grupo))] : [];
             ))}
           </tr>
         </thead>
-        {grupos.map((grupo) => (
+        {porGrupo(barras.series).map(([grupo, series]) => (
           <tbody>
             {grupo && (
               <tr>
@@ -59,37 +56,32 @@ const grupos = barras ? [...new Set(barras.series.map((s) => s.grupo))] : [];
                 </th>
               </tr>
             )}
-            {barras.series
-              .filter((serie) => serie.grupo === grupo)
-              .map((serie) => (
-                <tr class:list={{ "fig-escolha": serie.destaque }}>
-                  <th scope="row">{serie.rotulo}</th>
-                  <td>
-                    <span class="fig-medida">
-                      <span class="fig-valor">
-                        {formata(serie.valor, barras.casas, barras.unidade)}
-                      </span>
-                      <span
-                        class="fig-trilho"
-                        style={
-                          barras.marca && `--m:${parte(barras.marca.valor)}`
-                        }
-                      >
-                        <span
-                          class="fig-barra"
-                          style={[
-                            `--p:${parte(serie.valor)}`,
-                            serie.camada &&
-                              `--cor:var(--layer-${serie.camada})`,
-                          ]
-                            .filter(Boolean)
-                            .join(";")}
-                        />
-                      </span>
+            {series.map((serie) => (
+              <tr class:list={{ "fig-escolha": serie.destaque }}>
+                <th scope="row">{serie.rotulo}</th>
+                <td>
+                  <span class="fig-medida">
+                    <span class="fig-valor">
+                      {formata(serie.valor, barras.casas, barras.unidade)}
                     </span>
-                  </td>
-                </tr>
-              ))}
+                    <span
+                      class="fig-trilho"
+                      style={barras.marca && `--m:${parte(barras.marca.valor)}`}
+                    >
+                      <span
+                        class="fig-barra"
+                        style={[
+                          `--p:${parte(serie.valor)}`,
+                          serie.camada && `--cor:var(--layer-${serie.camada})`,
+                        ]
+                          .filter(Boolean)
+                          .join(";")}
+                      />
+                    </span>
+                  </span>
+                </td>
+              </tr>
+            ))}
           </tbody>
         ))}
       </table>
@@ -106,16 +98,29 @@ const grupos = barras ? [...new Set(barras.series.map((s) => s.grupo))] : [];
             ))}
           </tr>
         </thead>
-        <tbody>
-          {figura.linhas.map(({ celulas: [primeira, ...demais], destaque }) => (
-            <tr class:list={{ "fig-escolha": destaque }}>
-              <th scope="row">{primeira}</th>
-              {demais.map((celula) => (
-                <td>{celula}</td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
+        {porGrupo(figura.linhas).map(([grupo, linhas]) => (
+          <tbody>
+            {grupo && (
+              <tr>
+                <th
+                  class="fig-grupo"
+                  scope="rowgroup"
+                  colspan={figura.colunas.length}
+                >
+                  {grupo}
+                </th>
+              </tr>
+            )}
+            {linhas.map(({ celulas: [primeira, ...demais] }) => (
+              <tr>
+                <th scope="row">{primeira}</th>
+                {demais.map((celula) => (
+                  <td>{celula}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        ))}
       </table>
     )
   }

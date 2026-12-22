@@ -26,15 +26,15 @@ figuras:
       O de 27 nós é o do artigo. Os outros já foram usados por outros grupos, o que
       permite comparar resultados.
     condicao: Contagem feita nas planilhas publicadas; os nós incluem as subestações.
-    colunas: [Nós, Trechos, Subestações, Origem]
+    colunas: [Sistema, Trechos, Subestações]
     linhas:
-      - { celulas: ["24", "33", "4", Jooshaki et al.] }
-      - { celulas: ["27", "39", "3", Artigo submetido], destaque: true }
-      - { celulas: ["37", "36", "1", Tabares et al.] }
-      - { celulas: ["54", "63", "4", Jooshaki et al.] }
-      - { celulas: ["85", "83", "2", Tabares et al.] }
-      - { celulas: ["137", "135", "2", Tabares et al.] }
-      - { celulas: ["138", "151", "3", Jooshaki et al.] }
+      - { grupo: Do artigo submetido, celulas: [27 nós, "39", "3"] }
+      - { grupo: De Tabares et al. (2019), celulas: [37 nós, "36", "1"] }
+      - { grupo: De Tabares et al. (2019), celulas: [85 nós, "83", "2"] }
+      - { grupo: De Tabares et al. (2019), celulas: [137 nós, "135", "2"] }
+      - { grupo: De Jooshaki et al., celulas: [24 nós, "33", "4"] }
+      - { grupo: De Jooshaki et al., celulas: [54 nós, "63", "4"] }
+      - { grupo: De Jooshaki et al., celulas: [138 nós, "151", "3"] }
     fontes:
       - label: 27 nós
         url: https://github.com/rvanguita/induscon_2025/tree/71ccce9fc9c801f94149b57b4f382f1fa3eb5526

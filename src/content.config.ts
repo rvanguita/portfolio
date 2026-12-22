@@ -61,7 +61,7 @@ const figura = ({ image }: SchemaContext) => {
         .array(
           z.object({
             celulas: z.array(z.string()).min(2),
-            destaque: z.boolean().default(false),
+            grupo: z.string().optional(),
           }),
         )
         .min(2),
@@ -187,6 +187,27 @@ const projetos = defineCollection({
               "kind: light não tem seções de texto onde uma figura possa aparecer.",
           });
         }
+        // Barra maior que a escala vazaria do trilho; linha com célula a menos
+        // desalinharia a tabela. Os dois passariam no build e só se veriam na tela.
+        project.figuras.forEach((figura, i) => {
+          const problema =
+            figura.forma === "barras" &&
+            figura.series.some((s) => s.valor > (figura.maximo ?? Infinity))
+              ? "há barra maior que `maximo`."
+              : figura.forma === "tabela" &&
+                  figura.linhas.some(
+                    (l) => l.celulas.length !== figura.colunas.length,
+                  )
+                ? "cada linha precisa de uma célula por coluna."
+                : undefined;
+          if (problema) {
+            ctx.addIssue({
+              code: "custom",
+              path: ["figuras", i],
+              message: problema,
+            });
+          }
+        });
         // A mesma medida não pode sair com dois valores na mesma página: a barra em
         // destaque repete o número do topo.
         project.figuras.forEach((figura, i) => {

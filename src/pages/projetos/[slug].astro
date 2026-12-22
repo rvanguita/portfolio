@@ -9,7 +9,7 @@ import Pipeline from "@components/viz/Pipeline.astro";
 import { url, absoluteUrl } from "@lib/url";
 import { tecnologiasDe, paginasDeTecnologia } from "@lib/stack";
 import { METRIC_TAG } from "@lib/metric";
-import { secoesDe } from "@lib/estudo";
+import { SECOES, secoesDe } from "@lib/estudo";
 import { profile } from "@data/profile";
 
 export const getStaticPaths = (async () => {
@@ -41,6 +41,12 @@ for (const { secao, titulo } of data.figuras) {
     );
   }
 }
+
+// A ficha técnica só pode descer ao lado das duas primeiras seções quando
+// nenhuma figura disputa esse espaço.
+const fichaLivre = !data.figuras.some(({ secao }) =>
+  (SECOES.slice(0, 2) as readonly string[]).includes(secao),
+);
 
 const trilha = [
   { rotulo: "Início", href: url("/") },
@@ -161,7 +167,10 @@ const breadcrumb = {
       }
 
       <div class="doc-corpo">
-        <aside class="ficha" aria-label="Ficha técnica">
+        <aside
+          class:list={["ficha", { "ficha--livre": fichaLivre }]}
+          aria-label="Ficha técnica"
+        >
           <dl>
             <dt>Contexto</dt>
             <dd>{data.ficha.contexto}</dd>

@@ -259,7 +259,9 @@ pre { overflow-x: auto; }
    celular tudo empilha na ordem do HTML, com o resultado logo abaixo do título. */
 .doc { margin-top: var(--s-4); }
 .doc-head, .doc-corpo { display: grid; grid-template-columns: minmax(0, var(--measure)) minmax(0, 1fr); column-gap: 4rem; }
-.doc-head { padding-bottom: var(--s-6); border-bottom: 1px solid var(--rule); }
+/* A terceira linha absorve a sobra quando o resultado é mais alto que o texto:
+   sem isso ela se dividia, e o título se afastava da frase que o explica. */
+.doc-head { grid-template-rows: auto auto 1fr auto; padding-bottom: var(--s-6); border-bottom: 1px solid var(--rule); }
 .doc-head > * { grid-column: 1; min-width: 0; }
 .doc-cat { color: var(--accent); font-size: var(--fs-sm); }
 .doc-head h1 { margin-top: var(--s-3); font-size: clamp(2rem, 3.4vw, 2.75rem); }
@@ -272,6 +274,9 @@ pre { overflow-x: auto; }
 .doc-corpo { row-gap: var(--s-6); align-items: start; margin-top: var(--s-6); }
 .doc-corpo > * { grid-column: 1; min-width: 0; }
 .doc-corpo > .ficha { grid-column: 2; grid-row: 1; }
+/* Sem figura ao lado das duas primeiras seções, a ficha desce por elas em vez de
+   empurrar "Dados" para baixo. */
+.doc-corpo > .ficha--livre { grid-row: 1 / span 2; }
 .doc-corpo > .doc-lado { grid-column: 2; display: grid; gap: var(--s-5); }
 .doc-corpo > .doc-larga { grid-column: 1 / -1; }
 .doc-body h2 { margin-bottom: var(--s-3); font-size: var(--fs-xl); }
@@ -284,25 +289,33 @@ pre { overflow-x: auto; }
 
 /* Figuras do estudo de caso. A barra mora dentro da célula do valor, que está
    sempre escrito: a cor e o comprimento só reforçam um número que já se lê. */
-.fig { min-width: 0; padding: var(--s-5); border: 1px solid var(--rule); border-radius: var(--radius-sm); background: var(--well); }
+.fig { min-width: 0; container-type: inline-size; padding: var(--s-5) var(--s-5) var(--s-3); border: 1px solid var(--rule); border-radius: var(--radius-sm); background: var(--well); }
 .fig-titulo { display: block; font-family: var(--font-display); font-size: var(--fs-md); font-weight: 600; line-height: 1.3; letter-spacing: -.02em; text-wrap: balance; }
 .fig-leitura { display: block; margin-top: .4rem; color: var(--ink-soft); }
 .fig table { width: 100%; margin-top: var(--s-4); border-collapse: collapse; }
-.fig th, .fig td { padding: .5rem 1rem .5rem 0; font-weight: 400; text-align: left; vertical-align: top; }
+/* `break-word`, e não o `anywhere` do body: com `anywhere` a coluna estreita
+   encolhe até partir "137" em dois. */
+.fig th, .fig td { padding: .5rem 1rem .5rem 0; font-weight: 400; text-align: left; vertical-align: top; overflow-wrap: break-word; }
 .fig th:last-child, .fig td:last-child { padding-right: 0; }
 .fig thead th { padding-block: 0 .4rem; font-size: var(--fs-sm); color: var(--ink-soft); }
 .fig tbody tr { border-top: 1px solid var(--rule); }
 .fig tbody th { width: 42%; }
 .fig tbody .fig-grupo { padding-top: .8rem; font-weight: 500; }
 .fig-medida { display: grid; grid-template-columns: 4rem minmax(0, 1fr); align-items: center; gap: .75rem; }
-.fig-valor, .fig-tabela--dados td, .fig-tabela--dados tbody th { font-variant-numeric: tabular-nums; }
+.fig-valor, .fig-tabela--dados { font-variant-numeric: tabular-nums; }
 .fig-valor { white-space: nowrap; }
 .fig-trilho { position: relative; height: .75rem; border-left: 1px solid var(--rule-strong); }
 .fig-trilho[style]::after { content: ""; position: absolute; left: var(--m); top: -.3rem; bottom: -.3rem; border-left: 1px dashed var(--ink-soft); }
 .fig-barra { display: block; width: max(2px, var(--p)); height: 100%; border-radius: 0 4px 4px 0; background: var(--cor, var(--accent-bright)); }
 .fig-tabela--destaque tr:not(.fig-escolha) .fig-barra { background: var(--rule-strong); }
-.fig-escolha > * , .fig-escolha .fig-valor { font-weight: 500; }
+.fig .fig-escolha > * { font-weight: 500; }
 .fig-tabela--dados tbody th { width: auto; }
+.fig-tabela--dados td, .fig-tabela--dados thead th:not(:first-child) { text-align: right; }
+/* Quem aperta a barra é a coluna, não a tela: a figura é estreita no celular e
+   também ao lado do texto em 1024 px. */
+@container (max-width: 25rem) {
+  .fig-medida { grid-template-columns: minmax(0, 1fr); gap: .4rem; }
+}
 .fig-tela { display: block; margin-top: var(--s-4); border: 1px solid var(--rule); border-radius: .4rem; overflow: hidden; }
 .fig-tela img { width: 100%; height: auto; }
 .fig-condicao { margin-top: var(--s-4); font-size: var(--fs-sm); color: var(--ink-soft); }
@@ -374,7 +387,7 @@ pre { overflow-x: auto; }
   .channels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero { gap: var(--s-6); }
   .hero h1 { font-size: clamp(2.8rem, 5.7vw, 4.5rem); }
-  .doc-head, .doc-corpo { grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); column-gap: var(--s-6); }
+  .doc-head, .doc-corpo { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: var(--s-6); }
   .section--split { grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); gap: var(--s-6); }
 }
 @media (max-width: 54rem) {

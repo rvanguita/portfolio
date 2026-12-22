@@ -50,7 +50,7 @@ ficha:
   entrega: Pipeline de 17 tarefas, fila semanal de 200 contatos, previsão e painel
 figuras:
   - forma: barras
-    secao: Resultado
+    secao: Método
     titulo: O modelo ordena melhor do que as regras simples
     leitura: >-
       O atraso na recompra já é um bom sinal. Ligar primeiro para quem comprou há
@@ -123,16 +123,18 @@ previsão de faturamento e um assistente de perguntas curadas (SQL). O
 que falha se um objeto `gold` ficar sem `COMMENT`, ou uma coluna das 31 tabelas e
 views do contrato.
 
+O modelo precisa merecer o lugar das regras simples que um vendedor usaria. Em
+clientes fora do treino, ele ordena com **ROC AUC de 0,886**, contra 0,772 da
+melhor delas; se a vantagem cair abaixo de 0,05, o próprio treino falha.
+
 ## Resultado
 
-A fila da semana tem 200 contatos, e o modelo precisa merecer o lugar de quem a
-monta. Em clientes fora do treino, ele ordena com **ROC AUC de 0,886**, contra
-0,772 da melhor regra simples; se a vantagem cair abaixo de 0,05, o próprio
-treino falha. Em validação cruzada, **83 dos 200 primeiros** compraram na semana
-seguinte, 4,1 vezes a taxa média.
+A fila da semana tem 200 contatos. Em validação cruzada, **83 dos 200 primeiros**
+da lista compraram na semana seguinte, 4,1 vezes a taxa média. Na previsão de
+faturamento, o pipeline testa seis regras simples e fica com a de menor erro.
 
-Os dados são de demonstração, então esses números mostram que o método funciona,
-não um ganho comercial.
+Os dados são de demonstração: esses números mostram que o método funciona, não um
+ganho comercial.
 
 O pipeline é reprodutível por `make check` (pipeline → validação → pytest →
 ruff), com CI no GitHub Actions a cada PR. O dashboard Streamlit (`:8501`) lê o
