@@ -10,19 +10,20 @@ summary: >-
   Classificar o sentimento de avaliações de um e-commerce brasileiro e medir o
   custo-benefício de incluir a classe "neutro".
 metric:
-  label: F1 · binário
+  label: F1 macro · binário
   value: "0,885"
-  sub: ROC AUC 0,948 · multiclasse ≈ 0,62
-stack: Python · NLTK/RSLP · TF-IDF · XGBoost · Optuna · SHAP
+  sub: ROC AUC 0,948 · com a classe neutra, F1 0,621
+  condicao: validação cruzada
+stack: Python · NLTK/RSLP · TF-IDF · XGBoost · Optuna
 repos:
   - label: Resultados no README
     url: https://github.com/rvanguita/sentiment-identification-nlp#model-training-and-evaluation
-  - label: GitHub
+  - label: Código no GitHub
     url: https://github.com/rvanguita/sentiment-identification-nlp
 description: >-
   Classificação de sentimento de avaliações de e-commerce (dataset Olist):
-  pipeline de texto (RSLP, TF-IDF) + XGBoost por Optuna. Recorte binário F1
-  0,885; incluir "neutro" derruba para ≈ 0,62.
+  pipeline de texto (RSLP, TF-IDF) + XGBoost por Optuna. F1 macro de 0,885 no
+  recorte binário; incluir "neutro" derruba para 0,621.
 ---
 
 ## Problema
@@ -55,21 +56,24 @@ Fase 1, binário. Fase 2, o mesmo pipeline com a classe **neutro** separada, ago
 sub-representada frente às outras duas.
 
 A parte interessante é o que a fase 2 obrigou a olhar: **calibração de probabilidade**
-(via `CalibratedClassifierCV`), métrica **macro contra ponderada** — porque a ponderada
-esconde o desempenho ruim na classe rara — e a matriz de confusão especificamente entre
-neutro e as outras duas.
+(via `CalibratedClassifierCV`), métrica **macro**, que dá o mesmo peso às três classes em
+vez de esconder o desempenho ruim na mais rara, e a matriz de confusão especificamente
+entre neutro e as outras duas.
 
-No fim, uma função recebe uma frase e devolve o rótulo **junto com o grau de confiança**,
-em vez de só o rótulo. Para um classificador com uma classe fraca, entregar a confiança é
-o que permite ao consumidor decidir quando não confiar.
+No fim, uma função usa o modelo binário: recebe uma frase e devolve o rótulo **junto com o
+grau de confiança**, em vez de só o rótulo. É o que permite a quem consome decidir quando
+não confiar.
 
 ## Resultado
 
-No recorte binário, em validação cruzada estratificada: **F1 de 0,885** e **ROC AUC
+No recorte binário, em validação cruzada estratificada: **F1 macro de 0,885** e **ROC AUC
 de 0,948**.
 
-No multiclasse, o F1 cai para **≈ 0,62**. Essa queda é o resultado do experimento, não um
-efeito colateral dele — acrescentar uma classe sub-representada custa caro, e o número
+No multiclasse, o F1 macro cai para **0,621**. Essa queda é o resultado do experimento, não
+um efeito colateral dele — acrescentar uma classe sub-representada custa caro, e o número
 mostra quanto. A acurácia do multiclasse permanece em 0,836, o que ilustra de novo por
 que ela não serve sozinha: ela é sustentada pelas duas classes grandes enquanto a terceira
 vai mal.
+
+A calibração repetiu a lição: com ela, a acurácia sobe para 0,840 e o F1 macro cai para
+0,589.

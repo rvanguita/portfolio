@@ -2,22 +2,29 @@
 // Aferição tipada. `kind` diz o que o número (ou a ausência dele) significa,
 // para que arquitetura e propriedade de dataset não se disfarcem de resultado:
 //
-//   medida          resultado aferido em dados de teste — o número é o assunto
+//   medida          resultado medido fora do treino — o número é o assunto, e a
+//                   etiqueta diz a condição (teste, validação cruzada, temporal)
 //   arquitetura     escopo construído — sem número; `sub` vira cadeia de camadas
 //   publicacao      referência bibliográfica
 //   desenvolvimento declaradamente incompleto — traço interrompido, tom abafado
 //
 // Os termos vivem em @lib/metric para que o cartão e a legenda não divirjam.
-import { METRIC_TAG, type MetricKind } from "@lib/metric";
+import {
+  METRIC_TAG,
+  etiqueta,
+  type MetricCondicao,
+  type MetricKind,
+} from "@lib/metric";
 
 interface Props {
   kind: MetricKind;
   label: string;
   value: string;
   sub?: string;
+  condicao?: MetricCondicao;
   class?: string;
 }
-const { kind, label, value, sub, class: cls } = Astro.props;
+const { kind, label, value, sub, condicao, class: cls } = Astro.props;
 
 const tag = METRIC_TAG[kind];
 const same = (a: string, b: string) =>
@@ -57,7 +64,7 @@ const layerOf = (step: string) =>
 ---
 
 <div class:list={["metric", `metric--${kind}`, cls]}>
-  <span class="metric-tag">{tag}</span>
+  <span class="metric-tag">{etiqueta(kind, condicao)}</span>
   {showLabel && <span class="metric-label">{label}</span>}
   <span class="metric-value">{value}</span>
   {

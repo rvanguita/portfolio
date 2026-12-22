@@ -111,14 +111,59 @@ test("nenhum diagrama mostra camada que o projeto não descreve", () => {
     const layers = [...arch[0].matchAll(/^\s*-?\s*layer:\s*(\w+)/gm)].map(
       (m) => m[1],
     );
+    // Só o corpo. O frontmatter contém a própria declaração `layer: raw`, e
+    // procurar nele fazia o teste passar com qualquer camada inventada.
+    const corpo = md.slice(md.indexOf("\n---", 3) + 4);
     for (const layer of layers) {
       if (layer === "source") continue; // "source" é a origem, não uma camada nomeada no texto
       assert.match(
-        md,
+        corpo,
         new RegExp(`\\b${layer}\\b`, "i"),
         `${rel}: o diagrama declara a camada "${layer}", que o texto do projeto não menciona`,
       );
     }
+  }
+});
+
+test("todo resultado medido diz em que condição foi medido", () => {
+  // O schema exige `metric.condicao`; isto confere que ela chega à página. Um
+  // número sem a condição não se compara com nada, e a etiqueta antiga
+  // ("Resultado em teste") era falsa para o que era validação cruzada.
+  const condicoes = [
+    ...read("src/lib/metric.ts")
+      .match(/METRIC_CONDICOES = \[([\s\S]*?)\]/)[1]
+      .matchAll(/"([^"]+)"/g),
+  ].map((m) => m[1]);
+  assert.ok(condicoes.length > 0, "METRIC_CONDICOES não encontrada");
+
+  let vistas = 0;
+  for (const [rel, html] of pages()) {
+    for (const [, etiqueta] of html.matchAll(
+      /class="metric metric--medida[^"]*"[^>]*>\s*<span class="metric-tag"[^>]*>([^<]*)</g,
+    )) {
+      vistas++;
+      assert.ok(
+        condicoes.some((c) => etiqueta.endsWith(` · ${c}`)),
+        `${rel}: "${etiqueta}" não diz a condição da medida`,
+      );
+    }
+  }
+  assert.ok(vistas > 0, "nenhum resultado medido encontrado nas páginas");
+});
+
+test("a experiência do PDF é a da trajetória", () => {
+  // O manifesto do PDF repete a trajetória de propósito, em versão curta. O que
+  // não pode divergir é o fato: período e cargo.
+  const trajetoria = read("src/data/timeline.ts").replaceAll("–", "-");
+  const dossie = JSON.parse(read("scripts/dossier-content.json"));
+  assert.ok(dossie.experience.length > 0, "o PDF ficou sem experiência");
+  for (const [anos, cargo] of [...dossie.experience, ...dossie.trajectory]) {
+    const inicio = cargo.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    assert.match(
+      trajetoria,
+      new RegExp(`years: "${anos}",[^}]*title: "${inicio}`),
+      `o PDF traz "${cargo}" (${anos}), que não está na trajetória`,
+    );
   }
 });
 

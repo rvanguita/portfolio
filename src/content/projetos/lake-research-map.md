@@ -49,7 +49,7 @@ architecture:
       tech: Streamlit
 stack: Python · Apache Airflow · MySQL · SQLAlchemy · Streamlit · fastembed · Docker · Scikit-Learn · NumPy · Statsmodels · pytest · uv
 repos:
-  - label: GitHub
+  - label: Código no GitHub
     url: https://github.com/rvanguita/lake-research-map
 description: >-
   Estudo de caso do Lake Research Map: pipeline medalhão em MySQL que leva

@@ -20,11 +20,12 @@ metric:
   label: R²
   value: "0,819"
   sub: RMSE 12,41 · MAE 8,76
+  condicao: validação temporal
 stack: Python · XGBoost · SHAP · Pandas · Matplotlib
 repos:
   - label: Notebook que produz a métrica
     url: https://github.com/rvanguita/wind-farm/blob/main/main.ipynb
-  - label: GitHub
+  - label: Código no GitHub
     url: https://github.com/rvanguita/wind-farm
 description: >-
   Estudo de caso: previsão da geração de turbinas eólicas onshore ao longo de um

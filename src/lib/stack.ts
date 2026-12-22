@@ -14,6 +14,7 @@ const ALIAS: Record<string, string> = {
   "Python 3.12": "Python",
   "Google Gemini (OCR)": "Google Gemini",
   "Ollama (opcional)": "Ollama",
+  "AWS S3 (opcional)": "AWS S3",
   "TensorFlow (LSTM)": "TensorFlow",
 };
 
@@ -57,7 +58,7 @@ const CANONICAS = new Set([
   "ruff",
   "Scikit-Learn",
   "SHAP",
-  "SMOTE/ADASYN",
+  "SMOTE",
   "SQL",
   "SQLAlchemy",
   "Statsmodels",

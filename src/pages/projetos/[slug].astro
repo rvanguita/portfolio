@@ -35,6 +35,12 @@ const trilha = [
   { rotulo: data.title },
 ];
 
+// `repos` também aponta para um notebook ou um arquivo de resultados dentro do
+// repositório, e nem sempre em segundo lugar. O schema quer a raiz.
+const repositorio = data.repos.find((repo) =>
+  /^https:\/\/github\.com\/[^/]+\/[^/]+$/.test(repo.url),
+);
+
 // Schema da ficha. Vale a mesma regra do `knowsAbout` da abertura: só entra o
 // que a página mostra. Todo campo abaixo sai do frontmatter que já é renderizado
 // — nada é acrescentado para enfeitar a indexação.
@@ -49,7 +55,7 @@ const schema = {
   // O tipo de resultado, no mesmo vocabulário que o cartão e a legenda usam.
   creativeWorkStatus: METRIC_TAG[data.metricKind],
   author: { "@type": "Person", name: profile.name },
-  ...(data.repos.length > 0 && { codeRepository: data.repos[0].url }),
+  ...(repositorio && { codeRepository: repositorio.url }),
 };
 
 // Espelha a trilha visível, item a item. A regra do metadado com lastro vale
@@ -108,7 +114,7 @@ const breadcrumb = {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Ver código · {repo.label} <span aria-hidden="true">↗</span>
+                {repo.label} <span aria-hidden="true">↗</span>
               </a>
             ))
           }
@@ -170,6 +176,7 @@ const breadcrumb = {
             label={data.metric.label}
             value={data.metric.value}
             sub={data.metric.sub}
+            condicao={data.metric.condicao}
           />
         </div>
         <div class="doc-rail-block">

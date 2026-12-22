@@ -18,11 +18,12 @@ metric:
   label: ROC AUC
   value: "0,929"
   sub: acurácia 0,90 · MCC 0,66
+  condicao: conjunto de teste
 stack: Python · CatBoost · LightGBM · XGBoost · SHAP · MLflow · Docker
 repos:
   - label: Notebook que produz a métrica
     url: https://github.com/rvanguita/bank-customer-churn/blob/main/main.ipynb
-  - label: GitHub
+  - label: Código no GitHub
     url: https://github.com/rvanguita/bank-customer-churn
 description: >-
   Estudo de caso: previsão de evasão de clientes de um banco europeu com XGBoost
