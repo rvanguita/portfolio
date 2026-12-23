@@ -225,6 +225,16 @@ test("as ressalvas de honestidade continuam literais", () => {
       /em desenvolvimento/i,
       "o Lake Research Map está em desenvolvimento",
     ],
+    [
+      "middle-mile.md",
+      /a operação é hipotética/i,
+      "a malha de transporte é de uma operação hipotética",
+    ],
+    [
+      "middle-mile.md",
+      /a loja precisa receber carreta/i,
+      "a conclusão sobre hubs só vale se a loja recebe carreta",
+    ],
   ];
   for (const [file, pattern, why] of cases) {
     const entry = projectFiles.find(([rel]) => rel.endsWith(file));

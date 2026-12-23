@@ -40,6 +40,7 @@ export const skills: SkillGroup[] = [
           "fraud-detection",
           "sentiment-nlp",
           "lake-research-map",
+          "middle-mile",
         ],
       },
       {
@@ -49,6 +50,7 @@ export const skills: SkillGroup[] = [
           "rotaperfume",
           "personal-expenses",
           "shopping-list",
+          "middle-mile",
         ],
       },
       { name: "Apache Airflow", projectIds: ["fastf1", "lake-research-map"] },
@@ -63,11 +65,17 @@ export const skills: SkillGroup[] = [
           "personal-expenses",
           "shopping-list",
           "lake-research-map",
+          "middle-mile",
         ],
       },
       {
         name: "Git / GitHub Actions",
-        projectIds: ["fastf1", "rotaperfume", "personal-expenses"],
+        projectIds: [
+          "fastf1",
+          "rotaperfume",
+          "personal-expenses",
+          "middle-mile",
+        ],
       },
       {
         name: "Pytest / testes automatizados",
@@ -76,6 +84,7 @@ export const skills: SkillGroup[] = [
           "rotaperfume",
           "personal-expenses",
           "lake-research-map",
+          "middle-mile",
         ],
       },
       { name: "Linux / Shell", projectIds: ["rotaperfume"] },
@@ -87,8 +96,11 @@ export const skills: SkillGroup[] = [
       "Preparação de dados, comparação de modelos por validação cruzada, medição em dados que o modelo não viu e leitura dos fatores que explicam cada previsão.",
     projectIds: ["bank-churn"],
     items: [
-      { name: "Pandas", projectIds: ["fastf1", "bank-churn", "wind-farm"] },
-      { name: "NumPy", projectIds: ["lake-research-map"] },
+      {
+        name: "Pandas",
+        projectIds: ["fastf1", "bank-churn", "wind-farm", "middle-mile"],
+      },
+      { name: "NumPy", projectIds: ["lake-research-map", "middle-mile"] },
       { name: "Scikit-Learn", projectIds: ["fastf1", "lake-research-map"] },
       { name: "Statsmodels", projectIds: ["lake-research-map"] },
       {
@@ -115,7 +127,7 @@ export const skills: SkillGroup[] = [
     items: [
       { name: "Power BI", projectIds: [] },
       { name: "Tableau", projectIds: [] },
-      { name: "Matplotlib", projectIds: ["wind-farm"] },
+      { name: "Matplotlib", projectIds: ["wind-farm", "middle-mile"] },
       { name: "Seaborn", projectIds: [] },
       { name: "Excel Avançado", projectIds: [] },
       {
@@ -130,6 +142,7 @@ export const skills: SkillGroup[] = [
           "personal-expenses",
           "shopping-list",
           "lake-research-map",
+          "middle-mile",
         ],
       },
     ],
@@ -137,12 +150,12 @@ export const skills: SkillGroup[] = [
   {
     title: "Otimização",
     summary:
-      "Modelagem matemática e metaheurísticas para decidir entre alternativas caras: programação inteira mista em AMPL/CPLEX e Busca Tabu aplicadas ao planejamento de sistemas elétricos.",
-    projectIds: ["otimizacao-eletrica"],
+      "Modelagem matemática e metaheurísticas para decidir entre alternativas caras: programação inteira mista em Pyomo/HiGHS para uma malha de transporte; AMPL/CPLEX e Busca Tabu para o planejamento de sistemas elétricos.",
+    projectIds: ["middle-mile", "otimizacao-eletrica"],
     items: [
       { name: "CPLEX", projectIds: ["otimizacao-eletrica"] },
       { name: "AMPL", projectIds: ["otimizacao-eletrica"] },
-      { name: "Programação Inteira Mista (MILP)", projectIds: [] },
+      { name: "Programação Inteira Mista (MILP)", projectIds: ["middle-mile"] },
       { name: "Modelagem Não-Linear", projectIds: [] },
       { name: "Metaheurísticas", projectIds: ["otimizacao-eletrica"] },
       {
