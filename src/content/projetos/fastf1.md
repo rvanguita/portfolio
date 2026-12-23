@@ -42,7 +42,7 @@ architecture:
       tech: FastAPI
     - role: Painel
       tech: Streamlit
-stack: FastF1 · Delta Lake · PySpark · Apache Airflow · Scikit-Learn · MLflow · FastAPI · Streamlit · Docker · AWS S3 (opcional) · Python · SQL · pytest · GitHub Actions
+stack: FastF1 · Delta Lake · PySpark · Apache Airflow · Scikit-Learn · MLflow · FastAPI · Streamlit · Docker · AWS S3 (opcional) · Python · SQL · Pandas · pytest · GitHub Actions
 ficha:
   contexto: Projeto individual de plataforma de dados
   dados: "Resultados de corridas e sprints da Fórmula 1, pela biblioteca FastF1"

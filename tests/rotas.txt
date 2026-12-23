@@ -6,6 +6,7 @@
 /projetos/fastf1/
 /projetos/fraud-detection/
 /projetos/lake-research-map/
+/projetos/middle-mile/
 /projetos/otimizacao-eletrica/
 /projetos/personal-expenses/
 /projetos/rotaperfume/
@@ -14,13 +15,19 @@
 /projetos/stack/apache-airflow/
 /projetos/stack/dash/
 /projetos/stack/docker/
+/projetos/stack/duckdb/
 /projetos/stack/github-actions/
 /projetos/stack/google-gemini/
+/projetos/stack/matplotlib/
 /projetos/stack/mlflow/
 /projetos/stack/mysql/
+/projetos/stack/numpy/
 /projetos/stack/optuna/
+/projetos/stack/pandas/
+/projetos/stack/plotly/
 /projetos/stack/pytest/
 /projetos/stack/python/
+/projetos/stack/ruff/
 /projetos/stack/scikit-learn/
 /projetos/stack/shap/
 /projetos/stack/sql/

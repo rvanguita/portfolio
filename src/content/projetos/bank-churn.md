@@ -18,7 +18,7 @@ metric:
   value: "0,875"
   sub: acurácia 0,87 · MCC 0,55
   condicao: conjunto de teste
-stack: Python · CatBoost · LightGBM · XGBoost · SHAP · MLflow · Docker
+stack: Python · CatBoost · LightGBM · XGBoost · SHAP · Pandas · MLflow · Docker
 ficha:
   contexto: Estudo individual sobre base pública
   dados: "10 mil clientes de um banco europeu, do Kaggle"
