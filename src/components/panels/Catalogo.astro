@@ -1,0 +1,44 @@
+---
+// O catálogo em duas densidades: os primeiros projetos em cartão, os demais em linha.
+//
+// Um cartão custa uns 500 px no celular, e a lista vai crescer. Quem chega ao sétimo
+// projeto já escolheu ou está procurando um nome, e para isso a linha basta. A
+// ressalva não se perde na versão curta: ver `emUmaLinha`.
+import { emUmaLinha } from "@lib/metric";
+import type { Projeto } from "@lib/projetos";
+import { url } from "@lib/url";
+import Channels from "./Channels.astro";
+
+interface Props {
+  projects: Projeto[];
+}
+const { projects } = Astro.props;
+
+/** Duas fileiras de três no desktop, três de dois no tablet. */
+const CARTOES = 6;
+const demais = projects.slice(CARTOES);
+---
+
+<Channels projects={projects.slice(0, CARTOES)} level={2} />
+{
+  demais.length > 0 && (
+    <section class="mais" aria-labelledby="mais-projetos">
+      <h2 id="mais-projetos">Mais projetos</h2>
+      <ul>
+        {demais.map(({ id, data }) => (
+          <li>
+            <h3>
+              <a href={url(`/projetos/${id}/`)}>
+                {data.title}&nbsp;<span aria-hidden="true">→</span>
+              </a>
+            </h3>
+            <p>
+              {data.category} · {data.periodo}
+            </p>
+            <p>{emUmaLinha(data)}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}

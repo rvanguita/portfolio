@@ -16,7 +16,7 @@ narrativo e não tenta ser um site institucional.
 A trajetória documentada é acadêmica e de engenharia elétrica — **não há emprego
 formal em dados**. A abertura não declara essa ausência em palavras; ela enquadra
 o Ph.D. como método aplicado a pipelines e lakehouses e lidera pela evidência dos
-dez projetos públicos, todos com repositório aberto. O posicionamento escolhido
+projetos públicos, todos com repositório aberto. O posicionamento escolhido
 foi assumir a transição de carreira em vez de silenciar sobre ela, e o texto a
 sustenta por enquadramento, não por declaração.
 
@@ -47,16 +47,17 @@ andamento.
 
 ## Escopo atual
 
-O site tem **28 rotas navegáveis**, mais uma página de erro:
+As URLs públicas estão listadas em `tests/rotas.txt`. São estas famílias, mais uma
+página de erro:
 
 | Rota                      | Conteúdo                                                                 |
 | ------------------------- | ------------------------------------------------------------------------ |
 | `/`                       | abertura, projeto em destaque, projetos, competências, formação, contato |
-| `/projetos/`              | catálogo com 10 projetos e a legenda dos tipos de resultado              |
-| `/projetos/<slug>/`       | 10 fichas de projeto                                                     |
-| `/projetos/stack/<tech>/` | 13 páginas de tecnologia, com os projetos que a usam                     |
+| `/projetos/`              | catálogo em cartões e lista curta, e a legenda dos tipos de resultado    |
+| `/projetos/<slug>/`       | uma ficha por projeto                                                    |
+| `/projetos/stack/<tech>/` | uma página por tecnologia usada em dois ou mais projetos                 |
 | `/trajetoria/`            | formação e experiência, 9 entradas de trajetória                         |
-| `/competencias/`          | 4 grupos de capacidade, 29 itens, ligados a projetos                     |
+| `/competencias/`          | 4 grupos de capacidade, com os itens ligados a projetos                  |
 | `/certificacoes/`         | 24 certificados em 3 grupos, com PDF de cada um                          |
 | `/404.html`               | endereço inexistente, com caminho de volta — não entra no sitemap        |
 
@@ -75,18 +76,22 @@ JSON-LD `Person` na abertura.
 
 ## Requisitos funcionais
 
-1. A abertura exibe nome, cargo, credencial, localização, os dois filtros mais
-   duros (idioma e modelo de contratação) e três ações: ver projetos, contato e
-   currículo em PDF.
+1. A abertura exibe nome, cargo, credencial, localização, os três filtros mais
+   duros (idioma, modelo de contratação e trabalho remoto ou híbrido) e três ações:
+   ver projetos, contato e currículo em PDF.
 2. A abertura destaca um projeto com resumo, diagrama de arquitetura, tipo de
    resultado e links para ficha e código.
 3. A página inicial mostra dois projetos de apoio, as quatro capacidades e um
-   bloco de formação com acesso às certificações.
+   bloco de formação com acesso às certificações. O destaque e os dois de apoio são
+   escolhidos à parte, sem depender da ordem do catálogo.
 4. O bloco de contato publica a **ficha de triagem** — cargos-alvo, modelo de
    contratação, alcance geográfico e idiomas — além do e-mail e do LinkedIn.
-5. O catálogo lista os 10 projetos com categoria, período, resumo, resultado
-   tipado, até cinco tecnologias e links para ficha e repositório. Quando o
-   resultado é medido, um dos links aponta para o arquivo que produz a métrica.
+5. O catálogo mostra os seis primeiros projetos em cartões, com categoria, período,
+   resumo, resultado tipado, até cinco tecnologias e links para ficha e repositório.
+   Quando o resultado é medido, um dos links aponta para o arquivo que produz a
+   métrica. Do sétimo em diante, cada projeto ocupa uma linha: nome, categoria,
+   período e resultado. A linha mantém a ressalva: a condição da medida, o status do
+   artigo ou "em desenvolvimento".
 6. Cada ficha de projeto abre com o resultado, junto do título. Depois vêm a ficha
    técnica — contexto, dados, entrega e a stack completa — e o estudo de caso:
    problema, dados, método e resultado.
@@ -187,8 +192,9 @@ verificável **antes** de publicar. São critérios de aceitação, e a seção 
 que eles não alcançam.
 
 - especialidade e evidência identificáveis sem rolagem;
-- os dois filtros mais duros — idioma e modelo de contratação — na abertura;
-  cargos-alvo e alcance na ficha do bloco de contato;
+- os três filtros mais duros — idioma, modelo de contratação e trabalho remoto ou
+  híbrido — na abertura; cargos-alvo e alcance geográfico na ficha do bloco de
+  contato;
 - identidade, filtros de contratação, declaração de evidência e as três ações
   da abertura inteiramente visíveis na primeira tela: viewports de 360×800,
   768×800 e 1440×800 px, com texto no tamanho padrão. Com texto ampliado, a
@@ -219,9 +225,8 @@ tela. Nenhum deles prova que alguém foi contratado.
 
 ## Critério de entrada de projeto
 
-O catálogo tem 10 projetos porque dez passaram na barra abaixo, não porque dez é um
-número bom. A barra existia desde o nono; o décimo, Lake Research Map, foi o primeiro
-a precisar dela por escrito.
+O catálogo tem os projetos que passaram na barra abaixo, não uma quantidade escolhida.
+O passo a passo para publicar está em [novo-projeto.md](./novo-projeto.md).
 
 Um projeto entra quando:
 
@@ -238,19 +243,18 @@ Um projeto entra quando:
 6. **as ressalvas do próprio projeto vêm junto** — experimental, submetido, em
    desenvolvimento, viés de dataset —, literais e não suavizadas na passagem.
 
-O que **não** é critério: ter dado grande, ter métrica boa ou ter terminado. Só três dos dez
-têm métrica aferida, e dois estão em desenvolvimento. O tipo de resultado existe justamente
-para que esses entrem sem precisar fingir o que não são.
+O que **não** é critério: ter dado grande, ter métrica boa ou ter terminado. Poucos projetos
+têm métrica aferida, e há os que estão em desenvolvimento. O tipo de resultado existe
+justamente para que esses entrem sem precisar fingir o que não são.
 
-Consequência mecânica de acrescentar um: as contagens se movem no PRD, no SDD, no README e
-no CLAUDE.md, e a guarda reprova a PR para cada documento que ficar para trás.
+Acrescentar um projeto não obriga a mexer nestes documentos: eles não dizem quantos são.
 
 ## Estado atual
 
-Entregue e publicado: as 28 rotas navegáveis mais a página de erro, os 10 projetos
-(todos com estudo de caso em Markdown), 29 itens de
-competência, 24 certificados, 5 diagramas de arquitetura, as figuras dos estudos de
-caso, a ficha de triagem, o dossiê em PDF e o deploy automático em cada push para `main`.
+Entregue e publicado: as rotas de `tests/rotas.txt` e a página de erro, os projetos
+(todos com estudo de caso em Markdown), as competências, 24 certificados, os diagramas
+de arquitetura e as figuras dos estudos de caso, a ficha de triagem, o dossiê em PDF e o
+deploy automático em cada push para `main`.
 
 Cada projeto publica o período em que foi trabalhado e, quando o resultado é
 medido, o link para o arquivo que produz a métrica. Cada ficha injeta o próprio
@@ -261,7 +265,7 @@ schema com lastro e ausência de JavaScript de cliente.
 Nenhuma verificação roda agendada. A que confere os links dos repositórios vigia
 quebra que não vem de commit, e roda à mão.
 
-A evidência também é percorrível nos dois sentidos: 13 páginas de tecnologia reúnem os
+A evidência também é percorrível nos dois sentidos: as páginas de tecnologia reúnem os
 projetos que usam cada ferramenta, as etiquetas e os itens de competência apontam para
 elas, e a trilha de navegação diz ao leitor que caiu de busca numa ficha que existe um
 catálogo atrás dela. O rodapé aponta para o repositório deste site — a prática de
@@ -302,7 +306,7 @@ prop de imagem no `BaseHead`.
 
 O leitor estrangeiro já é alcançado: `title`, `description` e o `knowsAbout` do JSON-LD
 levam os termos em inglês, e é assim que a busca chega ao site. Uma árvore `/en/`
-duplicaria toda a copy — dez estudos de caso, 29 itens de competência, as ressalvas de
+duplicaria toda a copy — cada estudo de caso, cada competência, as ressalvas de
 honestidade literais — e cada correção passaria a ter dois lugares para envelhecer.
 
 **Decisão: manter a interface só em português.** O alcance que a tradução traria já vem
@@ -314,10 +318,11 @@ Medido e descartado, com os números no [SDD](./sdd.md#preload-da-fonte-crítica
 
 ## Onde este documento envelhece
 
-Os números — 28 rotas, 10 projetos, 29 itens, 24 certificados — mudam se o conteúdo mudar,
-e desde a suíte de invariantes eles avisam sozinhos: a guarda cruza cada contagem escrita
-aqui, no [SDD](./sdd.md), no README e no CLAUDE.md com o dado que ela descreve, e reprova
-a PR quando uma fica para trás. Vale para número por extenso também.
+Quantos projetos, rotas, diagramas e competências existem não se escreve aqui, nem no
+[SDD](./sdd.md), no README e no CLAUDE.md: muda a cada projeto novo, e o site já mostra.
+As contagens que quase não mudam — certificados, cores, grupos de capacidade e entradas de
+trajetória — continuam no texto, e a suíte reprova a PR quando uma fica para trás, mesmo
+escrita por extenso.
 
 O que continua sendo disciplina são as regras. O código é a fonte da verdade sobre o que
 o site tem; este PRD registra a intenção e o critério de honestidade — e nenhum teste

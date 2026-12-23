@@ -1,11 +1,11 @@
 ---
-import { getCollection } from "astro:content";
 import type { GetStaticPaths } from "astro";
 import Layout from "@components/layout/Layout.astro";
 import Trilha from "@components/layout/Trilha.astro";
 import Readout from "@components/panels/Readout.astro";
 import Figura from "@components/viz/Figura.astro";
 import Pipeline from "@components/viz/Pipeline.astro";
+import { catalogo } from "@lib/projetos";
 import { url, absoluteUrl } from "@lib/url";
 import { tecnologiasDe, paginasDeTecnologia } from "@lib/stack";
 import { METRIC_TAG } from "@lib/metric";
@@ -13,9 +13,7 @@ import { SECOES, secoesDe } from "@lib/estudo";
 import { profile } from "@data/profile";
 
 export const getStaticPaths = (async () => {
-  const entries = (await getCollection("projetos")).sort(
-    (a, b) => a.data.order - b.data.order,
-  );
+  const entries = await catalogo();
   // Qual tecnologia tem página, para a etiqueta virar elo só quando há destino.
   // Vem da mesma função que gera as rotas, então as duas não podem divergir.
   const comPagina = Object.fromEntries(

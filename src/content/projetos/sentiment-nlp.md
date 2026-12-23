@@ -1,6 +1,6 @@
 ---
 title: Sentiment Identification NLP
-order: 9
+order: 100
 category: NLP · Classificação
 periodo: "2025"
 atualizadoEm: "2026-12-15"

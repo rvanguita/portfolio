@@ -1,6 +1,6 @@
 ---
 title: Lake Research Map
-order: 10
+order: 60
 category: Engenharia de Dados · RAG
 periodo: "2026"
 atualizadoEm: "2026-12-15"

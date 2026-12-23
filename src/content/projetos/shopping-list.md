@@ -1,6 +1,6 @@
 ---
 title: Shopping List Intelligence
-order: 5
+order: 50
 category: Engenharia de Dados · OCR
 periodo: "2026"
 atualizadoEm: "2026-12-15"
@@ -35,7 +35,7 @@ architecture:
   outputs:
     - role: Painel
       tech: Streamlit
-stack: Python · Streamlit · Google Gemini (OCR) · MySQL · SQL · Docker
+stack: Python · Streamlit · Google Gemini (OCR) · MySQL · SQL · Dash · Docker
 ficha:
   contexto: Projeto individual, para uso próprio
   dados: "Notas fiscais próprias; nenhum valor é publicado"

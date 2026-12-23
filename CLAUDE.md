@@ -5,9 +5,9 @@ Working guidance for coding agents. README.md is the human-facing version.
 ## Project
 
 Portuguese professional portfolio for Rene Verinaud Anguita Junior, presenting
-**Data Engineering** capabilities to recruiters. Static Astro site with 28 pages:
-home, project catalog, ten project details, thirteen technology pages, trajectory,
-skills, and certificates.
+**Data Engineering** capabilities to recruiters. Static Astro site: home, project
+catalog, one page per project, one per technology used by two or more projects,
+trajectory, skills, and certificates. `tests/rotas.txt` lists every public URL.
 Published at https://rvanguita.github.io/portfolio/.
 
 The visual direction is light and sophisticated: pale blue ground, white
@@ -31,25 +31,36 @@ Do not imply that a submitted article has already been accepted or peer reviewed
   contacts, qualifications, dates and the existing PDFs.
 - `src/content/projetos/*.md`: validated content collection. Full entries have a
   Markdown case study with the four beats; light entries use the structured spec.
-  Keep both formats in the schema — but all ten projects are `full` today, so
+  Keep both formats in the schema — but every project is `full` today, so
   `light` exists for a new project with no case study written yet, not for an
   existing one to preserve.
-- `order` controls the catalog; the first three entries appear on the home page.
-  Current priorities: FastF1, Bank Churn, Rota do Perfume, Personal Expenses,
-  Shopping List Intelligence, then the remaining projects. FastF1 appears in
-  the hero; Bank Churn and Rota do Perfume appear in the two cards below it.
+- `order` controls the catalog, in steps of ten so a project can be inserted without
+  renumbering the others; a test rejects ties. The first six are cards, the rest one
+  row each. Current priorities: FastF1, Bank Churn, Rota do Perfume, Personal
+  Expenses, Shopping List Intelligence, Lake Research Map, then the remaining projects.
   Cards show the first five technologies; detail pages preserve the full stack.
+- `src/data/home.ts` picks the home page: FastF1 in the hero, Bank Churn and Rota do
+  Perfume in the two cards below it. It is separate from `order`; the hero must declare
+  `architecture`.
+- To publish a project, follow `docs/novo-projeto.md`. Do not write how many projects,
+  routes, diagrams or skill items exist in any document: those numbers change with every
+  project and the site shows them. Certificates, colors, capability groups and
+  trajectory entries may be counted, and a test checks them.
 - Every project declares `periodo` (display span) and `atualizadoEm` (ISO date, feeds
   the sitemap's per-page lastmod). Both come from the real repository dates via the
   GitHub API — never estimate them. Projects with several repositories use the span
   covering all of them.
 - `src/pages/404.astro`: Astro treats /404 as a status-code page and emits
   dist/404.html at the root, not a directory — that is the file GitHub Pages serves.
-  It is why the build reports 29 pages for 28 navigable routes.
+  It is why the build reports one page more than `tests/rotas.txt` lists.
 - `src/components/layout/`: shared layout, metadata, header, theme and footer.
-- `src/components/panels/`: Channels renders project cards — six children per
-  card, aligned across a row by subgrid, so adding or removing one means changing
-  the `span 6` in global.css; Readout renders
+- `src/lib/projetos.ts`: `catalogo()` (projects in catalog order) and `acha()` (one by
+  slug, or the build fails). Use them instead of calling `getCollection` in a page.
+- `src/components/panels/`: Catalogo renders the first six projects as cards and the
+  others as one row each, on the catalog and on technology pages; Channels renders the
+  cards — six children per card, aligned across a row by subgrid, so adding or removing
+  one means changing the `span 6` in global.css. The title link covers the whole card
+  and technologies there are plain text; Readout renders
   contextual results, including nonnumeric architecture or scope; MetricLegend
   publishes the four result types at the end of the catalog; Skills renders
   capability descriptions and links to evidence, with all items on its full page.
@@ -61,13 +72,16 @@ Do not imply that a submitted article has already been accepted or peer reviewed
   impact, and never to simulate evidence that is not there.
 - `src/lib/metric.ts`: the measurement vocabulary (terms, conditions and glosses).
   Readout and MetricLegend both read it so the card and the legend cannot drift apart.
+  `emUmaLinha()` writes the same result for the short catalog row and must keep the
+  qualification in it: measurement condition, article status or "em desenvolvimento".
+  A `publicacao` therefore starts `metric.sub` with `submetido`, `aceito` or `publicado`.
 - `repos[].label` is the whole link text ("Código no GitHub", "Dados de 37, 85 e 137
   nós"). A repository that only holds data must not be labelled as code.
 - `src/components/viz/Pipeline.astro`: semantic HTML layer diagram, driven by
   the optional `architecture` field in a project's frontmatter — never by
-  constants in the component. Five of the ten projects have a real layered
-  flow and declare it; the other five must not, because a generic diagram
-  would invent a pipeline their case study never describes. The grid follows
+  constants in the component. Only projects with a real layered flow declare it;
+  the others must not, because a generic diagram would invent a pipeline their
+  case study never describes. The grid follows
   the declared stage and output counts through --stage-count/--output-count.
 - `src/components/viz/Figura.astro`: evidence beside the case-study section it proves,
   from the `figuras` field: `barras`, `tabela` or `tela`. Each one declares section,
@@ -170,12 +184,14 @@ npm test is the invariant suite (tests/, Node's own runner, no new dependency). 
 reads dist/, so it runs after the build. It guards what this file and the SDD claim:
 the colour tokens in all three places, LAYERS against the .chain--* rules, each
 metricKind against its rule, knowsAbout against the visible text, the honesty
-caveats, every internal link, one h1 per page, and the counts published in the docs.
+caveats, every internal link, one h1 per page, the public URLs in tests/rotas.txt, and
+the stable counts published in the docs. Adding or removing a page means editing
+rotas.txt in the same PR.
 When you add an invariant, break it once on purpose and confirm the suite fails — a
 test that has never gone red is not a guard.
 
 Check all generated pages, internal links, certificate/dossier URLs, project order
-and metadata. Preserve all 29 skill items, ten projects and 24 certificate entries.
+and metadata. Preserve every skill item, every project and the 24 certificate entries.
 Keep generated diagnostic reports (`report.*.json`) out of git through .gitignore
 and out of formatting checks through .prettierignore; do not remove user files as
 cleanup.

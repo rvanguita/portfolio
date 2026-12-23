@@ -1,6 +1,6 @@
 ---
 title: Modelagem da Geração de Energia Eólica
-order: 6
+order: 70
 category: Regressão · Energia
 periodo: "2024–26"
 atualizadoEm: "2026-12-22"

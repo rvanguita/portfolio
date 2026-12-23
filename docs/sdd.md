@@ -43,22 +43,23 @@ caminho relativo.
 src/
   config.ts              SITE e NAV — fonte única, compartilhada com astro.config.mjs
   content.config.ts      schema Zod da coleção `projetos`
-  data/                  profile, skills, timeline, certificates
-  lib/                   url.ts, metric.ts, stack.ts, estudo.ts
+  data/                  profile, home, skills, timeline, certificates
+  lib/                   url.ts, metric.ts, projetos.ts, stack.ts, estudo.ts
   assets/                capturas de tela dos projetos, já otimizadas
-  content/projetos/      10 arquivos Markdown
+  content/projetos/      um Markdown por projeto
   components/
     layout/              BaseHead, Layout, ReadoutStrip, ThemeToggle, Trilha, Footer
-    panels/              Channels, Readout, MetricLegend, Skills
+    panels/              Catalogo, Channels, Readout, MetricLegend, Skills
     viz/                 Pipeline, Figura, Timeline
   pages/                 index, projetos/index, projetos/[slug],
                          projetos/stack/[tech], trajetoria, competencias,
                          certificacoes, 404
   styles/                tokens.css, global.css
 tests/                   suíte de invariantes (node:test), lida contra dist/;
-                         helpers.mjs guarda a lista canônica de cores
+                         helpers.mjs guarda a lista canônica de cores e
+                         rotas.txt, as URLs públicas
 scripts/                 generate_dossier.py, check_dossier.py, check_links.mjs,
-                         dossier-content.json
+                         datas_repo.mjs, dossier-content.json
                          (as dependências vêm de requirements-pdf.txt, na raiz)
 public/                  assets, certificates (24 PDFs), icon.svg, icon.png,
                          robots.txt
@@ -89,7 +90,19 @@ O vocabulário da aferição tipada: `MetricKind`, `METRIC_KINDS` (ordem de
 leitura), `METRIC_TAG` (o termo no cartão), `METRIC_CONDICOES` (em que dados um
 número foi medido), `etiqueta()` (tipo e condição juntos) e `METRIC_GLOSS` (o
 contexto na legenda). `Readout` e `MetricLegend` leem daqui, para que cartão e
-legenda não possam divergir.
+legenda não possam divergir. `emUmaLinha()` escreve o mesmo resultado para a lista curta
+do catálogo, com a ressalva dentro: a condição da medida ou o `STATUS_DE_ARTIGO`.
+
+### `src/lib/projetos.ts` e `src/data/home.ts`
+
+`catalogo()` devolve os projetos na ordem do catálogo e `acha()` busca um pelo slug, ou
+falha o build. Toda página que lista projetos usa as duas, para que a ordem não possa
+variar entre elas.
+
+`HOME` escolhe o destaque e os dois cartões da página inicial. É separado de `order`
+porque responde a outra pergunta: antes, três projetos novos no topo do catálogo tirariam
+da home o único diagrama da primeira tela. O build falha se o destaque não declarar
+`architecture` ou se um projeto aparecer duas vezes.
 
 ### `src/lib/estudo.ts`
 
@@ -102,13 +115,14 @@ o HTML em cada `<h2>`), `porGrupo()` (as linhas de uma figura, por grupo) e `for
 | Arquivo           | Exporta                     | Contrato                                                                                   |
 | ----------------- | --------------------------- | ------------------------------------------------------------------------------------------ |
 | `profile.ts`      | `profile`                   | identidade, contatos, `screening` (ficha de triagem), `leadHtml`, `description`, `ogImage` |
-| `skills.ts`       | `skills: SkillGroup[]`      | `title`, `summary`, `projectIds`, `items: SkillItem[]` — 4 grupos de competência, 29 itens |
+| `skills.ts`       | `skills: SkillGroup[]`      | `title`, `summary`, `projectIds`, `items: SkillItem[]` — 4 grupos de competência           |
 | `timeline.ts`     | `timeline: TimelineEntry[]` | `years`, `from`, `to`, `title`, `org`, `note?` — 9 entradas de trajetória                  |
 | `certificates.ts` | `certGroups`, `certTotal`   | 3 grupos, 24 itens; `file` é o caminho sob `public/certificates/`                          |
 
 `SkillGroup.projectIds` e `SkillItem.projectIds` são validados em `Skills.astro`: id
 inexistente lança e falha o build. Cada item lista os projetos que o demonstram, em
-ordem de catálogo, e o elo aponta para o primeiro — o de maior prioridade. Item com
+qualquer ordem: o componente os ordena pelo catálogo, e o elo aponta para o primeiro.
+Item com
 `projectIds` vazio renderiza sem elo, de propósito: é a diferença entre não ter
 evidência publicada e ter evidência forjada.
 
@@ -122,21 +136,23 @@ ainda recebe `min-width`, senão ficaria em 43 px. `certTotal` é derivado, nunc
 Schema Zod da coleção `projetos`. Campos que carregam regra, não só dado:
 
 - `kind`: `full` (corpo Markdown com os quatro beats) ou `light` (objeto `spec`
-  com `problema`, `dados`, `metodo`, `resultado`). Os dois formatos seguem suportados — hoje as dez fichas usam `full`, mas o `light`
+  com `problema`, `dados`, `metodo`, `resultado`). Os dois formatos seguem suportados — hoje todas as fichas usam `full`, mas o `light`
   continua válido para um projeto novo que ainda não tenha estudo de caso —, e
   um `superRefine` amarra os dois campos: `spec` continua opcional no objeto,
   porque `full` não a usa, mas falta dela num `light` é erro de schema. Sem isso
   um `light` sem ficha publicaria quatro `<dd>` vazios e passaria no build;
-- `metricKind`: **obrigatório e sem valor padrão**, de propósito. Só 3 dos dez
-  projetos têm métrica aferida, e um padrão silencioso faria escopo e arquitetura
-  passarem por resultado medido;
-- `architecture`: opcional. Só os 5 projetos com fluxo em camadas real o
-  declaram;
+- `metricKind`: **obrigatório e sem valor padrão**, de propósito. Poucos projetos
+  têm métrica aferida, e um padrão silencioso faria escopo e arquitetura passarem por
+  resultado medido. Em `publicacao`, `metric.sub` começa pelo status do artigo
+  (`submetido`, `aceito` ou `publicado`): sozinha, a palavra "Publicação" deixaria um
+  artigo submetido parecer publicado;
+- `architecture`: opcional. Só os projetos com fluxo em camadas real o declaram;
 - `ficha`: `contexto`, `dados` e `entrega`, uma linha cada. É o que alguém com trinta
   segundos quer saber antes do texto;
 - `figuras`: até três por projeto, cada uma presa a uma seção. Ver "Figuras do estudo
   de caso";
-- `order`: controla o catálogo; as três primeiras entradas aparecem na home;
+- `order`: a ordem do catálogo, de dez em dez, para inserir um projeto sem renumerar os
+  outros. Um teste recusa empate. Os seis primeiros são cartões; os demais, linhas;
 - `periodo` e `atualizadoEm`: o intervalo de trabalho para exibição e a data em ISO
   para máquina. São dois campos porque servem a coisas diferentes — `periodo` é um
   intervalo ("2024–25") e o `lastmod` do sitemap precisa de timestamp. Ambos vêm da
@@ -155,6 +171,7 @@ Schema Zod da coleção `projetos`. Campos que carregam regra, não só dado:
 | `ThemeToggle`  | —                                                       | checkbox que ativa o modo escuro                    |
 | `Footer`       | —                                                       | identidade, contatos, dossiê e o elo do repositório |
 | `Trilha`       | `itens`                                                 | trilha de navegação; o último item não é elo        |
+| `Catalogo`     | `projects`                                              | seis cartões e uma linha para cada um dos demais    |
 | `Channels`     | `projects`, `level?`, `columns?`                        | cartões de projeto; `level` controla o heading      |
 | `Readout`      | `kind`, `label`, `value`, `sub?`, `condicao?`, `class?` | resultado tipado; decide cadeia vs. linha           |
 | `MetricLegend` | —                                                       | publica os quatro tipos ao fim do catálogo          |
@@ -169,9 +186,9 @@ precisa de `h3`; o catálogo usa `h2`. É hierarquia de heading, não tamanho.
 ## Rotas e geração
 
 `trailingSlash: "always"` e `build.format: "directory"` — cada rota é um
-`index.html` em seu diretório. `projetos/[slug].astro` gera as dez fichas por
+`index.html` em seu diretório. `projetos/[slug].astro` gera as fichas por
 `getStaticPaths`, ordenando por `order` e passando `prev`/`next` para a navegação
-entre projetos. `projetos/stack/[tech].astro` gera as 13 páginas de tecnologia pela
+entre projetos. `projetos/stack/[tech].astro` gera as páginas de tecnologia pela
 mesma via, a partir de `paginasDeTecnologia()`.
 
 Não há índice em `/projetos/stack/`, e isso é escolha: as páginas de tecnologia são
@@ -181,9 +198,12 @@ realmente parte. Um índice de tecnologias seria uma terceira lista do mesmo cat
 **O 404 é a exceção, e de propósito.** Astro trata `/404` como página de código de
 status (`STATUS_CODE_PAGES`, em `core/build/common.js`) e emite `dist/404.html` na
 raiz, **não** `dist/404/index.html` — que é exatamente o arquivo que o GitHub Pages
-serve para endereço inexistente. Por isso o build informa 29 páginas enquanto o site
-tem 28 rotas navegáveis: o 404 não é rota, não entra no sitemap e não conta nas
-contagens que os documentos publicam.
+serve para endereço inexistente. Por isso o build informa uma página a mais do que as
+rotas de `tests/rotas.txt`: o 404 não é rota e não entra no sitemap.
+
+**`tests/rotas.txt` é a lista das URLs públicas**, e um teste a compara com `dist/`. URL que
+some quebra o link de quem já a recebeu; URL que aparece sem querer entra no sitemap. Nos
+dois casos a lista muda de propósito, na mesma PR.
 
 ## Aferição tipada
 
@@ -223,7 +243,7 @@ casando o termo e nunca a posição. Duas invariantes, ambas já quebradas uma v
 `name`, `detail`, `tech`) e `outputs[]` (`role`, `tech`). As três strings fixas
 do componente são rótulos de chrome — "Fluxo de dados", e os dois `aria-label`
 das listas — e são genéricas de propósito: nomear a arquitetura ali afirmaria,
-para quem usa leitor de tela, uma camada que três dos cinco casos não têm.
+para quem usa leitor de tela, uma camada que nem todo caso tem.
 
 Regras que o componente e o CSS assumem:
 
@@ -241,7 +261,7 @@ Regras que o componente e o CSS assumem:
   caírem na mesma linha dos estágios, tenha o projeto orquestrador ou não;
 - `outputs` vazio não renderiza a lista, para não deixar conector solto.
 
-Os outros cinco projetos, sem fluxo em camadas, **não** têm diagrama, e isso é
+Os projetos sem fluxo em camadas **não** têm diagrama, e isso é
 decisão de produto: inventar pipeline onde não há contraria a regra de fidelidade.
 
 Na página do projeto, o diagrama vem **logo depois do cabeçalho**, antes do estudo de
@@ -359,6 +379,17 @@ bloco claro; o checkbox CSS não altera essa meta sem JavaScript.
   mudar o `span 6`. O resultado não estica (`align-self: start`), ou a régua da esquerda
   cresceria até o maior da linha; etiquetas e links encostam no topo da faixa
   (`align-content: start`). Sem subgrid, vale o flex com o resultado empurrado para baixo.
+- **Um elo por cartão para a ficha.** O link do título cobre o cartão inteiro com um
+  `::after`, e os links do repositório ficam por cima (`position: relative`). As
+  tecnologias são texto: seis cartões com cinco etiquetas clicáveis somavam trinta paradas
+  de teclado antes do segundo bloco. Na ficha as etiquetas continuam sendo elos.
+- **Lista curta.** Do sétimo projeto em diante, cada um ocupa uma linha de cerca de 57 px
+  no desktop e 80 px no tablet; um cartão a mais custaria uma faixa inteira a cada três
+  projetos. No celular, onde não há faixa, a linha tem até 127 px contra 500 do cartão.
+- **Cabeçalho.** No tablet, uma linha de 64 px. Abaixo de 44rem são duas linhas cheias e
+  ele rola com a página. `.strip-nav` usa `display: contents` para que os cinco links se
+  dividam entre as duas linhas; a ordem do DOM e do teclado não muda, só o botão de tema
+  aparece antes dos três últimos links.
 - **Setas.** `→` leva a uma página do próprio site; `↗` sai dele (outro domínio, e-mail
   ou PDF em outra aba); `↓` baixa um arquivo ou desce na página. A seta vai num
   `<span aria-hidden="true">`, e o espaço antes dela é o `gap` do link (`.4rem`): num
@@ -399,7 +430,7 @@ regras de variação por especificidade.
 ## Metadados e SEO
 
 O sitemap emite `lastmod` **por ficha de projeto**, com a data real do repositório
-(`atualizadoEm` no frontmatter). As outras 18 rotas — as cinco de topo e as 13 de
+(`atualizadoEm` no frontmatter). As outras rotas — as de topo e as de
 tecnologia — não levam `lastmod`: não há
 fonte honesta para elas, e uma data de build serviria para todas ao mesmo tempo — o
 que diria ao robô que tudo mudou quando só uma página mudou. O `serialize` lê o
@@ -484,7 +515,10 @@ ganha uma segunda tentativa depois de 5 s antes de reprovar.
 
 O `atualizadoEm` não tem checagem automática. Vem da data real do repositório na hora de
 escrever a ficha e, se o projeto receber push depois, a ficha precisa ser atualizada à mão
-— o campo alimenta o `lastmod` do sitemap.
+— o campo alimenta o `lastmod` do sitemap. `node scripts/datas_repo.mjs dono/repositório`
+mostra a data, com a criação e os últimos commits, e recusa repositório privado. O fim do
+`periodo` ele não sugere: licença ou README não estendem o trabalho, e só quem lê os commits
+sabe.
 
 Todas as Actions são fixadas por **SHA**, com a versão em comentário ao lado. Tag é
 ponteiro móvel, e o `deploy.yml` roda com `pages: write` e `id-token: write`.
@@ -523,7 +557,7 @@ Durante o trabalho, `npm run dev`. Antes de entregar:
 
 ```
 npm run format:check
-npm run build          # 29 páginas: 28 rotas navegáveis + dist/404.html
+npm run build          # as rotas de tests/rotas.txt + dist/404.html
 npm run check          # astro check + tsc --noEmit
 npm test               # invariantes, lidos contra dist/
 ```
@@ -538,11 +572,11 @@ JSON-LD é serializado e os links já carregam o prefixo da base. Por isso roda 
 Ela existe porque todo invariante deste documento que já quebrou foi pego por auditoria
 humana, nunca pelo pipeline. Cobre hoje:
 
-| Arquivo            | O que guarda                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `styles.test.mjs`  | as 15 cores nos três lugares; nenhum `@media prefers-color-scheme` redefinindo cor; `theme-color` ≡ `--paper`; `LAYERS` ≡ `.chain--*`; a regra base da cadeia sem o atalho `border-left`; cada `metricKind` com a sua regra; movimento só dentro do guard                                                                                                                                                                                            |
-| `content.test.mjs` | as contagens publicadas e as que a prosa dos documentos e a copy da abertura e do dossiê repetem, inclusive por extenso; certificado referenciado existindo em `public/`; fidelidade dos diagramas, lida só no corpo do texto; toda medida com a condição visível; a experiência do PDF igual à trajetória; `knowsAbout` com lastro no texto visível; as cinco ressalvas literais; nenhuma ficha afirmando produção; "pleno" só como cargo procurado |
-| `html.test.mjs`    | base em toda referência interna; toda referência resolvendo para arquivo real; todo `<script>` é `application/ld+json`, nenhum executável; um `<h1>` por página sem pular nível; canonical e título próprio por página; resultado antes do texto e ficha técnica completa em todo projeto; toda figura com o dado escrito e a fonte num commit fixo; barra proporcional ao número; nenhum link com `↗` para página interna                           |
+| Arquivo            | O que guarda                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `styles.test.mjs`  | as 15 cores nos três lugares; nenhum `@media prefers-color-scheme` redefinindo cor; `theme-color` ≡ `--paper`; `LAYERS` ≡ `.chain--*`; a regra base da cadeia sem o atalho `border-left`; cada `metricKind` com a sua regra; movimento só dentro do guard                                                                                                                                                                                                                          |
+| `content.test.mjs` | as contagens estáveis que a prosa repete, inclusive por extenso; ordem do catálogo sem empate; catálogo com todos os projetos e a ressalva de cada um; certificado referenciado existindo em `public/`; fidelidade dos diagramas, lida só no corpo do texto; toda medida com a condição visível; a experiência do PDF igual à trajetória; `knowsAbout` com lastro no texto visível; as cinco ressalvas literais; nenhuma ficha afirmando produção; "pleno" só como cargo procurado |
+| `html.test.mjs`    | URLs publicadas iguais às de `rotas.txt`; base em toda referência interna; toda referência resolvendo para arquivo real; todo `<script>` é `application/ld+json`, nenhum executável; um `<h1>` por página sem pular nível; canonical e título próprio por página; resultado antes do texto e ficha técnica completa em todo projeto; toda figura com o dado escrito e a fonte num commit fixo; barra proporcional ao número; nenhum link com `↗` para página interna               |
 
 Quatro detalhes que custaram tempo e não devem ser refeitos: os blocos de tema são
 varridos **contando chaves**, para reconhecer também regras aninhadas; o Markdown
@@ -550,13 +584,12 @@ quebra linha no meio das frases, então as
 ressalvas são casadas com o espaço normalizado; os links passam por `decodeURIComponent`
 antes do teste de existência, senão os 24 PDFs de certificado dão 24 falsos positivos; e
 a guarda de contagens lê número por extenso, porque a prosa escreve "Quinze cores
-semânticas" e "dez projetos" — dobrar o texto ao regex seria a troca errada.
+semânticas" — dobrar o texto ao regex seria a troca errada.
 
-A contrapartida do número por extenso é que um recorte legítimo passa a casar. "Só os 5
-projetos que declaram arquitetura" e "as outras 18 rotas" são subconjuntos, não a
-contagem total, e a guarda os distingue por uma lista de marcadores — "só os", "dos",
-"outros", "outras". Um recorte novo escrito sem marcador reprova a PR, e a correção é
-escrever o marcador, não afrouxar o padrão.
+A guarda cobre só o que quase não muda: certificados, cores, grupos de capacidade e
+entradas de trajetória. Antes ela cobria também projetos, rotas, diagramas e competências,
+e cada projeto novo obrigava a corrigir mais de cinquenta trechos de documento e teste.
+Esses números saíram da prosa: quem os quer olha o site ou `tests/rotas.txt`.
 
 Quando um invariante novo entrar aqui, **quebre-o de propósito uma vez** e confirme que o
 teste reprova. Um teste que nunca viu vermelho não é uma guarda.
@@ -576,7 +609,7 @@ Por isso, conferir também:
   `color-mix()` como `color(srgb …)` em floats de 0 a 1, não 0 a 255;
 - contraste de bordas após o fim das transições do tema, incluindo os links de
   projeto anterior/próximo; alvos da navegação com pelo menos 44×44 px;
-- a ordem do catálogo — as contagens já são responsabilidade da suíte;
+- a ordem do catálogo, pela leitura: empate e projeto ausente a suíte já pega;
 - a geometria do dossiê. O `dossier:check` é textual e estrutural e o CI ainda pega
   divergência com o manifesto, mas **nenhum dos dois afere sobreposição**: depois de
   mexer no gerador, conferir as 3 páginas à vista.
@@ -604,7 +637,9 @@ sozinhos. Os demais continuam sendo disciplina.
 | Divergência entre cartão e legenda de resultado     | ambos leem `src/lib/metric.ts`; **teste** confere kind ↔ regra                                                                   |
 | Termo em `LAYERS` sem regra `.chain--*`             | **teste** (`styles.test.mjs`), incluindo o atalho `border-left`                                                                  |
 | Lista de cores divergente entre blocos de tema      | **teste** cobre os três lugares; revisão visual segue valendo para a aparência                                                   |
-| Contagem do documento atrasada em relação ao código | **teste** cruza a prosa do PRD, do SDD, do README, do CLAUDE.md e a copy da abertura e do dossiê com o dado                      |
+| Contagem do documento atrasada em relação ao código | **teste** para as estáveis; as que mudam a cada projeto não são escritas                                                         |
+| URL pública sumir ou aparecer sem querer            | **teste** compara `dist/` com `tests/rotas.txt`                                                                                  |
+| Ressalva sumir na versão curta do catálogo          | **teste** exige condição, status do artigo ou "em desenvolvimento" em cada item                                                  |
 | Duas grafias da mesma tecnologia virarem duas rotas | `CANONICAS` em `src/lib/stack.ts` **falha o build** em termo desconhecido                                                        |
 | Diagrama afirmar camada inexistente                 | **teste** (`content.test.mjs`) confronta cada camada com o texto do caso                                                         |
 | Figura sem fonte, fora de escala ou contraditória   | **schema** e **teste** (`html.test.mjs`)                                                                                         |

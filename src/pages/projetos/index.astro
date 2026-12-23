@@ -1,12 +1,10 @@
 ---
-import { getCollection } from "astro:content";
 import Layout from "@components/layout/Layout.astro";
-import Channels from "@components/panels/Channels.astro";
+import Catalogo from "@components/panels/Catalogo.astro";
 import MetricLegend from "@components/panels/MetricLegend.astro";
+import { catalogo } from "@lib/projetos";
 import { url } from "@lib/url";
-const projects = (await getCollection("projetos")).sort(
-  (a, b) => a.data.order - b.data.order,
-);
+const projects = await catalogo();
 ---
 
 <Layout
@@ -23,8 +21,11 @@ const projects = (await getCollection("projetos")).sort(
     <p class="module-intro">
       Da ingestão ao consumo dos dados. Conheça a arquitetura, as escolhas
       técnicas e os resultados de cada projeto — com acesso ao código.
+      <a class="text-link" href="#sobre-resultados"
+        >Como ler os resultados <span aria-hidden="true">↓</span></a
+      >
     </p>
-    <Channels projects={projects} level={2} />
+    <Catalogo projects={projects} />
     <section class="legend-section" aria-labelledby="sobre-resultados">
       <h2 id="sobre-resultados">Sobre os resultados</h2>
       <MetricLegend />

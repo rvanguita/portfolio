@@ -12,12 +12,12 @@ export const profile = {
   /** Proposta de valor com <strong>; renderizada via set:html. */
   leadHtml:
     "Rigor de pesquisa aplicado a <strong>pipelines e lakehouses</strong>. " +
-    "Dez projetos públicos, com código ou dados abertos.",
+    "Projetos públicos, com código ou dados abertos.",
   highlights: ["Python", "SQL", "PySpark", "Delta Lake", "Airflow"],
   /** Versão curta para a etiqueta de status da abertura. */
   availabilityShort: "Aberto a oportunidades",
-  /** Os dois filtros mais duros, ainda na abertura — o resto fica na ficha. */
-  heroFacts: "Inglês avançado (C1) · CLT ou PJ",
+  /** Os filtros mais duros, ainda na abertura — o resto fica na ficha. */
+  heroFacts: "Inglês avançado (C1) · CLT ou PJ · Remoto ou híbrido",
   /** Ficha de triagem: os campos que um recrutador filtra antes de abrir
    *  conversa. Fonte única para o bloco de contato e para o dossiê em PDF. */
   screening: [

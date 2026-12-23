@@ -18,14 +18,14 @@ FastF1. Seu diagrama documenta a ingestão, Raw em Parquet, Bronze/Silver em
 Delta Lake, orquestração semanal no Airflow e consumo via FastAPI/Streamlit.
 
 Cada projeto publica o período em que foi trabalhado, vindo da data real dos seus
-repositórios. Quando o resultado é medido, o cartão traz também o link para o arquivo
-que produz a métrica — o número fica a um clique da origem. Endereço inexistente cai
+repositórios. Quando o resultado é medido, a página do projeto traz também o link de onde
+o número saiu. Endereço inexistente cai
 numa página de erro própria, em português e com caminho de volta.
 
-Os três primeiros projetos da coleção aparecem na página inicial: FastF1 na
-abertura, Bank Churn e Rota do Perfume nos cartões seguintes. O catálogo mantém
-os dez projetos e sua ordem. Cartões apresentam até cinco tecnologias principais;
-a ficha mantém a lista completa.
+A página inicial destaca o FastF1 na abertura, com Bank Churn e Rota do Perfume nos
+cartões seguintes; a escolha fica em `src/data/home.ts`. O catálogo mostra os seis
+primeiros projetos em cartões, com até cinco tecnologias cada, e os demais em uma linha
+por projeto. A ficha mantém a lista completa de tecnologias.
 
 Cada página de projeto abre com o resultado, seguido de uma ficha técnica curta e do
 estudo de caso. Quando um número ou uma tela sustenta uma seção, a figura fica ao lado
@@ -38,7 +38,7 @@ validação cruzada ou validação temporal. A legenda fica ao final do catálog
 ressalvas permanecem junto aos projetos.
 
 A página inicial resume os quatro grupos de competências com links para exemplos
-concretos. A página de competências conserva todos os 29 itens. Formação e
+concretos. A página de competências mostra a lista completa. Formação e
 certificações têm um resumo conjunto na home; trajetória completa e os 24
 certificados continuam em suas páginas próprias.
 
@@ -47,24 +47,27 @@ CSS-only. Não há JavaScript de interação no cliente. A preferência manual v
 para a página atual; não é persistida entre navegações.
 O layout inclui foco visível, link para pular a navegação, controles de pelo menos
 44 px, estilos de impressão e respeito à preferência por movimento reduzido.
-No celular, o cabeçalho acompanha a rolagem para não ocupar a área de leitura.
+No celular, o cabeçalho tem duas linhas e acompanha a rolagem para não ocupar a área de
+leitura.
 
 ## Estrutura
 
 - `src/config.ts`: endereço, prefixo, idioma e navegação.
-- `src/pages/`: início, projetos, dez detalhes, trajetória, competências,
+- `src/pages/`: início, projetos, fichas, tecnologias, trajetória, competências,
   certificações e a página de erro.
-- `tests/`: a suíte de invariantes, lida contra `dist/`.
+- `tests/`: a suíte de invariantes, lida contra `dist/`. `rotas.txt` lista as URLs
+  públicas.
 - `src/content.config.ts`: schema da coleção de projetos.
-- `src/content/projetos/*.md`: conteúdo e ordenação dos dez projetos.
-- `src/data/`: perfil, contatos, trajetória, competências e certificações.
+- `src/content/projetos/*.md`: conteúdo e ordenação dos projetos.
+- `src/data/`: perfil, contatos, projetos da página inicial, trajetória, competências e
+  certificações.
 - `src/components/layout/`: layout, metadados, navegação, tema e rodapé.
-- `src/components/panels/`: cartões, resultados contextualizados, legenda e
+- `src/components/panels/`: catálogo, cartões, resultados contextualizados, legenda e
   competências com referências aos projetos.
 - `src/lib/metric.ts`: o vocabulário da aferição, compartilhado pelo cartão e pela
   legenda.
 - `src/components/viz/`: diagrama de camadas e linha do tempo. O diagrama lê a
-  arquitetura do frontmatter do projeto; cinco dos dez a declaram.
+  arquitetura do frontmatter do projeto, e só a declara quem tem camadas de verdade.
 - `src/styles/`: tokens semânticos e estilos compartilhados.
 - `src/lib/url.ts`: links internos e URLs absolutas.
 - `public/`: ícones, imagem social, dossiê e certificados em PDF.
@@ -82,8 +85,8 @@ Imports entre diretórios usam aliases como `@components/`, `@data/` e `@lib/`.
 - O perfil e as tecnologias em destaque ficam em `src/data/profile.ts`.
 - Competências e experiências ficam em `src/data/skills.ts` e `timeline.ts`.
   Cada `SkillGroup` tem `summary`, `projectIds` e a lista integral `items`, e cada
-  item é um `SkillItem` com os próprios `projectIds` — os projetos que o comprovam,
-  em ordem de catálogo. O item vira link para o primeiro deles; item sem projeto
+  item é um `SkillItem` com os próprios `projectIds` — os projetos que o comprovam.
+  O item vira link para o primeiro deles no catálogo; item sem projeto
   público fica sem link e continua na lista, porque a ausência de evidência
   publicada não é motivo para apagar uma competência real. Referências a projetos
   inexistentes fazem o build falhar, nos dois níveis.
@@ -94,8 +97,9 @@ Imports entre diretórios usam aliases como `@components/`, `@data/` e `@lib/`.
 - `ficha` (contexto, dados e entrega) é obrigatória. `figuras` é opcional: cada uma diz a
   seção, a leitura em uma ou duas frases, a condição da medida e a fonte num commit fixo. Capturas
   ficam em `src/assets/`, já recortadas e em WebP.
-- `order` determina a ordem do catálogo; os três primeiros aparecem na página inicial.
-  Novos projetos geram automaticamente a rota e entram no sitemap.
+- `order` determina a ordem do catálogo, de dez em dez para inserir sem renumerar.
+  Novos projetos geram automaticamente a rota e entram no sitemap. O passo a passo está
+  em [docs/novo-projeto.md](docs/novo-projeto.md).
 - Resultados experimentais e projetos em desenvolvimento mantêm suas ressalvas.
   Métricas, experiência e qualificações devem se apoiar em conteúdo documentado.
 

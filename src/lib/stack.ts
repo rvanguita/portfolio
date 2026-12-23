@@ -33,6 +33,7 @@ const CANONICAS = new Set([
   "Busca Tabu",
   "CatBoost",
   "CPLEX",
+  "Dash",
   "Delta Lake",
   "Docker",
   "DuckDB",
