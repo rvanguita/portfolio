@@ -57,8 +57,8 @@ figuras:
       Com até três lojas por viagem, abrir hubs quase não economiza. A vantagem volta
       quando a loja não recebe carreta.
     condicao: >-
-      Operação hipotética, com hub a R$ 60 mil por semana. É o máximo possível: compara
-      a melhor malha sem hub com o limite inferior das que têm.
+      Operação hipotética, com hub a R$ 60 mil por semana e a até 700 km da loja. É o
+      máximo possível: compara a melhor malha sem hub com o limite inferior das que têm.
     colunas: [Lojas por viagem, Economia máxima com hubs]
     casas: 1
     unidade: "%"
@@ -107,7 +107,8 @@ rodam, em média, com metade da capacidade vazia, e **55% do frete paga esse vaz
 
 Há quatro saídas: usar o veículo certo, trocar o CD que atende cada loja, abrir hubs
 e juntar lojas na mesma viagem. Cada uma muda o valor das outras, e quase todas
-mexem no prazo. O projeto decide as quatro juntas, sem piorar o prazo médio.
+mexem no prazo. O projeto decide as quatro juntas, num plano que não passa do prazo
+médio de hoje.
 
 ## Dados
 
@@ -135,9 +136,10 @@ tempo de estrada incerto, veículo que falta e hub parado.
 
 ## Resultado
 
-A malha proposta custa R$ 2,36 milhões por semana, contra R$ 4,00 milhões da de hoje, com
-o mesmo prazo médio, e está a no máximo 0,9% do ótimo. A redução de 41% depende de uma
-malha de hoje inventada. O que o projeto mostra é como uma decisão muda a outra:
+A malha proposta custa R$ 2,36 milhões por semana, contra R$ 4,00 milhões da de hoje, e
+está a no máximo 0,9% do ótimo. O prazo médio é quase o mesmo: um pouco menor no plano e
+0,11 dia maior na simulação. A redução de 41% depende de uma malha de hoje inventada. O
+que o projeto mostra é como uma decisão muda a outra:
 
 - **O hub perde a vez.** Com uma loja por viagem, a melhor malha abre quatro hubs e
   economiza 15%. Quando a viagem pode parar em até três lojas, ela não abre nenhum.
